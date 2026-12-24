@@ -2886,14 +2886,14 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
 <a class="route-back" href="#/home"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M31 18 Q18 17 5 18 M12 10 Q8 14 4 18 Q8 23 12 26"></path><path class="pencil-echo" d="M28 20 Q18 19 8 20"></path></svg> Back to home</a>
 <div class="contact-page-layout">
 <div><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle" viewBox="0 0 44 40"><path d="M5 10 Q5 7 9 7 L35 7 Q39 8 39 12 L39 29 Q39 33 35 33 L9 33 Q5 33 5 29 Z"/><path d="M7 11 Q22 23 37 11 M7 30 L17 21 M37 30 L27 21"/></svg><span>Let's connect</span></p><h2>Contact me.</h2><p class="section-copy">Have a project, collaboration, or opportunity in mind? I'd love to hear from you. Send me a message using the form.</p></div>
-<form action="https://formsubmit.co/REPLACE_WITH_YOUR_EMAIL" aria-label="Contact Leyla" class="contact-form" id="portfolio-contact-form" method="POST">
+<form action="https://formsubmit.co/leylaflachs@gmail.com" aria-label="Contact Leyla" class="contact-form" id="portfolio-contact-form" method="POST">
 <input name="_subject" type="hidden" value="New message from Leyla's game design portfolio"/>
 <input name="_captcha" type="hidden" value="true"/>
 <label for="contact-name">Your name</label><input autocomplete="name" id="contact-name" maxlength="120" name="name" placeholder="Your name" required="" type="text"/>
 <label for="contact-email">Email address</label><input autocomplete="email" id="contact-email" name="email" placeholder="you@example.com" required="" type="email"/>
 <label for="contact-message">Your message</label><textarea id="contact-message" maxlength="5000" name="message" placeholder="Tell me a little about your project or opportunity…" required="" rows="7"></textarea>
 <button class="button" type="submit">Send message <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></button>
-<p class="form-note" id="contact-form-note">Form preview: email delivery will be enabled after Leyla connects a receiving email address.</p>
+<p class="form-note" id="contact-form-note">Messages are processed by FormSubmit. You can also <a href="mailto:leylaflachs@gmail.com">email me directly</a>.</p>
 </form>
 </div>
 </section>
@@ -3054,9 +3054,9 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
 <span aria-hidden="true" class="contact-strip-icon"><svg viewbox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg></span>
 <span class="contact-strip-text"><span class="contact-strip-label">Currently based in</span><span class="contact-strip-value">Michigan, US</span></span><span aria-hidden="true" class="contact-strip-arrow"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span>
 </a>
-<a aria-label="Email Leyla at leyla.erginli14@gmail.com" class="contact-strip-link" href="mailto:leyla.erginli14@gmail.com">
+<a aria-label="Email Leyla at leylaflachs@gmail.com" class="contact-strip-link" href="mailto:leylaflachs@gmail.com">
 <span aria-hidden="true" class="contact-strip-icon"><svg viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6"></path></svg></span>
-<span class="contact-strip-text"><span class="contact-strip-label">Get in touch</span><span class="contact-strip-value">leyla.erginli14@gmail.com</span></span><span aria-hidden="true" class="contact-strip-arrow"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span>
+<span class="contact-strip-text"><span class="contact-strip-label">Get in touch</span><span class="contact-strip-value">leylaflachs@gmail.com</span></span><span aria-hidden="true" class="contact-strip-arrow"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span>
 </a>
 </div>
 </section>
@@ -3127,13 +3127,6 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
   document.querySelector('.more-projects')?.addEventListener('click', event => {
     event.preventDefault();
     document.getElementById('portfolio-cta')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  const contactForm = document.getElementById('portfolio-contact-form');
-  contactForm.addEventListener('submit', event => {
-    if (contactForm.action.includes('REPLACE_WITH_YOUR_EMAIL')) {
-      event.preventDefault();
-      document.getElementById('contact-form-note').textContent = 'This form is not connected yet. Please add your receiving email address before publishing it.';
-    }
   });
   renderRoute();
 })();
