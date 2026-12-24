@@ -3520,10 +3520,16 @@ const ecMedia={
    "Player Movement": ["assets/environmental-carlos-player-movement.mp4","assets/environmental-raymond-player-movement.mp4","assets/environmental-player-movement-unity.png"],
    "Audio Implementation": ["assets/environmental-audio-showcase.mp4","assets/environmental-audio-implementation.mp4"]
  };
-const shadowsFloorplans=[
- ["First Floor","assets/shadows-floorplan-first-floor.png"],
- ["Second Floor","assets/shadows-floorplan-second-floor.png"]
-];
+const shadowsGalleries={
+ "Floorplan":[
+  ["First Floor","assets/shadows-floorplan-first-floor.png"],
+  ["Second Floor","assets/shadows-floorplan-second-floor.png"]
+ ],
+ "Greyboxing":[
+  ["First Floor","assets/shadows-greybox-first-floor.png"],
+  ["Second Floor","assets/shadows-greybox-second-floor.png"]
+ ]
+};
 function openModal(kind){
  resetModalVideos();
  const g=games[+drawer.dataset.game],items=g[kind],title=kind==='gameplay'?'Gameplay Design Contributions':'Technical Design Contributions';
@@ -3565,35 +3571,39 @@ function openModal(kind){
  const celestriaLevelGallery=()=>`<div class="survival-tabs" role="tablist" aria-label="Celestria level design images">${celestriaLevels.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-celestria-level="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player" role="tabpanel" aria-label="Outdoors Intro"><img src="${celestriaLevels[0][1]}" alt="Outdoors Intro level design in Unity" style="display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in" data-celestria-zoom></div>`;
  const celestriaDialogueTabs=[["Manager","assets/celestria-dialogue-manager.png"],["Scriptable Object","assets/celestria-dialogue-scriptable-object.png"],["NPC Controller","assets/celestria-dialogue-npc-controller.png"]];
  const celestriaDialogueGallery=()=>`<div class="survival-tabs" role="tablist" aria-label="Celestria dialogue system implementation">${celestriaDialogueTabs.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-celestria-dialogue="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player" role="tabpanel" aria-label="Manager"><img src="${celestriaDialogueTabs[0][1]}" alt="Manager dialogue system implementation in Unity" style="display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in" data-celestria-zoom></div>`;
- const shadowsFloorplanGallery=()=>`<div class="survival-tabs" role="tablist" aria-label="Shadows of the Past floorplan screenshots">${shadowsFloorplans.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-shadows-floorplan="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player" role="tabpanel" aria-label="First Floor"><img src="${shadowsFloorplans[0][1]}" alt="First Floor floorplan" style="display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in"></div>`;
+ const shadowsGallery=(name)=>{
+   const images=shadowsGalleries[name];
+   return `<div class="survival-tabs" role="tablist" aria-label="Shadows of the Past ${escapeHTML(name)} screenshots">${images.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-shadows-floor="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player" role="tabpanel" aria-label="First Floor"><img src="${escapeHTML(images[0][1])}" alt="First Floor ${escapeHTML(name)}" style="display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in"></div>`;
+ };
  const clipGallery=(name)=>{
    const clips=galleries[name];
    return `<div class="survival-tabs" role="tablist" aria-label="${escapeHTML(name)} videos">${clips.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" data-clip-tab="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player">${["Level Design","Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name)?`<img src="${clips[0][1]}" alt="${escapeHTML(clips[0][0])}" style="display:block;width:100%;height:auto;object-fit:contain">`:`<video controls playsinline preload="metadata" src="${clips[0][1]}" aria-label="${clips[0][0]} footage"></video>`}</div>`;
  };
- document.getElementById('game-modal-content').innerHTML=`<h2>${title}</h2>${items.map(([name,desc,img],idx)=>`<section class="game-evidence game-evidence--visual" data-evidence-name="${escapeHTML(name)}"><div class="game-evidence-label"><span class="game-evidence-number">${String(idx+1).padStart(2,'0')}</span><h3>${escapeHTML(name)}</h3><span class="game-evidence-line" aria-hidden="true"></span></div>${(g.title === "Shadows of the Past" && kind === "gameplay" && name === "Floorplan") ? shadowsFloorplanGallery() : (g.title === "Celestria" && name === "Dialogue System Implementation") ? celestriaDialogueGallery() : (g.title === "Celestria" && name === "Level Design") ? celestriaLevelGallery() : ((g.title === "Breaking Point") || (g.title === "Mental Maze - The Asylum Experiment" && name === "Level Design" || g.title === "Dance Beatz" && ["Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name))) && galleries[name] ? clipGallery(name) : (g.title === "Environmental Cleanup" && ecTabs[name] ? ecGallery(name) : (img?mediaMarkup(name,img):(g.title === "Environmental Cleanup" ? `<div class="ec-media-slot"></div>` : (desc?`<p>${escapeHTML(desc)}</p>`:``))))}</section>`).join('')}`;
+ document.getElementById('game-modal-content').innerHTML=`<h2>${title}</h2>${items.map(([name,desc,img],idx)=>`<section class="game-evidence game-evidence--visual" data-evidence-name="${escapeHTML(name)}"><div class="game-evidence-label"><span class="game-evidence-number">${String(idx+1).padStart(2,'0')}</span><h3>${escapeHTML(name)}</h3><span class="game-evidence-line" aria-hidden="true"></span></div>${(g.title === "Shadows of the Past" && kind === "gameplay" && shadowsGalleries[name]) ? shadowsGallery(name) : (g.title === "Celestria" && name === "Dialogue System Implementation") ? celestriaDialogueGallery() : (g.title === "Celestria" && name === "Level Design") ? celestriaLevelGallery() : ((g.title === "Breaking Point") || (g.title === "Mental Maze - The Asylum Experiment" && name === "Level Design" || g.title === "Dance Beatz" && ["Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name))) && galleries[name] ? clipGallery(name) : (g.title === "Environmental Cleanup" && ecTabs[name] ? ecGallery(name) : (img?mediaMarkup(name,img):(g.title === "Environmental Cleanup" ? `<div class="ec-media-slot"></div>` : (desc?`<p>${escapeHTML(desc)}</p>`:``))))}</section>`).join('')}`;
  modal.hidden=false;modal.setAttribute('aria-hidden','false');modal.querySelector('.game-modal-panel').focus();
 }
-// Shadows of the Past floorplan gallery: scoped to its own section.
+// Shadows of the Past floor galleries: each gallery is scoped to its own section.
 document.getElementById('game-modal-content').addEventListener('click',e=>{
- const tab=e.target.closest('[data-shadows-floorplan]');
+ const tab=e.target.closest('[data-shadows-floor]');
  if(!tab)return;
  const section=tab.closest('.game-evidence');
- const selected=shadowsFloorplans[Number(tab.dataset.shadowsFloorplan)];
+ const name=section?.dataset.evidenceName;
+ const selected=shadowsGalleries[name]?.[Number(tab.dataset.shadowsFloor)];
  if(!section||!selected)return;
  const player=section.querySelector('.survival-player');
  if(!player)return;
- player.innerHTML=`<img src="${escapeHTML(selected[1])}" alt="${escapeHTML(selected[0])} floorplan" style="display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in">`;
+ player.innerHTML=`<img src="${escapeHTML(selected[1])}" alt="${escapeHTML(selected[0])} ${escapeHTML(name)}" style="display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in">`;
  player.setAttribute('aria-label',selected[0]);
- section.querySelectorAll('[data-shadows-floorplan]').forEach(button=>{
+ section.querySelectorAll('[data-shadows-floor]').forEach(button=>{
   const active=button===tab;
   button.setAttribute('aria-selected',String(active));
   button.tabIndex=active?0:-1;
  });
 });
 document.getElementById('game-modal-content').addEventListener('keydown',e=>{
- const tab=e.target.closest('[data-shadows-floorplan]');
+ const tab=e.target.closest('[data-shadows-floor]');
  if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
- const buttons=[...tab.closest('.game-evidence').querySelectorAll('[data-shadows-floorplan]')];
+ const buttons=[...tab.closest('.game-evidence').querySelectorAll('[data-shadows-floor]')];
  const i=buttons.indexOf(tab);
  const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
  e.preventDefault();buttons[next].focus();buttons[next].click();
