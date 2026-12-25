@@ -2893,6 +2893,43 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
   }
 }
 </style>
+<style id="specific-tab-media-exact-frame">
+/* These five tab images had a full-width box even though their visible
+   content was height-limited. Use direct intrinsic-ratio widths instead.
+   Height follows the image itself; there is no independent height cap. */
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-manager.png"],
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-scriptable-object.png"],
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-npc-controller.png"],
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Pixel Art & Backgrounds"] .survival-player img[src="assets/dance-sprites/Mobile Game Menu Background.png"],
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Pixel Art & Backgrounds"] .survival-player img[src="assets/dance-sprites/Mobile Game Background.png"] {
+  display: block !important;
+  box-sizing: content-box !important;
+  max-width: calc(100% - 4px) !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border: 1.5px solid var(--sketch-line, #b78a9c) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-manager.png"] { width: 436.292px !important; }
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-scriptable-object.png"] { width: 198.077px !important; }
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-npc-controller.png"] { width: 356.195px !important; }
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Pixel Art & Backgrounds"] .survival-player img[src="assets/dance-sprites/Mobile Game Menu Background.png"],
+#game-modal #game-modal-content .game-evidence[data-evidence-name="Pixel Art & Backgrounds"] .survival-player img[src="assets/dance-sprites/Mobile Game Background.png"] { width: 158.5px !important; }
+@media (max-width: 540px) {
+  #game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-manager.png"] { width: 326.187px !important; }
+  #game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-scriptable-object.png"] { width: 148.089px !important; }
+  #game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-npc-controller.png"] { width: 266.304px !important; }
+  #game-modal #game-modal-content .game-evidence[data-evidence-name="Pixel Art & Backgrounds"] .survival-player img[src="assets/dance-sprites/Mobile Game Menu Background.png"],
+  #game-modal #game-modal-content .game-evidence[data-evidence-name="Pixel Art & Backgrounds"] .survival-player img[src="assets/dance-sprites/Mobile Game Background.png"] { width: 118.5px !important; }
+}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute;pointer-events:none" width="0" xmlns="http://www.w3.org/2000/svg"><filter height="120%" id="hand-ink-filter" width="120%" x="-10%" y="-10%"><feturbulence basefrequency="0.035" numoctaves="2" result="noise" seed="7" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="noise" scale="1.4" xchannelselector="R" ychannelselector="G"></fedisplacementmap></filter></svg>
