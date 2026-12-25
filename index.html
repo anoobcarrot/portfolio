@@ -2883,7 +2883,7 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
   object-fit: contain !important;
   object-position: center !important;
   padding: 0 !important;
-  border: 1.5px solid var(--sketch-line, #b78a9c) !important;
+  border: 2px solid var(--sketch-line, #b78a9c) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
@@ -2913,7 +2913,7 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
   object-fit: contain !important;
   margin: 0 auto !important;
   padding: 0 !important;
-  border: 1.5px solid var(--sketch-line, #b78a9c) !important;
+  border: 2px solid var(--sketch-line, #b78a9c) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
@@ -2928,6 +2928,17 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
   #game-modal #game-modal-content .game-evidence[data-evidence-name="Dialogue System Implementation"] .survival-player img[src="assets/celestria-dialogue-npc-controller.png"] { width: 266.304px !important; }
   #game-modal #game-modal-content .game-evidence[data-evidence-name="Pixel Art & Backgrounds"] .survival-player img[src="assets/dance-sprites/Mobile Game Menu Background.png"],
   #game-modal #game-modal-content .game-evidence[data-evidence-name="Pixel Art & Backgrounds"] .survival-player img[src="assets/dance-sprites/Mobile Game Background.png"] { width: 118.5px !important; }
+}
+</style>
+<style id="contribution-single-container-outline">
+/* Remove only the decorative inset line on the outer contribution dialog.
+   Preserve the double outlines on individual cards and the media borders. */
+#game-modal .game-modal-panel::before,
+#game-modal .game-modal-panel::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 </style>
 </head>
