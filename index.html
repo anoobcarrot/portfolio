@@ -3566,8 +3566,10 @@ const games = [
   ],
   technical:[
     ["Night Vision Camera & Volume Implementation","",null],
-    ["NavMesh Enemy Controller","",null],
-    ["Enemy Audio Implementation","",null]
+    ["NavMesh Enemy Controller","","assets/shadows-navmesh-enemy-controller.png"],
+    ["Enemy Audio Implementation","","assets/shadows-enemy-audio-implementation.png"],
+    ["Environmental Lighting","","assets/shadows-environmental-lighting.png"],
+    ["ProBuilder Tool for Greyboxing","","assets/shadows-probuilder-greyboxing.png"]
   ],
   meta:[["Genre","Horror"],["Platform","WebGL"],["Duration","1 week"],["Team size","1"],["Engine","Unity"],["Tools","Unity · C#"],["Status","Prototype"]],
   link:"https://anoobcarrot.itch.io/shadows-of-the-past"
@@ -3616,6 +3618,10 @@ const shadowsGalleries={
  "Greyboxing":[
   ["First Floor","assets/shadows-greybox-first-floor.png"],
   ["Second Floor","assets/shadows-greybox-second-floor.png"]
+ ],
+ "Night Vision Camera & Volume Implementation":[
+  ["Camera Controller","assets/shadows-camera-controller.png"],
+  ["Night Vision Volume","assets/shadows-night-vision-volume.png"]
  ]
 };
 function openModal(kind){
@@ -3661,16 +3667,16 @@ function openModal(kind){
  const celestriaDialogueGallery=()=>`<div class="survival-tabs" role="tablist" aria-label="Celestria dialogue system implementation">${celestriaDialogueTabs.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-celestria-dialogue="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player" role="tabpanel" aria-label="Manager"><img src="${celestriaDialogueTabs[0][1]}" alt="Manager dialogue system implementation in Unity" style="display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in" data-celestria-zoom></div>`;
  const shadowsGallery=(name)=>{
    const images=shadowsGalleries[name];
-   return `<div class="survival-tabs" role="tablist" aria-label="Shadows of the Past ${escapeHTML(name)} screenshots">${images.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-shadows-floor="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player" role="tabpanel" aria-label="First Floor"><img src="${escapeHTML(images[0][1])}" alt="First Floor ${escapeHTML(name)}" style="display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in"></div>`;
+   return `<div class="survival-tabs" role="tablist" aria-label="Shadows of the Past ${escapeHTML(name)} screenshots">${images.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-shadows-floor="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player" role="tabpanel" aria-label="${escapeHTML(images[0][0])}"><img src="${escapeHTML(images[0][1])}" alt="${escapeHTML(images[0][0])} ${escapeHTML(name)}" style="display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in"></div>`;
  };
  const clipGallery=(name)=>{
    const clips=galleries[name];
    return `<div class="survival-tabs" role="tablist" aria-label="${escapeHTML(name)} videos">${clips.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" data-clip-tab="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player">${["Level Design","Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name)?`<img src="${clips[0][1]}" alt="${escapeHTML(clips[0][0])}" style="display:block;width:100%;height:auto;object-fit:contain">`:`<video controls playsinline preload="metadata" src="${clips[0][1]}" aria-label="${clips[0][0]} footage"></video>`}</div>`;
  };
- document.getElementById('game-modal-content').innerHTML=`<h2>${title}</h2>${items.map(([name,desc,img],idx)=>`<section class="game-evidence game-evidence--visual" data-evidence-name="${escapeHTML(name)}"><div class="game-evidence-label"><span class="game-evidence-number">${String(idx+1).padStart(2,'0')}</span><h3>${escapeHTML(name)}</h3><span class="game-evidence-line" aria-hidden="true"></span></div>${(g.title === "Shadows of the Past" && kind === "gameplay" && shadowsGalleries[name]) ? shadowsGallery(name) : (g.title === "Celestria" && name === "Dialogue System Implementation") ? celestriaDialogueGallery() : (g.title === "Celestria" && name === "Level Design") ? celestriaLevelGallery() : ((g.title === "Breaking Point") || (g.title === "Mental Maze - The Asylum Experiment" && name === "Level Design" || g.title === "Dance Beatz" && ["Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name))) && galleries[name] ? clipGallery(name) : (g.title === "Environmental Cleanup" && ecTabs[name] ? ecGallery(name) : (img?mediaMarkup(name,img):(g.title === "Environmental Cleanup" ? `<div class="ec-media-slot"></div>` : (desc?`<p>${escapeHTML(desc)}</p>`:``))))}</section>`).join('')}`;
+ document.getElementById('game-modal-content').innerHTML=`<h2>${title}</h2>${items.map(([name,desc,img],idx)=>`<section class="game-evidence game-evidence--visual" data-evidence-name="${escapeHTML(name)}"><div class="game-evidence-label"><span class="game-evidence-number">${String(idx+1).padStart(2,'0')}</span><h3>${escapeHTML(name)}</h3><span class="game-evidence-line" aria-hidden="true"></span></div>${(g.title === "Shadows of the Past" && shadowsGalleries[name]) ? shadowsGallery(name) : (g.title === "Celestria" && name === "Dialogue System Implementation") ? celestriaDialogueGallery() : (g.title === "Celestria" && name === "Level Design") ? celestriaLevelGallery() : ((g.title === "Breaking Point") || (g.title === "Mental Maze - The Asylum Experiment" && name === "Level Design" || g.title === "Dance Beatz" && ["Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name))) && galleries[name] ? clipGallery(name) : (g.title === "Environmental Cleanup" && ecTabs[name] ? ecGallery(name) : (img?mediaMarkup(name,img):(g.title === "Environmental Cleanup" ? `<div class="ec-media-slot"></div>` : (desc?`<p>${escapeHTML(desc)}</p>`:``))))}</section>`).join('')}`;
  modal.hidden=false;modal.setAttribute('aria-hidden','false');modal.querySelector('.game-modal-panel').focus();
 }
-// Shadows of the Past floor galleries: each gallery is scoped to its own section.
+// Shadows of the Past screenshot galleries: each gallery is scoped to its own section.
 document.getElementById('game-modal-content').addEventListener('click',e=>{
  const tab=e.target.closest('[data-shadows-floor]');
  if(!tab)return;
