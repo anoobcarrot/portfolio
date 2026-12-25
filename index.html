@@ -952,7 +952,7 @@ html{scroll-padding-top:100px}
 .skill-card::before,.hobby::before,.category-card::before,.poster-card::before,
 .detail-card::before,.project-fact::before,.case-sidebar::before,.case-cta::before,
 .contact-form::before,.contact-strip-link::before,.showreel-frame::before,
-.game-slide-visual::before,.game-modal-panel::before,.game-evidence::before,.docs-pending::before {
+.game-slide-visual::before,.game-evidence::before,.docs-pending::before {
  content:""!important;position:absolute!important;inset:-2px!important;width:auto!important;height:auto!important;
  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M2.2%203.1%20Q25%201.5%2049%202.9%20T97.3%202.2%20Q99%2026%2097.2%2051%20T98%2097.1%20Q70%2098.4%2048%2097.2%20T2.3%2098%20Q1.1%2070%202.7%2049%20T2.2%203.1Z%22%20fill%3D%22none%22%20stroke%3D%22%23dca7b9%22%20stroke-width%3D%221.15%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3Cpath%20d%3D%22M3.9%205.1%20Q25%204.1%2052%204.3%20T95.5%204.1%20M95.5%205.3%20Q96.6%2030%2095.2%2057%20T96%2095%20M94%2095.3%20Q63%2096%2035%2095.1%20T4.4%2096%20M4.6%2094%20Q4%2070%204.7%2044%20T4.6%206%22%20fill%3D%22none%22%20stroke%3D%22%23dca7b9%22%20opacity%3D%22.36%22%20stroke-width%3D%22.6%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat!important;
  pointer-events:none!important;z-index:2!important;transform:none!important;
@@ -1765,7 +1765,7 @@ a.button:focus-visible,button.button:focus-visible,
  border-radius:7px 5px 8px 6px!important;
  box-shadow:none!important;outline:0!important;
 }
-.game-contrib-group::before,.game-evidence::before,.game-modal-panel::before,
+.game-contrib-group::before,.game-evidence::before,
 .docs-pending::before,.skill-card::before,.hobby::before,.project-fact::before,
 .case-sidebar::before,.case-cta::before,.contact-form::before,
 .survival-panel::before,.game-slide-visual::before{
@@ -2931,13 +2931,23 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
 }
 </style>
 <style id="contribution-single-container-outline">
-/* Remove only the decorative inset line on the outer contribution dialog.
-   Preserve the double outlines on individual cards and the media borders. */
-#game-modal .game-modal-panel::before,
-#game-modal .game-modal-panel::after {
+/* Only the large Gameplay/Technical Contributions dialog gets one border.
+   The decorative inner lines on the individual cards remain unchanged. */
+#game-modal > .game-modal-panel,
+#game-modal > .game-modal-panel:focus,
+#game-modal > .game-modal-panel:focus-visible {
+  border: 1px solid rgba(229,173,194,.65) !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+#game-modal > .game-modal-panel::before,
+#game-modal > .game-modal-panel::after {
   content: none !important;
   display: none !important;
   border: 0 !important;
+  background: none !important;
   box-shadow: none !important;
 }
 </style>
