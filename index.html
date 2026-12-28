@@ -3570,41 +3570,66 @@ const games = [
   banner:"assets/breaking-point-banner.png", trailer:"assets/breaking-point-trailer.mp4",
   contributionGroups:[
     {title:"Story / Narrative & Dialogue",items:[
-      "I created / edited the story / narrative document, including character design, narrative structure and dialogue lines.",
-      "I created dialogue trees using Scriptable Objects with different dialogue options.",
-      "I implemented Level 1, 2 and 3 dialogues, NPC triggers and the necessary checks and events."
+      "I wrote and maintained the narrative design document, character designs, story structure, dialogue and progression checks.",
+      "I built a custom Scriptable Object dialogue system with branching choices, typewriter text and skip/continue controls.",
+      "I implemented dialogue trees, NPC triggers, conditional events and objective updates across Levels 1, 2 and 3.",
+      "I adapted my reusable Bool Manager to manage narrative, objective and gameplay conditions.",
+      "I added automatic NPC conversations, character-specific dialogue and smooth camera focus during conversations.",
+      "I designed journal-driven chapter introductions with animated text, narration, camera transitions and fades."
     ]},
     {title:"UI, Settings & Player Inputs",items:[
-      "I created initial UI design concepts in Canva.",
-      "I updated the dialogue UI and added interact text so players know what button to press.",
-      "I created player input actions for movement, interactions, inventory and the main menu.",
-      "I made the UI icons change between keyboard / mouse and controller.",
-      "I added keybinding, dialogue speed and brightness settings."
+      "I designed UI concepts in Canva and implemented the game's menus, HUD and interface elements.",
+      "I designed and polished the main menu and in-game settings using render textures, character previews and animated buttons.",
+      "I implemented press-any-key, new game, continue and settings functionality with smooth transitions.",
+      "I implemented keyboard/mouse and Xbox controller input actions, adaptive animated button prompts and customised input sprites.",
+      "I developed customisable keybinds with conflict handling, dialogue speed, brightness, audio, tips and reset settings.",
+      "I refined dialogue readability and contextual NPC, item, bed and oxygen refill interaction prompts.",
+      "I developed queued, video-based tutorials with dynamic button prompts and item-triggered tips to improve onboarding."
     ]},
     {title:"Inventory, Journal & Survival Mechanics",items:[
-      "I created an inventory system using Scriptable Objects.",
-      "I created journal pages for diary entries and objectives.",
-      "I fixed the oxygen drain logic and created the energy logic.",
-      "I created oxygen and energy radial fill UI elements.",
-      "I added oxygen tank logic to work with the inventory.",
-      "I implemented the bed sleeping mechanic and day & night cycle."
+      "I created a Scriptable Object inventory system with item pickup, equip, slot selection, dropping and bound-item safeguards.",
+      "I polished inventory slot visuals and added context-sensitive item interaction and usage feedback.",
+      "I created a journal with diary entries, page navigation, objective checklists, item-pickup objectives and objective navigation indicators.",
+      "I fixed and improved oxygen depletion, implemented energy/stamina depletion and designed responsive radial stat UI with fade transitions.",
+      "I integrated oxygen tanks with inventory checks and built a hold-to-refill mechanic at oxygen stations.",
+      "I implemented sleeping, energy replenishment and immersive sleeping transitions."
     ]},
-    {title:"Level Set Up, Audio & Polish",items:[
-      "I set up and polished Level 1, 2 and 3 with dialogue triggers, checks and assets.",
-      "I created a cel shading lit material and added companion animations.",
-      "I implemented animations for character models and UI elements.",
-      "I implemented music and SFX into FMOD.",
-      "I worked on spatial audio and dialogue audio.",
-      "I recorded and edited my own voice for NPC dialogue audio.",
-      "I updated the lighting and fog for better visibility at night.",
-      "I implemented save & load with a JSON file and player death logic."
+    {title:"Level Design, Scene Setup & Polish",items:[
+      "I contributed to level design and set up and polished Levels 1, 2 and 3, integrating assets, dialogue, triggers and objectives.",
+      "I implemented the Venture Forth mechanic, persistent player handling, scene teleportation and loading transitions.",
+      "I developed the day and night cycle with time UI, changing skyboxes, ambient lighting, fog and timed lanterns.",
+      "I created lit cel-shading materials, applied them to level assets and refined mountain scale and sleeping bag placement.",
+      "I integrated and refined the playable game loop and chapter progression across scenes."
     ]},
-    {title:"Documents, Scheduling & Playtesting",items:[
-      "I edited the schedule layout and colour coordination.",
-      "I worked on my role and risk assessment strategies in the project plan.",
-      "I created / edited the Breaking Point survey questions and sections.",
-      "I edited the asset list format for the animators.",
-      "I added a tips function with button prompts, text and video after playtesting feedback."
+    {title:"Character Animations & Audio Implementation",items:[
+      "I implemented animations for player and companion character models using blend trees, as well as UI animations.",
+      "I imported supplied music and sound effects into FMOD, creating events, buses and volume controls.",
+      "I built an Audio Manager with configurable music/SFX states, looping and smooth transitions.",
+      "I recorded and edited my own voice in Audacity for NPC dialogue audio, creating varied-pitch letter-based speech for dialogue and cinematics.",
+      "I implemented spatial audio for NPC conversations and footsteps, synchronising walking and sprinting sounds with animation events.",
+      "I implemented oxygen refill audio and adaptive breathing sound effects that intensify as oxygen depletes."
+    ]},
+    {title:"Save & Load, Testing & Bug Fixes",items:[
+      "I built an encrypted JSON save/load system for dialogue, journal, inventory, player stats, time, position, conditions and object states.",
+      "I implemented autosaving on sleep and level progression, game-over transitions, checkpoint recovery and camp safety.",
+      "I fixed issues with journal pagination, inventory interactions, oxygen and energy stats, and dialogue audio.",
+      "I resolved conditional cutscene triggers, camera raycast issues and QTE-related player movement errors.",
+      "I tested and integrated gameplay systems, addressed regressions and refined mechanics in response to playtest feedback."
+    ]},
+    {title:"Project Management & Team Coordination",items:[
+      "I took on substantial day-to-day project management responsibilities alongside my game design and programming work.",
+      "I organised and led team meetings, communicated priorities and followed up on progress and deadlines.",
+      "I maintained the Trello board, assigned tasks and established priority labels to organise development.",
+      "I coordinated design, programming, animation and audio tasks, tracked asset completion and supported teammates with Unity.",
+      "I coordinated GitHub updates through Discord to improve communication and reduce integration conflicts.",
+      "I stepped in to complete unfinished systems and adapt the schedule to keep the project moving towards playable builds."
+    ]},
+    {title:"Documentation, Playtesting & Marketing",items:[
+      "I created and maintained the development schedule and reformatted the animator asset list for tracking assigned assets.",
+      "I contributed to the project plan, including my role and risk assessment strategies.",
+      "I created the Breaking Point playtest survey, recruited testers and translated audience feedback into practical improvements.",
+      "I maintained development documentation and meeting minutes throughout the project.",
+      "I designed and polished the itch.io project page using supplied banner art, gameplay screenshots, narrative copy and typography."
     ]}
   ],
   gameplay:[
@@ -3626,9 +3651,21 @@ const games = [
     ["Intro to Chapters Cutscene Design","Chapter introduction cutscene design.","assets/breaking-point-intro-chapters-cutscene.mp4",null]
   ],
   technical:[
-    ["Systems Implementation","Unity gameplay systems and integration.",null,null],
-    ["Events & Game Logic","Dialogue triggers, conditional checks and progression logic.",null,null],
-    ["Save & Load Systems","JSON save/load and checkpoint implementation.",null,null]
+    ["Main Menu & Settings Implementation","Unity menu scene setup, settings panels and animated UI transitions.",null,null],
+    ["UI Layouts & Sprite Prototyping","Initial UI layouts and hand-crafted radial sprite prototypes before implementation.",null,null],
+    ["Player Input System & Adaptive UI","Input action maps, keyboard/controller bindings and input-dependent interaction prompts.",null,null],
+    ["Dialogue System Implementation","Scriptable dialogue data, NPC interaction conditions, dialogue triggers and early functionality tests.",null,null],
+    ["Inventory System Implementation","Early pickup prototype, protected items and look-based item interactions.",null,null],
+    ["Journal & Objective System Implementation","Journal prototype setup and objective checklist updates based on item pickups.",null,null],
+    ["Tutorial & Tips System","Tip prototypes, input icon updates and contextual tutorial triggers.",null,null],
+    ["Survival Systems Implementation","Oxygen and energy management, tank availability, sleeping and refill interactions.",null,null],
+    ["Save & Load System Implementation","Development recordings demonstrating saving, restoring progress and player-death recovery.",null,null],
+    ["Scene & Chapter Progression Implementation","Reusable condition checks, chapter opening sequences, and progression between scenes.",null,null],
+    ["Level Design & Scene Setup","Mountain environment scaling and base-camp arrangement in the Unity Scene view.",null,null],
+    ["Day & Night Cycle & Visual Effects","Time-driven lighting, ambient lighting updates and cel-shaded materials.",null,null],
+    ["Character & UI Animation Implementation","Animation assets and tests for model animations and animated input UI.",null,null],
+    ["Audio Implementation & FMOD","Voice recording and editing, FMOD event setup, mixer buses and Unity audio integration.",null,null],
+    ["Debugging & Problem Solving","Evidence of diagnosed and fixed issues during development, including interaction, state and scene-loading issues.",null,null]
   ],
   meta:[["Genre","3D narrative adventure / climbing"],["Platform","Windows · macOS (Apple Silicon)"],["Duration","6 months"],["Team size","6 (including me)"],["Engine","Unity"],["Tools","Unity · C# · FMOD"],["Status","Proof of Concept"]],
   link:"https://bun-bao.itch.io/breaking-point"
@@ -3880,6 +3917,293 @@ const shadowsGalleries={
   ["Night Vision Volume","assets/shadows-night-vision-volume.png"]
  ]
 };
+const bpTechnicalGalleries={
+  "Main Menu & Settings Implementation": [
+    [
+      "Main Menu Scene Setup",
+      "assets/breaking-point-technical-main-menu-scene.png"
+    ],
+    [
+      "Settings UI Setup",
+      "assets/breaking-point-technical-settings-ui-setup.png"
+    ],
+    [
+      "Menu Buttons & Transitions",
+      "assets/breaking-point-technical-menu-button-transitions.mp4"
+    ],
+    [
+      "Main Menu Sign Update",
+      "assets/breaking-point-technical-main-menu-sign.png"
+    ]
+  ],
+  "UI Layouts & Sprite Prototyping": [
+    [
+      "Title Screen Draft",
+      "assets/breaking-point-technical-title-screen-draft.png"
+    ],
+    [
+      "Dialogue UI Draft",
+      "assets/breaking-point-technical-dialogue-ui-draft.png"
+    ],
+    [
+      "Inventory UI Draft",
+      "assets/breaking-point-technical-inventory-ui-draft.png"
+    ],
+    [
+      "Oxygen & Energy UI Draft",
+      "assets/breaking-point-technical-survival-ui-draft.png"
+    ],
+    [
+      "Radial Outline Sprite",
+      "assets/breaking-point-technical-radial-outline-sprite.png"
+    ],
+    [
+      "Radial Fill Sprite",
+      "assets/breaking-point-technical-radial-fill-sprite.png"
+    ],
+    [
+      "Settings UI Draft",
+      "assets/breaking-point-technical-settings-draft.png"
+    ]
+  ],
+  "Player Input System & Adaptive UI": [
+    [
+      "Input Actions & Bindings",
+      "assets/breaking-point-technical-input-actions.png"
+    ],
+    [
+      "Keybind Settings Manager",
+      "assets/breaking-point-technical-keybind-settings-manager.png"
+    ],
+    [
+      "Keybind Animation Assets",
+      "assets/breaking-point-technical-keybind-animation-assets.png"
+    ],
+    [
+      "Controller Button Prompt Test",
+      "assets/breaking-point-technical-controller-button-prompt.png"
+    ],
+    [
+      "Adaptive Inputs & Animated Icons Test",
+      "assets/breaking-point-technical-adaptive-input-icons.mp4"
+    ]
+  ],
+  "Dialogue System Implementation": [
+    [
+      "Dialogue Tree Scriptable Object",
+      "assets/breaking-point-technical-dialogue-tree.png"
+    ],
+    [
+      "NPC Dialogue Inspector",
+      "assets/breaking-point-technical-npc-dialogue-inspector.png"
+    ],
+    [
+      "Level 2 Dialogue Trigger Setup",
+      "assets/breaking-point-technical-level-2-dialogue-trigger.png"
+    ],
+    [
+      "Revamped Dialogue System Test",
+      "assets/breaking-point-technical-dialogue-revamp-test.mp4"
+    ],
+    [
+      "Automatic NPC Conversations Test",
+      "assets/breaking-point-technical-automatic-npc-dialogue.mp4"
+    ]
+  ],
+  "Inventory System Implementation": [
+    [
+      "Bound Item Logic Test",
+      "assets/breaking-point-technical-inventory-bound-items.mp4"
+    ],
+    [
+      "Look-Based Pickup Test",
+      "assets/breaking-point-technical-inventory-look-based-pickup.mp4"
+    ],
+    [
+      "Initial Pickup Prototype",
+      "assets/breaking-point-technical-inventory-first-prototype.png"
+    ]
+  ],
+  "Journal & Objective System Implementation": [
+    [
+      "Journal Prototype Setup",
+      "assets/breaking-point-technical-journal-prototype-setup.png"
+    ],
+    [
+      "Journal Checklist & Duplicate Page Fix",
+      "assets/breaking-point-technical-journal-checklist-test.mp4"
+    ]
+  ],
+  "Tutorial & Tips System": [
+    [
+      "Tips Prototype",
+      "assets/breaking-point-technical-tips-prototype.mp4"
+    ],
+    [
+      "Item Pickup Triggers Tips",
+      "assets/breaking-point-technical-tips-item-pickup.mp4"
+    ],
+    [
+      "Mouse Buttons & Tips Manager Update",
+      "assets/breaking-point-technical-tips-manager.mp4"
+    ]
+  ],
+  "Survival Systems Implementation": [
+    [
+      "Oxygen & Energy Setup",
+      "assets/breaking-point-technical-oxygen-energy-setup.png"
+    ],
+    [
+      "Oxygen Tank Availability Test",
+      "assets/breaking-point-technical-oxygen-tank-availability.mp4"
+    ],
+    [
+      "Energy Restoration Test",
+      "assets/breaking-point-technical-sleep-energy-restoration.mp4"
+    ],
+    [
+      "Bed Mesh & Sleeping Setup",
+      "assets/breaking-point-technical-bed-mesh-setup.png"
+    ],
+    [
+      "Look-Based Oxygen Refill Test",
+      "assets/breaking-point-technical-oxygen-refill-interaction.mp4"
+    ]
+  ],
+  "Save & Load System Implementation": [
+    [
+      "Save & Load Test",
+      "assets/breaking-point-technical-save-load-test.mp4"
+    ],
+    [
+      "Player Death & Checkpoint Logic",
+      "assets/breaking-point-technical-player-death-logic-test.mp4"
+    ]
+  ],
+  "Scene & Chapter Progression Implementation": [
+    [
+      "Bool Manager C#",
+      "assets/breaking-point-technical-bool-manager.png"
+    ],
+    [
+      "Chapter Opening Sequence Prototype",
+      "assets/breaking-point-technical-chapter-opening-prototype.mp4"
+    ],
+    [
+      "Conditional Cutscene Trigger Setup",
+      "assets/breaking-point-technical-conditional-cutscene-trigger.png"
+    ],
+    [
+      "Venture Forth Scene Transition Test",
+      "assets/breaking-point-technical-venture-forth-transition.mp4"
+    ]
+  ],
+  "Level Design & Scene Setup": [
+    [
+      "Mountain Environment Layout",
+      "assets/breaking-point-technical-mountain-environment-layout.png"
+    ],
+    [
+      "Base Camp Tent Placement",
+      "assets/breaking-point-technical-base-camp-tent-placement.png"
+    ],
+    [
+      "Base Camp Environment Setup",
+      "assets/breaking-point-technical-base-camp-environment-setup.png"
+    ]
+  ],
+  "Day & Night Cycle & Visual Effects": [
+    [
+      "Day & Night Cycle Prototype",
+      "assets/breaking-point-technical-day-night-prototype.mp4"
+    ],
+    [
+      "Ambient Lighting Gradient",
+      "assets/breaking-point-technical-ambient-lighting-gradient.png"
+    ],
+    [
+      "Cel Shading Shader Graph",
+      "assets/breaking-point-technical-cel-shading-shader-graph.png"
+    ]
+  ],
+  "Character & UI Animation Implementation": [
+    [
+      "Input Icon Animation Timeline",
+      "assets/breaking-point-technical-input-icon-animation-timeline.png"
+    ],
+    [
+      "Phillip Character Animation Test",
+      "assets/breaking-point-technical-phillip-animation-test.mp4"
+    ],
+    [
+      "Player Animation & Audio Test",
+      "assets/breaking-point-technical-player-animation-audio-test.mp4"
+    ]
+  ],
+  "Audio Implementation & FMOD": [
+    [
+      "NPC Voice Editing in Audacity",
+      "assets/breaking-point-technical-npc-voice-editing.png"
+    ],
+    [
+      "Dialogue Events in FMOD",
+      "assets/breaking-point-technical-fmod-dialogue-events.png"
+    ],
+    [
+      "Music & Sound Effect Events",
+      "assets/breaking-point-technical-fmod-sfx-events.png"
+    ],
+    [
+      "FMOD Mixer Buses",
+      "assets/breaking-point-technical-fmod-mixer-buses.png"
+    ],
+    [
+      "Unity Audio Manager",
+      "assets/breaking-point-technical-audio-manager-inspector.png"
+    ],
+    [
+      "Spatial Dialogue Audio Test",
+      "assets/breaking-point-technical-spatial-audio-test.mp4"
+    ]
+  ],
+  "Debugging & Problem Solving": [
+    [
+      "Cutscene Raycast Bug",
+      "assets/breaking-point-technical-cutscene-raycast-bug.png"
+    ],
+    [
+      "QTE Scene Load Integration Fix",
+      "assets/breaking-point-technical-qte-scene-load-fix.png"
+    ],
+    [
+      "Conditional Cutscene Fix Test",
+      "assets/breaking-point-technical-conditional-cutscene-fix.mp4"
+    ],
+    [
+      "Journal Input Lock Fix Test",
+      "assets/breaking-point-technical-journal-input-lock-fix.mp4"
+    ],
+    [
+      "Oxygen UI Glitch Fix Test",
+      "assets/breaking-point-technical-oxygen-ui-glitch-fix.mp4"
+    ]
+  ]
+};
+
+// Breaking Point technical contributions: images and video clips share the existing gallery styling.
+function bpTechnicalMedia(label,src){
+ const safe=escapeHTML(src),alt=escapeHTML(label);
+ return /\.mp4$/i.test(src)
+  ? `<video src="${safe}" controls playsinline preload="metadata" aria-label="${alt} development recording"></video>`
+  : `<img src="${safe}" alt="${alt}" loading="lazy" style="display:block;width:auto;height:auto;object-fit:contain;cursor:zoom-in">`;
+}
+function bpTechnicalGallery(name){
+ const items=bpTechnicalGalleries[name];
+ const group=Object.keys(bpTechnicalGalleries).indexOf(name);
+ const panelId=`bp-tech-panel-${group}`;
+ return `<div class="survival-tabs" role="tablist" aria-label="${escapeHTML(name)} media">${items.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" id="bp-tech-tab-${group}-${i}" aria-controls="${panelId}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-bp-tech-tab="${i}">${escapeHTML(label)}</button>`).join('')}</div><div id="${panelId}" class="survival-player" role="tabpanel" aria-labelledby="bp-tech-tab-${group}-0">${bpTechnicalMedia(...items[0])}</div>`;
+}
+
 function openModal(kind){
  resetModalVideos();
  const g=games[+drawer.dataset.game],items=g[kind],title=kind==='gameplay'?'Gameplay Design Contributions':'Technical Design Contributions';
@@ -3950,9 +4274,37 @@ function openModal(kind){
    const clips=galleries[name];
    return `<div class="survival-tabs" role="tablist" aria-label="${escapeHTML(name)} videos">${clips.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" data-clip-tab="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player">${["Level Design","Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name)?`<img src="${clips[0][1]}" alt="${escapeHTML(clips[0][0])}" style="display:block;width:100%;height:auto;object-fit:contain">`:`<video controls playsinline preload="metadata" src="${clips[0][1]}" aria-label="${clips[0][0]} footage"></video>`}</div>`;
  };
- document.getElementById('game-modal-content').innerHTML=`<h2>${title}</h2>${items.map(([name,desc,img],idx)=>`<section class="game-evidence game-evidence--visual" data-evidence-name="${escapeHTML(name)}"><div class="game-evidence-label"><span class="game-evidence-number">${String(idx+1).padStart(2,'0')}</span><h3>${escapeHTML(name)}</h3><span class="game-evidence-line" aria-hidden="true"></span></div>${(g.title === "Shadows of the Past" && shadowsGalleries[name]) ? shadowsGallery(name) : (g.title === "Celestria" && name === "Dialogue System Implementation") ? celestriaDialogueGallery() : (g.title === "Celestria" && name === "Level Design") ? celestriaLevelGallery() : ((g.title === "Breaking Point") || (g.title === "Mental Maze - The Asylum Experiment" && name === "Level Design" || g.title === "Dance Beatz" && ["Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name))) && galleries[name] ? clipGallery(name) : ((g.title === "Environmental Cleanup" || (g.title === "August In Maplewood" && ["Dreams Design","Worldbuilding","Reminders Phone App","Puzzles","NPC Dialogue","Dream Setups","Phone Setup","Dialogue Setups","NPC Setup","Puzzles Setup"].includes(name)) || (g.title === "Carlos The Penguin!" && ["Main Menu UI Design","Tutorial Onboarding","Powerups","UI Sprites","2D Sprites in Aseprite"].includes(name))) && ecTabs[name] ? ecGallery(name) : (img?mediaMarkup(name,img):(g.title === "Environmental Cleanup" ? `<div class="ec-media-slot"></div>` : (desc?`<p>${escapeHTML(desc)}</p>`:``))))}</section>`).join('')}`;
+ document.getElementById('game-modal-content').innerHTML=`<h2>${title}</h2>${items.map(([name,desc,img],idx)=>`<section class="game-evidence game-evidence--visual" data-evidence-name="${escapeHTML(name)}"><div class="game-evidence-label"><span class="game-evidence-number">${String(idx+1).padStart(2,'0')}</span><h3>${escapeHTML(name)}</h3><span class="game-evidence-line" aria-hidden="true"></span></div>${(g.title === "Breaking Point" && kind === "technical" && bpTechnicalGalleries[name]) ? bpTechnicalGallery(name) : (g.title === "Shadows of the Past" && shadowsGalleries[name]) ? shadowsGallery(name) : (g.title === "Celestria" && name === "Dialogue System Implementation") ? celestriaDialogueGallery() : (g.title === "Celestria" && name === "Level Design") ? celestriaLevelGallery() : ((g.title === "Breaking Point") || (g.title === "Mental Maze - The Asylum Experiment" && name === "Level Design" || g.title === "Dance Beatz" && ["Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name))) && galleries[name] ? clipGallery(name) : ((g.title === "Environmental Cleanup" || (g.title === "August In Maplewood" && ["Dreams Design","Worldbuilding","Reminders Phone App","Puzzles","NPC Dialogue","Dream Setups","Phone Setup","Dialogue Setups","NPC Setup","Puzzles Setup"].includes(name)) || (g.title === "Carlos The Penguin!" && ["Main Menu UI Design","Tutorial Onboarding","Powerups","UI Sprites","2D Sprites in Aseprite"].includes(name))) && ecTabs[name] ? ecGallery(name) : (img?mediaMarkup(name,img):(g.title === "Environmental Cleanup" ? `<div class="ec-media-slot"></div>` : (desc?`<p>${escapeHTML(desc)}</p>`:``))))}</section>`).join('')}`;
  modal.hidden=false;modal.setAttribute('aria-hidden','false');modal.querySelector('.game-modal-panel').focus();
 }
+
+// Scope gallery events to Breaking Point's technical card and swap media types safely.
+document.getElementById('game-modal-content').addEventListener('click',e=>{
+ const tab=e.target.closest('[data-bp-tech-tab]');
+ if(!tab||tab.getAttribute('aria-selected')==='true')return;
+ const section=tab.closest('.game-evidence');
+ const selected=bpTechnicalGalleries[section?.dataset.evidenceName]?.[Number(tab.dataset.bpTechTab)];
+ const panel=section?.querySelector('.survival-player');
+ if(!selected||!panel)return;
+ const oldVideo=panel.querySelector('video');
+ if(oldVideo){oldVideo.pause();oldVideo.removeAttribute('src');oldVideo.load();}
+ panel.innerHTML=bpTechnicalMedia(...selected);
+ panel.setAttribute('aria-labelledby',tab.id);
+ section.querySelectorAll('[data-bp-tech-tab]').forEach(button=>{
+  const active=button===tab;
+  button.setAttribute('aria-selected',String(active));
+  button.tabIndex=active?0:-1;
+ });
+});
+document.getElementById('game-modal-content').addEventListener('keydown',e=>{
+ const tab=e.target.closest('[data-bp-tech-tab]');
+ if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ const buttons=[...tab.closest('.game-evidence').querySelectorAll('[data-bp-tech-tab]')];
+ const i=buttons.indexOf(tab);
+ const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+ e.preventDefault();buttons[next].focus();buttons[next].click();
+});
+
 // Shadows of the Past screenshot galleries: each gallery is scoped to its own section.
 document.getElementById('game-modal-content').addEventListener('click',e=>{
  const tab=e.target.closest('[data-shadows-floor]');
@@ -4315,7 +4667,7 @@ go(0);
   const selector = '.game-evidence.game-evidence--visual :is(img, video)';
   // Ratios measured from the supplied portfolio media, including all gallery tabs.
   // Use these immediately, even before lazy images and video metadata load.
-  const measuredRatios = {"assets/breaking-point-narrative-dialogue.mp4":1.7777777777777777,"assets/breaking-point-journal-objectives.mp4":1.7777777777777777,"assets/breaking-point-inventory-item-interactions.mp4":1.7777777777777777,"assets/breaking-point-oxygen-stamina-ui.mp4":1.7777777777777777,"assets/breaking-point-oxygen-draining.mp4":1.7777777777777777,"assets/breaking-point-stamina-depletion.mp4":1.7777777777777777,"assets/breaking-point-sleep-mechanic.mp4":1.7777777777777777,"assets/breaking-point-tips-mechanic.mp4":1.7777777777777777,"assets/breaking-point-customisable-keybinds.mp4":1.7777777777777777,"assets/breaking-point-level-progression.mp4":1.7777777777777777,"assets/breaking-point-qte-mechanic.mp4":1.7777777777777777,"assets/breaking-point-player-death-checkpoint.mp4":1.7777777777777777,"assets/breaking-point-game-loop.mp4":1.7777777777777777,"assets/breaking-point-intro-chapters-cutscene.mp4":1.7777777777777777,"assets/mental-level-library.png":1.989769820971867,"assets/mental-level-office.png":1.989769820971867,"assets/mental-level-door.png":1.989769820971867,"assets/mental-level-chair.png":1.989769820971867,"assets/mental-level-bench.png":1.989769820971867,"assets/mental-main-menu.mp4":1.7777777777777777,"assets/mental-onboarding.mp4":1.7777777777777777,"assets/mental-books-lore.mp4":1.7777777777777777,"assets/mental-computer-mechanic.mp4":1.7777777777777777,"assets/mental-door-grade.mp4":1.7777777777777777,"assets/mental-render-texture-audio.mp4":1.7777777777777777,"assets/mental-computer-ui.png":2.122186495176849,"assets/mental-render-textures-audio.png":2.2520808561236625,"assets/dance-app-showcase.mp4":0.4623287671232877,"assets/dance-song-clip.mp4":0.4623287671232877,"assets/dance-menu.png":0.462,"assets/dance-tutorial.png":0.458,"assets/dance-leaderboard.png":0.456,"assets/dance-sprites/Mobile Game Menu Background.png":0.5,"assets/dance-sprites/Penguin.png":4.5,"assets/dance-sprites/Mobile Game Background.png":0.5,"embedded-firework":3.8620689655172415,"assets/dance-sprites/Side Left Arrow.png":2,"assets/dance-sprites/Side Right Arrow.png":2,"assets/dance-sprites/Down Arrow.png":2,"assets/dance-sprites/Up Arrow.png":2,"assets/dance-sprites/Falling Down Arrows/Side Left Arrow.png":4,"assets/dance-sprites/Falling Down Arrows/Side Right Arrow.png":4,"assets/dance-sprites/Falling Down Arrows/Down Arrow.png":4,"assets/dance-sprites/Falling Down Arrows/Up Arrow.png":4,"assets/dance-sprites/UI/Dance Beatz Title.png":4.375,"assets/dance-sprites/UI/Yes Button.png":6,"assets/dance-sprites/UI/Ranking Button.png":6,"assets/dance-sprites/UI/Menu Button.png":6,"assets/dance-sprites/UI/Exit Button.png":6,"assets/dance-sprites/UI/Button Template.png":6,"assets/dance-sprites/UI/Options Button.png":6,"assets/dance-sprites/UI/No Button.png":6,"assets/dance-sprites/UI/Heart Icon.png":8.5,"assets/dance-sprites/UI/UI Background.png":17.82857142857143,"assets/dance-sprites/UI/Tutorial Button.png":6,"assets/dance-sprites/UI/Select Button.png":6,"assets/dance-sprites/UI/Restart Button.png":6,"assets/dance-sprites/UI/Bar.png":40,"assets/dance-sprites/UI/Submit Button.png":6,"assets/dance-sprites/UI/Pause Button.png":2,"assets/dance-sprites/UI/Play Button.png":6,"assets/dance-sprites/Words/x letter.png":2,"assets/dance-sprites/Words/perfect word.png":10,"assets/dance-sprites/Words/miss word.png":6.375,"assets/dance-sprites/Words/late word.png":6,"assets/dance-sprites/Words/great word.png":7.625,"assets/dance-sprites/Words/combo word.png":7.875,"assets/dance-sprites/Words/early word.png":7.375,"assets/dance-audio-detection.png":1.9151696606786428,"assets/dance-animations.png":1.4491525423728813,"assets/dance-hierarchy.png":0.9550359712230215,"assets/dance-working-aseprite.png":1.4327217125382263,"assets/environmental-level-design.png":1.7237960339943343,"assets/environmental-main-menu.mp4":1.7777777777777777,"assets/environmental-character-selection.mp4":1.7777777777777777,"assets/carlos-idle-left.png":3,"assets/carlos-idle-right.png":3,"assets/carlos-walk-left.png":9,"assets/carlos-walk-right.png":9,"assets/environmental-penguin-bin-peak.png":6,"assets/environmental-cat-bin-peak.png":6,"assets/environmental-play-button.png":6,"assets/environmental-select-button.png":6,"assets/environmental-options-button.png":6,"assets/environmental-quit-button.png":6,"assets/environmental-left-arrow.png":1.8666666666666667,"assets/environmental-right-arrow.png":1.8666666666666667,"assets/environmental-main-menu-background.png":2,"assets/environmental-ui-background.png":1.03125,"assets/environmental-x-button.png":1,"assets/environmental-main-menu-interactable.mp4":1.7777777777777777,"assets/environmental-character-selection-technical.png":2.160409556313993,"assets/environmental-tilemap-implementation.png":2.3866855524079322,"assets/environmental-sprite-animations.png":1.3893229166666667,"assets/environmental-carlos-player-movement.mp4":1.7777777777777777,"assets/environmental-raymond-player-movement.mp4":1.7777777777777777,"assets/environmental-player-movement-unity.png":2.5311614730878187,"assets/environmental-audio-showcase.mp4":1.7777777777777777,"assets/environmental-audio-implementation.mp4":1.7777777777777777,"assets/environmental-working-in-aseprite.png":1.9730250481695568,"assets/celestria-intro-narrative.mp4":1.7777777777777777,"assets/celestria-main-menu-ui.mp4":1.7777777777777777,"assets/celestria-dialogue-system.mp4":1.7777777777777777,"assets/celestria-different-companions.mp4":1.7777777777777777,"assets/celestria-bonding-player-stats.mp4":1.7777777777777777,"assets/celestria-level-outdoors.png":1.8896457765667576,"assets/celestria-level-store.png":1.8896457765667576,"assets/celestria-level-adventure.png":1.8896457765667576,"assets/celestria-environmental-audio.mp4":1.7777777777777777,"assets/celestria-dialogue-manager.png":1.3763157894736842,"assets/celestria-dialogue-scriptable-object.png":0.6248477466504263,"assets/celestria-dialogue-npc-controller.png":1.123644251626898,"assets/celestria-companion-quiz-implementation.png":0.6324062877871826,"assets/celestria-companion-bonding-stats-implementation.png":1.6955074875207987,"assets/celestria-enemies-concept.mp4":1.7777777777777777,"assets/celestria-level-design-construction.mp4":1.7777777777777777,"assets/shadows-floorplan-first-floor.png":1,"assets/shadows-floorplan-second-floor.png":1,"assets/shadows-greybox-first-floor.png":1.6724565756823822,"assets/shadows-greybox-second-floor.png":1.6724565756823822,"assets/shadows-main-menu-ui.mp4":1.7777777777777777,"assets/shadows-atmosphere-night-vision.mp4":1.7777777777777777,"assets/shadows-enemy-audio-near-detection.mp4":1.7777777777777777,"assets/shadows-enemy-move-and-chase.mp4":1.7777777777777777,"assets/shadows-take-photo.mp4":1.7777777777777777,"assets/shadows-player-death.mp4":1.7777777777777777,"assets/shadows-camera-controller.png":0.7563451776649747,"assets/shadows-night-vision-volume.png":0.5525059665871122,"assets/shadows-navmesh-enemy-controller.png":2.540939597315436,"assets/shadows-enemy-audio-implementation.png":1.4929577464788732,"assets/shadows-environmental-lighting.png":0.9022457067371202,"assets/shadows-probuilder-greyboxing.png":2.345965770171149,"assets/shadows-camera-screen-render-texture.png":2.2093023255813953,"assets/carlos-timed-platforming.mp4":1.7777777777777777,"assets/carlos-level-design.png":1.9094922737306843,"assets/carlos-main-menu-ui.png":1.7902097902097902,"assets/carlos-main-menu-cutscene.mp4":1.7777777777777777,"assets/carlos-options-menu-volume-slider.mp4":1.7777777777777777,"assets/carlos-tutorial-starting.mp4":1.7777777777777777,"assets/carlos-tutorial-timer.png":1.601250977326036,"assets/carlos-tutorial-blue-fish.png":1.601250977326036,"assets/carlos-tutorial-red-fish.png":1.601250977326036,"assets/carlos-tutorial-seal.png":1.6,"assets/carlos-powerup-timer.mp4":1.7777777777777777,"assets/carlos-powerup-blue-fish.mp4":1.7777777777777777,"assets/carlos-powerup-red-fish.mp4":1.7777777777777777,"assets/carlos-enemy-seal.mp4":1.7777777777777777,"assets/carlos-ui-main-menu-button.png":8.0,"assets/carlos-ui-slider-button.png":1.0,"assets/carlos-ui-slider.png":16.0,"assets/carlos-ui-level-select-button.png":2.25,"assets/carlos-level-selection.mp4":1.7777777777777777,"assets/carlos-finishing-all-levels-end-animation.mp4":1.7777777777777777,"assets/carlos-player-movement-health.png":1.3178484107579462,"assets/carlos-main-menu-timeline-sequence.png":2.106476399560922,"assets/carlos-level-select-technical.png":2.328883495145631,"assets/carlos-animations-technical.png":1.3805220883534137,"assets/carlos-tilemap-grid.png":2.0790899241603467,"assets/carlos-enemy-technical.png":2.0242616033755274,"assets/carlos-aseprite-main-menu-button.png":1.2641975308641975,"assets/carlos-aseprite-slider-button.png":1.2603076923076924,"assets/carlos-aseprite-slider.png":1.2736318407960199,"assets/carlos-aseprite-level-select-button.png":1.27601246105919,"assets/august-main-menu-ui.mp4":1.7777777777777777,"assets/august-dream-day-1.mp4":1.7777777777777777,"assets/august-dream-day-2.mp4":1.7777777777777777,"assets/august-dream-day-3.mp4":1.7777777777777777,"assets/august-phone-onboarding.mp4":1.7777777777777777,"assets/august-worldbuilding-npcs.mp4":1.7777777777777777,"assets/august-worldbuilding-day-1-posters.mp4":1.7777777777777777,"assets/august-worldbuilding-day-2-posters.mp4":1.7777777777777777,"assets/august-worldbuilding-clues.mp4":1.7777777777777777,"assets/august-loading-scene-fixed.mp4":1.7777777777777777,"assets/august-reminder-new.mp4":1.7777777777777777,"assets/august-reminder-new-objective.mp4":1.7777777777777777,"assets/august-reminder-complete.mp4":1.7777777777777777,"assets/august-reminder-failed.mp4":1.7777777777777777,"assets/august-messages-app.mp4":1.7777777777777777,"assets/august-worldbuilding-npc-interactions.mp4":1.7777777777777777,"assets/august-shop-ui.mp4":1.7777777777777777,"assets/august-puzzle-environmental-inventory.mp4":1.7777777777777777,"assets/august-puzzle-new-objectives.mp4":1.7777777777777777,"assets/august-puzzle-torn-map.mp4":1.7777777777777777,"assets/august-puzzle-x-marks-the-spot.mp4":1.7777777777777777,"assets/august-puzzle-different-branches.mp4":1.7777777777777777,"assets/august-npc-dialogue.mp4":1.7777777777777777,"assets/august-npc-movement-dialogue.mp4":1.7777777777777777,"assets/august-npc-multiple-timed-movement.mp4":1.7777777777777777,"assets/august-dialogue-options.mp4":1.7777777777777777,"assets/august-worldbuilding-interact-with-objects.mp4":1.7777777777777777,"assets/august-cutscene-direction-credits.mp4":1.7777777777777777,"assets/august-technical-main-menu-setup.png":2.1009988901220864,"assets/august-technical-dream-post-processing.png":1.9968782518210197,"assets/august-technical-dream-1.mp4":1.7777777777777777,"assets/august-technical-dream-2.mp4":1.7777777777777777,"assets/august-technical-dream-3.mp4":1.7777777777777777,"assets/august-technical-phone-onboarding.png":2.0458422174840085,"assets/august-technical-phone-mechanic.mp4":1.7777777777777777,"assets/august-technical-dialogue-document.png":2.625170998632011,"assets/august-technical-dialogue-trigger.png":1.926706827309237,"assets/august-technical-dialogue-interact.png":1.9170829170829171,"assets/august-technical-npc-navmesh-leaving.png":2.1659142212189617,"assets/august-technical-npc-walk-location.png":1.9521871820956256,"assets/august-technical-npc-camera-follow.png":1.934475806451613,"assets/august-technical-inventory-item-checks.png":2.1298557158712543,"assets/august-technical-puzzle-torn-map.png":2.3373934226552984,"assets/august-technical-puzzle-alarm.png":1.9968782518210197,"assets/august-technical-puzzle-locker.png":2.1782065834279227,"assets/breaking-point-main-menu.mp4":1.7777777777777777,"assets/breaking-point-dialogue-options.mp4":1.7777777777777777,"assets/breaking-point-choosing-dialogue-options.mp4":1.7777777777777777,"assets/breaking-point-dialogue-triggering-objectives.mp4":1.7777777777777777,"assets/breaking-point-journal-objective-completion.mp4":1.7777777777777777,"assets/breaking-point-objective-navigation-bar.mp4":1.7777777777777777,"assets/breaking-point-item-pickup-usage.mp4":1.7777777777777777,"assets/breaking-point-day-night-cycle.mp4":1.7777777777777777,"assets/breaking-point-interaction-prompts.mp4":1.7777777777777777,"assets/breaking-point-main-menu-overview.mp4":1.7777777777777777,"assets/breaking-point-main-menu-new-game.mp4":1.7777777777777777,"assets/breaking-point-main-menu-continue.mp4":1.7777777777777777,"assets/breaking-point-main-menu-settings.mp4":1.7777777777777777,"assets/breaking-point-main-menu-credits.mp4":1.7777777777777777,"assets/breaking-point-main-menu-quit.mp4":1.7777777777777777,"assets/breaking-point-general-settings.mp4":1.7777777777777777,"assets/breaking-point-settings-audio.mp4":1.7777777777777777,"assets/breaking-point-settings-brightness.mp4":1.7777777777777777,"assets/breaking-point-settings-keybinds.mp4":1.7777777777777777,"assets/breaking-point-settings-tips-enabled.mp4":1.7777777777777777,"assets/breaking-point-settings-tips-disabled.mp4":1.7777777777777777,"assets/breaking-point-settings-reset-to-default.mp4":1.7777777777777777,"assets/breaking-point-settings-resume-game.mp4":1.7777777777777777,"assets/breaking-point-settings-exit.mp4":1.7777777777777777,"assets/breaking-point-controller-support-xbox-icons.mp4":1.7777777777777777,"assets/breaking-point-controller-menu-settings.mp4":1.7777777777777777,"assets/breaking-point-environment-audio-music-journal-updates.mp4":1.7777777777777777,"assets/breaking-point-dialogue-environmental-audio.mp4":1.7777777777777777,"assets/breaking-point-npc-conversations-spatial-audio.mp4":1.7777777777777777,"assets/breaking-point-level-design-exploration.mp4":1.7777777777777777,"assets/breaking-point-character-animations-footstep-audio.mp4":1.7777777777777777,"assets/breaking-point-save-load-system.mp4":1.7777777777777777,"assets/breaking-point-oxygen-refill.mp4":1.7777777777777777,"assets/breaking-point-oxygen-breathing-sfx.mp4":1.7777777777777777};
+  const measuredRatios = {"assets/breaking-point-narrative-dialogue.mp4":1.7777777777777777,"assets/breaking-point-journal-objectives.mp4":1.7777777777777777,"assets/breaking-point-inventory-item-interactions.mp4":1.7777777777777777,"assets/breaking-point-oxygen-stamina-ui.mp4":1.7777777777777777,"assets/breaking-point-oxygen-draining.mp4":1.7777777777777777,"assets/breaking-point-stamina-depletion.mp4":1.7777777777777777,"assets/breaking-point-sleep-mechanic.mp4":1.7777777777777777,"assets/breaking-point-tips-mechanic.mp4":1.7777777777777777,"assets/breaking-point-customisable-keybinds.mp4":1.7777777777777777,"assets/breaking-point-level-progression.mp4":1.7777777777777777,"assets/breaking-point-qte-mechanic.mp4":1.7777777777777777,"assets/breaking-point-player-death-checkpoint.mp4":1.7777777777777777,"assets/breaking-point-game-loop.mp4":1.7777777777777777,"assets/breaking-point-intro-chapters-cutscene.mp4":1.7777777777777777,"assets/mental-level-library.png":1.989769820971867,"assets/mental-level-office.png":1.989769820971867,"assets/mental-level-door.png":1.989769820971867,"assets/mental-level-chair.png":1.989769820971867,"assets/mental-level-bench.png":1.989769820971867,"assets/mental-main-menu.mp4":1.7777777777777777,"assets/mental-onboarding.mp4":1.7777777777777777,"assets/mental-books-lore.mp4":1.7777777777777777,"assets/mental-computer-mechanic.mp4":1.7777777777777777,"assets/mental-door-grade.mp4":1.7777777777777777,"assets/mental-render-texture-audio.mp4":1.7777777777777777,"assets/mental-computer-ui.png":2.122186495176849,"assets/mental-render-textures-audio.png":2.2520808561236625,"assets/dance-app-showcase.mp4":0.4623287671232877,"assets/dance-song-clip.mp4":0.4623287671232877,"assets/dance-menu.png":0.462,"assets/dance-tutorial.png":0.458,"assets/dance-leaderboard.png":0.456,"assets/dance-sprites/Mobile Game Menu Background.png":0.5,"assets/dance-sprites/Penguin.png":4.5,"assets/dance-sprites/Mobile Game Background.png":0.5,"embedded-firework":3.8620689655172415,"assets/dance-sprites/Side Left Arrow.png":2,"assets/dance-sprites/Side Right Arrow.png":2,"assets/dance-sprites/Down Arrow.png":2,"assets/dance-sprites/Up Arrow.png":2,"assets/dance-sprites/Falling Down Arrows/Side Left Arrow.png":4,"assets/dance-sprites/Falling Down Arrows/Side Right Arrow.png":4,"assets/dance-sprites/Falling Down Arrows/Down Arrow.png":4,"assets/dance-sprites/Falling Down Arrows/Up Arrow.png":4,"assets/dance-sprites/UI/Dance Beatz Title.png":4.375,"assets/dance-sprites/UI/Yes Button.png":6,"assets/dance-sprites/UI/Ranking Button.png":6,"assets/dance-sprites/UI/Menu Button.png":6,"assets/dance-sprites/UI/Exit Button.png":6,"assets/dance-sprites/UI/Button Template.png":6,"assets/dance-sprites/UI/Options Button.png":6,"assets/dance-sprites/UI/No Button.png":6,"assets/dance-sprites/UI/Heart Icon.png":8.5,"assets/dance-sprites/UI/UI Background.png":17.82857142857143,"assets/dance-sprites/UI/Tutorial Button.png":6,"assets/dance-sprites/UI/Select Button.png":6,"assets/dance-sprites/UI/Restart Button.png":6,"assets/dance-sprites/UI/Bar.png":40,"assets/dance-sprites/UI/Submit Button.png":6,"assets/dance-sprites/UI/Pause Button.png":2,"assets/dance-sprites/UI/Play Button.png":6,"assets/dance-sprites/Words/x letter.png":2,"assets/dance-sprites/Words/perfect word.png":10,"assets/dance-sprites/Words/miss word.png":6.375,"assets/dance-sprites/Words/late word.png":6,"assets/dance-sprites/Words/great word.png":7.625,"assets/dance-sprites/Words/combo word.png":7.875,"assets/dance-sprites/Words/early word.png":7.375,"assets/dance-audio-detection.png":1.9151696606786428,"assets/dance-animations.png":1.4491525423728813,"assets/dance-hierarchy.png":0.9550359712230215,"assets/dance-working-aseprite.png":1.4327217125382263,"assets/environmental-level-design.png":1.7237960339943343,"assets/environmental-main-menu.mp4":1.7777777777777777,"assets/environmental-character-selection.mp4":1.7777777777777777,"assets/carlos-idle-left.png":3,"assets/carlos-idle-right.png":3,"assets/carlos-walk-left.png":9,"assets/carlos-walk-right.png":9,"assets/environmental-penguin-bin-peak.png":6,"assets/environmental-cat-bin-peak.png":6,"assets/environmental-play-button.png":6,"assets/environmental-select-button.png":6,"assets/environmental-options-button.png":6,"assets/environmental-quit-button.png":6,"assets/environmental-left-arrow.png":1.8666666666666667,"assets/environmental-right-arrow.png":1.8666666666666667,"assets/environmental-main-menu-background.png":2,"assets/environmental-ui-background.png":1.03125,"assets/environmental-x-button.png":1,"assets/environmental-main-menu-interactable.mp4":1.7777777777777777,"assets/environmental-character-selection-technical.png":2.160409556313993,"assets/environmental-tilemap-implementation.png":2.3866855524079322,"assets/environmental-sprite-animations.png":1.3893229166666667,"assets/environmental-carlos-player-movement.mp4":1.7777777777777777,"assets/environmental-raymond-player-movement.mp4":1.7777777777777777,"assets/environmental-player-movement-unity.png":2.5311614730878187,"assets/environmental-audio-showcase.mp4":1.7777777777777777,"assets/environmental-audio-implementation.mp4":1.7777777777777777,"assets/environmental-working-in-aseprite.png":1.9730250481695568,"assets/celestria-intro-narrative.mp4":1.7777777777777777,"assets/celestria-main-menu-ui.mp4":1.7777777777777777,"assets/celestria-dialogue-system.mp4":1.7777777777777777,"assets/celestria-different-companions.mp4":1.7777777777777777,"assets/celestria-bonding-player-stats.mp4":1.7777777777777777,"assets/celestria-level-outdoors.png":1.8896457765667576,"assets/celestria-level-store.png":1.8896457765667576,"assets/celestria-level-adventure.png":1.8896457765667576,"assets/celestria-environmental-audio.mp4":1.7777777777777777,"assets/celestria-dialogue-manager.png":1.3763157894736842,"assets/celestria-dialogue-scriptable-object.png":0.6248477466504263,"assets/celestria-dialogue-npc-controller.png":1.123644251626898,"assets/celestria-companion-quiz-implementation.png":0.6324062877871826,"assets/celestria-companion-bonding-stats-implementation.png":1.6955074875207987,"assets/celestria-enemies-concept.mp4":1.7777777777777777,"assets/celestria-level-design-construction.mp4":1.7777777777777777,"assets/shadows-floorplan-first-floor.png":1,"assets/shadows-floorplan-second-floor.png":1,"assets/shadows-greybox-first-floor.png":1.6724565756823822,"assets/shadows-greybox-second-floor.png":1.6724565756823822,"assets/shadows-main-menu-ui.mp4":1.7777777777777777,"assets/shadows-atmosphere-night-vision.mp4":1.7777777777777777,"assets/shadows-enemy-audio-near-detection.mp4":1.7777777777777777,"assets/shadows-enemy-move-and-chase.mp4":1.7777777777777777,"assets/shadows-take-photo.mp4":1.7777777777777777,"assets/shadows-player-death.mp4":1.7777777777777777,"assets/shadows-camera-controller.png":0.7563451776649747,"assets/shadows-night-vision-volume.png":0.5525059665871122,"assets/shadows-navmesh-enemy-controller.png":2.540939597315436,"assets/shadows-enemy-audio-implementation.png":1.4929577464788732,"assets/shadows-environmental-lighting.png":0.9022457067371202,"assets/shadows-probuilder-greyboxing.png":2.345965770171149,"assets/shadows-camera-screen-render-texture.png":2.2093023255813953,"assets/carlos-timed-platforming.mp4":1.7777777777777777,"assets/carlos-level-design.png":1.9094922737306843,"assets/carlos-main-menu-ui.png":1.7902097902097902,"assets/carlos-main-menu-cutscene.mp4":1.7777777777777777,"assets/carlos-options-menu-volume-slider.mp4":1.7777777777777777,"assets/carlos-tutorial-starting.mp4":1.7777777777777777,"assets/carlos-tutorial-timer.png":1.601250977326036,"assets/carlos-tutorial-blue-fish.png":1.601250977326036,"assets/carlos-tutorial-red-fish.png":1.601250977326036,"assets/carlos-tutorial-seal.png":1.6,"assets/carlos-powerup-timer.mp4":1.7777777777777777,"assets/carlos-powerup-blue-fish.mp4":1.7777777777777777,"assets/carlos-powerup-red-fish.mp4":1.7777777777777777,"assets/carlos-enemy-seal.mp4":1.7777777777777777,"assets/carlos-ui-main-menu-button.png":8.0,"assets/carlos-ui-slider-button.png":1.0,"assets/carlos-ui-slider.png":16.0,"assets/carlos-ui-level-select-button.png":2.25,"assets/carlos-level-selection.mp4":1.7777777777777777,"assets/carlos-finishing-all-levels-end-animation.mp4":1.7777777777777777,"assets/carlos-player-movement-health.png":1.3178484107579462,"assets/carlos-main-menu-timeline-sequence.png":2.106476399560922,"assets/carlos-level-select-technical.png":2.328883495145631,"assets/carlos-animations-technical.png":1.3805220883534137,"assets/carlos-tilemap-grid.png":2.0790899241603467,"assets/carlos-enemy-technical.png":2.0242616033755274,"assets/carlos-aseprite-main-menu-button.png":1.2641975308641975,"assets/carlos-aseprite-slider-button.png":1.2603076923076924,"assets/carlos-aseprite-slider.png":1.2736318407960199,"assets/carlos-aseprite-level-select-button.png":1.27601246105919,"assets/august-main-menu-ui.mp4":1.7777777777777777,"assets/august-dream-day-1.mp4":1.7777777777777777,"assets/august-dream-day-2.mp4":1.7777777777777777,"assets/august-dream-day-3.mp4":1.7777777777777777,"assets/august-phone-onboarding.mp4":1.7777777777777777,"assets/august-worldbuilding-npcs.mp4":1.7777777777777777,"assets/august-worldbuilding-day-1-posters.mp4":1.7777777777777777,"assets/august-worldbuilding-day-2-posters.mp4":1.7777777777777777,"assets/august-worldbuilding-clues.mp4":1.7777777777777777,"assets/august-loading-scene-fixed.mp4":1.7777777777777777,"assets/august-reminder-new.mp4":1.7777777777777777,"assets/august-reminder-new-objective.mp4":1.7777777777777777,"assets/august-reminder-complete.mp4":1.7777777777777777,"assets/august-reminder-failed.mp4":1.7777777777777777,"assets/august-messages-app.mp4":1.7777777777777777,"assets/august-worldbuilding-npc-interactions.mp4":1.7777777777777777,"assets/august-shop-ui.mp4":1.7777777777777777,"assets/august-puzzle-environmental-inventory.mp4":1.7777777777777777,"assets/august-puzzle-new-objectives.mp4":1.7777777777777777,"assets/august-puzzle-torn-map.mp4":1.7777777777777777,"assets/august-puzzle-x-marks-the-spot.mp4":1.7777777777777777,"assets/august-puzzle-different-branches.mp4":1.7777777777777777,"assets/august-npc-dialogue.mp4":1.7777777777777777,"assets/august-npc-movement-dialogue.mp4":1.7777777777777777,"assets/august-npc-multiple-timed-movement.mp4":1.7777777777777777,"assets/august-dialogue-options.mp4":1.7777777777777777,"assets/august-worldbuilding-interact-with-objects.mp4":1.7777777777777777,"assets/august-cutscene-direction-credits.mp4":1.7777777777777777,"assets/august-technical-main-menu-setup.png":2.1009988901220864,"assets/august-technical-dream-post-processing.png":1.9968782518210197,"assets/august-technical-dream-1.mp4":1.7777777777777777,"assets/august-technical-dream-2.mp4":1.7777777777777777,"assets/august-technical-dream-3.mp4":1.7777777777777777,"assets/august-technical-phone-onboarding.png":2.0458422174840085,"assets/august-technical-phone-mechanic.mp4":1.7777777777777777,"assets/august-technical-dialogue-document.png":2.625170998632011,"assets/august-technical-dialogue-trigger.png":1.926706827309237,"assets/august-technical-dialogue-interact.png":1.9170829170829171,"assets/august-technical-npc-navmesh-leaving.png":2.1659142212189617,"assets/august-technical-npc-walk-location.png":1.9521871820956256,"assets/august-technical-npc-camera-follow.png":1.934475806451613,"assets/august-technical-inventory-item-checks.png":2.1298557158712543,"assets/august-technical-puzzle-torn-map.png":2.3373934226552984,"assets/august-technical-puzzle-alarm.png":1.9968782518210197,"assets/august-technical-puzzle-locker.png":2.1782065834279227,"assets/breaking-point-main-menu.mp4":1.7777777777777777,"assets/breaking-point-dialogue-options.mp4":1.7777777777777777,"assets/breaking-point-choosing-dialogue-options.mp4":1.7777777777777777,"assets/breaking-point-dialogue-triggering-objectives.mp4":1.7777777777777777,"assets/breaking-point-journal-objective-completion.mp4":1.7777777777777777,"assets/breaking-point-objective-navigation-bar.mp4":1.7777777777777777,"assets/breaking-point-item-pickup-usage.mp4":1.7777777777777777,"assets/breaking-point-day-night-cycle.mp4":1.7777777777777777,"assets/breaking-point-interaction-prompts.mp4":1.7777777777777777,"assets/breaking-point-main-menu-overview.mp4":1.7777777777777777,"assets/breaking-point-main-menu-new-game.mp4":1.7777777777777777,"assets/breaking-point-main-menu-continue.mp4":1.7777777777777777,"assets/breaking-point-main-menu-settings.mp4":1.7777777777777777,"assets/breaking-point-main-menu-credits.mp4":1.7777777777777777,"assets/breaking-point-main-menu-quit.mp4":1.7777777777777777,"assets/breaking-point-general-settings.mp4":1.7777777777777777,"assets/breaking-point-settings-audio.mp4":1.7777777777777777,"assets/breaking-point-settings-brightness.mp4":1.7777777777777777,"assets/breaking-point-settings-keybinds.mp4":1.7777777777777777,"assets/breaking-point-settings-tips-enabled.mp4":1.7777777777777777,"assets/breaking-point-settings-tips-disabled.mp4":1.7777777777777777,"assets/breaking-point-settings-reset-to-default.mp4":1.7777777777777777,"assets/breaking-point-settings-resume-game.mp4":1.7777777777777777,"assets/breaking-point-settings-exit.mp4":1.7777777777777777,"assets/breaking-point-controller-support-xbox-icons.mp4":1.7777777777777777,"assets/breaking-point-controller-menu-settings.mp4":1.7777777777777777,"assets/breaking-point-environment-audio-music-journal-updates.mp4":1.7777777777777777,"assets/breaking-point-dialogue-environmental-audio.mp4":1.7777777777777777,"assets/breaking-point-npc-conversations-spatial-audio.mp4":1.7777777777777777,"assets/breaking-point-level-design-exploration.mp4":1.7777777777777777,"assets/breaking-point-character-animations-footstep-audio.mp4":1.7777777777777777,"assets/breaking-point-save-load-system.mp4":1.7777777777777777,"assets/breaking-point-oxygen-refill.mp4":1.7777777777777777,"assets/breaking-point-oxygen-breathing-sfx.mp4":1.7777777777777777,"assets/breaking-point-technical-main-menu-scene.png":1.6,"assets/breaking-point-technical-settings-ui-setup.png":1.6,"assets/breaking-point-technical-menu-button-transitions.mp4":1.6,"assets/breaking-point-technical-main-menu-sign.png":1.75146771037182,"assets/breaking-point-technical-title-screen-draft.png":1.7769002961500493,"assets/breaking-point-technical-dialogue-ui-draft.png":1.7769002961500493,"assets/breaking-point-technical-inventory-ui-draft.png":1.7769002961500493,"assets/breaking-point-technical-survival-ui-draft.png":1.7769002961500493,"assets/breaking-point-technical-radial-outline-sprite.png":1.0126262626262625,"assets/breaking-point-technical-radial-fill-sprite.png":1.0413793103448277,"assets/breaking-point-technical-settings-draft.png":1.7769002961500493,"assets/breaking-point-technical-input-actions.png":1.5833333333333333,"assets/breaking-point-technical-keybind-animation-assets.png":1.2979591836734694,"assets/breaking-point-technical-controller-button-prompt.png":1.7777777777777777,"assets/breaking-point-technical-adaptive-input-icons.mp4":1.7777777777777777,"assets/breaking-point-technical-dialogue-tree.png":0.7520759193357058,"assets/breaking-point-technical-npc-dialogue-inspector.png":0.9535603715170279,"assets/breaking-point-technical-level-2-dialogue-trigger.png":2.851411589895988,"assets/breaking-point-technical-dialogue-revamp-test.mp4":1.6,"assets/breaking-point-technical-automatic-npc-dialogue.mp4":1.7777777777777777,"assets/breaking-point-technical-inventory-first-prototype.png":1.6,"assets/breaking-point-technical-inventory-bound-items.mp4":1.6,"assets/breaking-point-technical-inventory-look-based-pickup.mp4":1.6,"assets/breaking-point-technical-journal-prototype-setup.png":1.6,"assets/breaking-point-technical-journal-checklist-test.mp4":1.6,"assets/breaking-point-technical-tips-prototype.mp4":1.6,"assets/breaking-point-technical-tips-item-pickup.mp4":1.6,"assets/breaking-point-technical-tips-manager.mp4":1.6,"assets/breaking-point-technical-oxygen-energy-setup.png":1.6,"assets/breaking-point-technical-oxygen-tank-availability.mp4":1.6,"assets/breaking-point-technical-sleep-energy-restoration.mp4":1.6,"assets/breaking-point-technical-bed-mesh-setup.png":1.6,"assets/breaking-point-technical-oxygen-refill-interaction.mp4":1.6,"assets/breaking-point-technical-save-load-test.mp4":1.6,"assets/breaking-point-technical-player-death-logic-test.mp4":1.6,"assets/breaking-point-technical-bool-manager.png":1.119047619047619,"assets/breaking-point-technical-chapter-opening-prototype.mp4":1.6,"assets/breaking-point-technical-conditional-cutscene-trigger.png":1.6,"assets/breaking-point-technical-venture-forth-transition.mp4":1.6,"assets/breaking-point-technical-mountain-environment-layout.png":2.0560224089635852,"assets/breaking-point-technical-base-camp-tent-placement.png":2.1321695760598502,"assets/breaking-point-technical-base-camp-environment-setup.png":1.9497716894977168,"assets/breaking-point-technical-day-night-prototype.mp4":1.6,"assets/breaking-point-technical-ambient-lighting-gradient.png":1.443717277486911,"assets/breaking-point-technical-cel-shading-shader-graph.png":2.070778564206269,"assets/breaking-point-technical-input-icon-animation-timeline.png":3.6824034334763946,"assets/breaking-point-technical-phillip-animation-test.mp4":1.6,"assets/breaking-point-technical-player-animation-audio-test.mp4":1.7777777777777777,"assets/breaking-point-technical-npc-voice-editing.png":1.963060686015831,"assets/breaking-point-technical-fmod-dialogue-events.png":2.007843137254902,"assets/breaking-point-technical-fmod-sfx-events.png":2.2164502164502164,"assets/breaking-point-technical-fmod-mixer-buses.png":1.3118279569892473,"assets/breaking-point-technical-audio-manager-inspector.png":1.7777777777777777,"assets/breaking-point-technical-spatial-audio-test.mp4":1.7777777777777777,"assets/breaking-point-technical-cutscene-raycast-bug.png":1.3387622149837133,"assets/breaking-point-technical-qte-scene-load-fix.png":1.4515151515151514,"assets/breaking-point-technical-conditional-cutscene-fix.mp4":1.6,"assets/breaking-point-technical-journal-input-lock-fix.mp4":1.6,"assets/breaking-point-technical-oxygen-ui-glitch-fix.mp4":1.7777777777777777,"assets/breaking-point-technical-keybind-settings-manager.png":1.6};
   function fitMedia(media) {
     if (!media.matches?.(selector)) return;
     const src = media.getAttribute('src');
