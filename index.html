@@ -3109,6 +3109,132 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
 <style id="contribution-popup-button-motion">
 #game-modal[data-contribution-closing="true"] .game-modal-panel{pointer-events:none!important}
 </style>
+
+<style id="documents-portfolio-gallery-redesign">
+/* Mirrors the Games archive's actual handwriting, burgundy canvas and pencil edges. */
+#documents-page .docs-page-head{margin:4px 0 30px;max-width:710px}
+#documents-page .docs-page-head h1{font-family:var(--site-font-heading,"Cabin Sketch",sans-serif)!important;font-size:clamp(38px,4.5vw,58px);line-height:1.12;color:#f7e2e9;margin:0 0 7px;font-weight:700}
+#documents-page .docs-page-head p{font-family:var(--site-font-body,"Architects Daughter",sans-serif)!important;font-size:17px;line-height:1.55;color:#d6b7c4;margin:0}
+#documents-page .docs-carousel{grid-template-columns:minmax(165px,195px) minmax(0,1fr);gap:clamp(23px,3.6vw,52px);align-items:start}
+#documents-page .docs-index{padding-top:12px;gap:8px;align-self:start;min-width:0}
+#documents-page .docs-index-label{font-family:var(--site-font-body)!important;font-size:13px;color:#e8b5c7;letter-spacing:.12em;margin:0 0 8px}
+#documents-page .docs-index-btn,#documents-page .docs-controls button,#docs-modal .docs-modal-close{
+ box-sizing:border-box;border:0;border-radius:0;box-shadow:none;
+ background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M5%205%20Q35%202%2072%205%20Q122%203%20162%205%20Q182%204%20195%206%20Q198%2022%20195%2043%20Q198%2060%20195%2075%20Q150%2078%20102%2075%20Q52%2078%205%2075%20Q2%2057%205%2038%20Q3%2018%205%205Z%22%20fill%3D%22%23652c43%22%20stroke%3D%22%23e5adc2%22%20stroke-width%3D%222%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%208%20Q54%206%2097%208%20M107%208%20Q151%207%20190%209%20M191%2015%20Q193%2039%20191%2065%20M184%2072%20Q111%2074%2021%2072%22%20fill%3D%22none%22%20stroke%3D%22%23e5adc2%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%22.75%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");background-size:100% 100%;
+ background-position:center;background-repeat:no-repeat;color:#fae4eb;
+ font-family:var(--site-font-heading,"Cabin Sketch",sans-serif)!important;
+ transition:background-image .2s ease,filter .2s ease;cursor:pointer;
+}
+#documents-page .docs-index-btn{min-height:72px;padding:11px 15px 12px;font-size:20px;font-weight:600;text-align:left}
+#documents-page .docs-index-btn span{display:block;font-family:var(--site-font-body,"Architects Daughter",sans-serif)!important;font-weight:400;font-size:16px;line-height:1.3;letter-spacing:0;margin-top:4px}
+#documents-page .docs-index-btn.active,#documents-page .docs-index-btn:hover,#documents-page .docs-controls button:hover,#docs-modal .docs-modal-close:hover{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M5%205%20Q35%202%2072%205%20Q122%203%20162%205%20Q182%204%20195%206%20Q198%2022%20195%2043%20Q198%2060%20195%2075%20Q150%2078%20102%2075%20Q52%2078%205%2075%20Q2%2057%205%2038%20Q3%2018%205%205Z%22%20fill%3D%22%2385425b%22%20stroke%3D%22%23f4c5d5%22%20stroke-width%3D%222%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%208%20Q54%206%2097%208%20M107%208%20Q151%207%20190%209%20M191%2015%20Q193%2039%20191%2065%20M184%2072%20Q111%2074%2021%2072%22%20fill%3D%22none%22%20stroke%3D%22%23f4c5d5%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%22.75%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");color:#fff1f5}
+#documents-page .docs-index-btn.active span{font-weight:700}
+#documents-page .docs-window{min-width:0;overflow:hidden;padding:1px 2px 4px}
+#documents-page .docs-window:focus-visible,#documents-page button:focus-visible,#docs-modal button:focus-visible{outline:2px solid #f4c5d5;outline-offset:2px}
+#documents-page .docs-track{align-items:flex-start}
+#documents-page .docs-slide{flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box;padding:3px 3px 10px}
+#documents-page .docs-slide-head{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(150px,.82fr);align-items:center;gap:clamp(15px,3vw,36px);min-height:0;border:0;padding:0 0 24px;margin:0 0 2px}
+#documents-page .docs-project-copy{min-width:0}
+#documents-page .docs-slide-head h2{font-family:var(--site-font-heading,"Cabin Sketch",sans-serif)!important;font-size:clamp(39px,4.65vw,67px);line-height:1.04;color:#f7e2e9;margin:0 0 16px;overflow-wrap:break-word}
+#documents-page .docs-slide-head p{font-family:var(--site-font-body,"Architects Daughter",sans-serif)!important;font-size:17px;line-height:1.65;color:#e0c8d0;margin:0;max-width:530px}
+#documents-page .docs-project-visual,#documents-page .docs-card{
+ position:relative;isolation:isolate;box-sizing:border-box;background:#371c2a;
+ border:1px solid rgba(229,173,194,.65);border-radius:7px 5px 8px 6px;
+ box-shadow:none;outline:0;
+}
+#documents-page .docs-project-visual::before,#documents-page .docs-card::before{
+ content:"";position:absolute;inset:3px;pointer-events:none;z-index:0;
+ border:1px solid rgba(229,173,194,.2);border-radius:5px 8px 5px 7px;
+ transform:rotate(-.12deg);background:transparent;
+}
+#documents-page .docs-project-visual{display:flex;align-items:center;justify-content:center;height:clamp(185px,21vw,248px);padding:8px;overflow:hidden}
+#documents-page .docs-project-visual img{display:block;position:relative;border:0;width:100%;height:100%;max-width:100%;object-fit:contain;opacity:1}
+#documents-page .docs-grid-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 0 9px;border-bottom:1px solid rgba(229,173,194,.31)}
+#documents-page .docs-grid-heading h3{font-family:var(--site-font-heading,"Cabin Sketch",sans-serif)!important;font-size:27px;line-height:1.18;color:#f6e4ec;margin:0}
+#documents-page .docs-grid-heading span{font-family:var(--site-font-body)!important;font-size:14px;color:#cca8b7}
+#documents-page .docs-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));align-items:stretch;gap:14px}
+#documents-page .docs-card{display:flex;align-items:flex-start;flex-direction:column;gap:11px;min-width:0;min-height:230px;padding:20px 18px;color:#f6e4ec;transition:background-color .2s,border-color .2s,transform .2s}
+#documents-page .docs-card:hover,#documents-page .docs-card:focus-visible{background:#4b2638;border-color:#edbbce;transform:translateY(-2px)}
+#documents-page .docs-card-type{font-family:var(--site-font-body,"Architects Daughter",sans-serif)!important;color:#e1b1c3;font-size:12px;letter-spacing:.09em;line-height:1.3}
+#documents-page .docs-card strong{font-family:var(--site-font-heading,"Cabin Sketch",sans-serif)!important;display:block;font-weight:700;font-size:clamp(22px,2vw,29px);line-height:1.14;letter-spacing:0;color:#fff0f4;overflow-wrap:anywhere}
+#documents-page .docs-card .docs-card-description{font-family:var(--site-font-body,"Architects Daughter",sans-serif)!important;font-size:15px;line-height:1.55;color:#dfc5d0}
+#documents-page .docs-card .docs-card-bottom{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid rgba(229,173,194,.3);margin-top:auto;padding-top:13px;
+ font-family:var(--site-font-heading,"Cabin Sketch",sans-serif)!important;font-weight:700;font-size:16px;letter-spacing:0;color:#f6c7d6}
+#documents-page .docs-card .docs-card-bottom .handdrawn-arrow{width:23px!important;height:23px!important}
+#documents-page .docs-controls{padding:17px 3px 8px;gap:16px;font-family:var(--site-font-body)!important;font-size:14px}
+#documents-page .docs-controls button,#docs-modal .docs-modal-close{width:46px;height:43px;display:grid;place-items:center;padding:0}
+#docs-modal .docs-modal-panel{box-sizing:border-box;background:#371c2a;border:1px solid rgba(229,173,194,.65);border-radius:7px 5px 8px 6px;box-shadow:none;padding:clamp(22px,4vw,40px)}
+#docs-modal .docs-modal-shade{background:#080409e7}
+#docs-modal .docs-modal-panel .docs-eyebrow{font-family:var(--site-font-body)!important;font-size:13px;color:#e7b3c8}
+#docs-modal .docs-modal-panel h2{font-family:var(--site-font-heading)!important;font-weight:700;font-size:clamp(34px,4vw,53px);line-height:1.1;margin:14px 0;color:#fff0f4}
+#docs-modal .docs-modal-panel p,#docs-modal .docs-pending{font-family:var(--site-font-body)!important;font-size:16px;line-height:1.6;color:#e4c7d3}
+#docs-modal .docs-modal-close{z-index:2;float:right;margin:0 0 12px 12px;font-size:30px}
+@media(max-width:900px){
+ #documents-page .docs-carousel{grid-template-columns:minmax(145px,165px) minmax(0,1fr);gap:23px}
+ #documents-page .docs-index-btn{padding:11px 12px}
+}
+@media(max-width:750px){
+ #documents-page .docs-page-head{margin-bottom:20px}
+ #documents-page .docs-carousel{grid-template-columns:minmax(0,1fr);gap:20px}
+ #documents-page .docs-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-top:0}
+ #documents-page .docs-index-label{grid-column:1/-1;margin:0}
+ #documents-page .docs-index-btn{min-width:0;min-height:75px;font-size:17px;padding:9px 10px}
+ #documents-page .docs-index-btn span{font-size:14px}
+ #documents-page .docs-slide-head{grid-template-columns:minmax(0,1.55fr) minmax(100px,.8fr);gap:16px}
+ #documents-page .docs-slide-head h2{font-size:clamp(34px,7vw,54px)}
+ #documents-page .docs-project-visual{height:clamp(145px,29vw,200px)}
+}
+@media(max-width:480px){
+ #documents-page .docs-index-btn{padding:10px 8px;min-height:80px}
+ #documents-page .docs-index-btn span{font-size:13px}
+ #documents-page .docs-slide-head{grid-template-columns:1fr;gap:17px;padding-bottom:20px}
+ #documents-page .docs-project-visual{height:200px}
+ #documents-page .docs-card-grid{grid-template-columns:minmax(0,1fr)}
+ #documents-page .docs-card{min-height:185px}
+ #documents-page .docs-controls{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+ #documents-page .docs-track,#documents-page .docs-card,#documents-page .docs-index-btn,#documents-page .docs-controls button{transition:none!important}
+ #documents-page .docs-card:hover,#documents-page .docs-card:focus-visible{transform:none}
+}
+</style>
+
+<style id="document-popup-button-motion">
+#docs-modal[data-doc-closing="true"] .docs-modal-panel{pointer-events:none!important}
+</style>
+<style id="breaking-point-document-library">
+/* Document groups retain the same sketchbook cards, with previews from the supplied files. */
+#documents-page .docs-bp-library .docs-file-group{margin:0 0 31px;min-width:0}
+#documents-page .docs-bp-library .docs-file-group:last-child{margin-bottom:0}
+#documents-page .docs-bp-library .docs-grid-heading h3{font-size:clamp(24px,2.4vw,29px)}
+#documents-page .docs-bp-library .docs-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:16px}
+#documents-page .docs-bp-library .docs-file-card{padding:15px 15px 17px;gap:10px;min-height:0;width:100%;overflow:hidden}
+#documents-page .docs-file-thumb{box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;align-self:stretch;width:100%;height:clamp(145px,16vw,190px);padding:9px;background:#24141e;border:1px solid rgba(229,173,194,.30);border-radius:5px 7px 5px 6px;overflow:hidden;margin-bottom:3px}
+#documents-page .docs-file-thumb img{display:block!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important}
+#documents-page .docs-file-card strong{font-size:clamp(21px,2.1vw,27px);line-height:1.15}
+#documents-page .docs-file-card .docs-card-description{font-size:15px;line-height:1.52;padding-bottom:3px}
+#documents-page .docs-trello-thumb{background:#2d1826;flex-direction:column;gap:5px;color:#f3c9da}
+#documents-page .docs-trello-wordmark{font-family:var(--site-font-heading,"Cabin Sketch",sans-serif)!important;font-size:38px;color:#f7e2e9;font-weight:700;letter-spacing:0}
+#documents-page .docs-trello-note{font-family:var(--site-font-body,"Architects Daughter",sans-serif)!important;font-size:17px;color:#dfb9c8}
+#docs-modal[data-doc-mode="pdf"] .docs-modal-panel{width:min(1090px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);padding:clamp(18px,3vw,32px)}
+#docs-modal[data-doc-mode="pdf"] .docs-modal-panel h2{font-size:clamp(29px,3.5vw,44px);margin:10px 0}
+#docs-modal[data-doc-mode="pdf"] .docs-modal-panel p{margin:0 0 13px}
+#docs-modal .docs-viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0 14px;border-top:1px solid rgba(229,173,194,.35)}
+#docs-modal .docs-file-meta{color:#eac3d2;font-family:var(--site-font-body)!important;font-size:15px}
+#docs-modal .docs-file-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#docs-modal .docs-file-action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important;font-size:16px!important;padding:10px 16px!important;min-height:44px;white-space:normal!important}
+#docs-modal .docs-pdf-preview{overflow:hidden;padding:5px;border-radius:7px 5px 8px 6px;border:1px solid rgba(229,173,194,.65);background:#24141e}
+#docs-modal .docs-pdf-frame{display:block;width:100%;height:clamp(335px,58vh,760px);border:0;background:#fff}
+#docs-modal .docs-mobile-preview{display:none;text-align:center;padding:12px}
+#docs-modal .docs-mobile-preview img{display:block;max-width:100%;max-height:65vh;object-fit:contain;margin:0 auto 10px}
+#docs-modal .docs-mobile-preview p{margin:0!important;font-size:14px!important}
+#docs-modal .docs-trello-detail{border-top:1px solid rgba(229,173,194,.35);padding:15px 0 0}
+#docs-modal .docs-trello-detail h3{font-family:var(--site-font-heading)!important;font-size:24px;margin:0 0 6px}
+#docs-modal .docs-trello-detail .docs-file-action{margin-top:6px}
+@media(min-width:751px){#documents-page .docs-index{position:sticky;top:90px;align-self:start}}
+@media(max-width:750px){#documents-page .docs-bp-library .docs-file-group{margin-bottom:25px}#docs-modal[data-doc-mode="pdf"] .docs-modal-panel{max-height:calc(100dvh - 24px)}#docs-modal .docs-pdf-frame{display:none}#docs-modal .docs-mobile-preview{display:block}#docs-modal .docs-file-actions{width:100%}#docs-modal .docs-file-action{font-size:15px!important;padding:10px 12px!important}}
+@media(max-width:480px){#documents-page .docs-bp-library .docs-file-thumb{height:180px}#documents-page .docs-bp-library .docs-card-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute;pointer-events:none" width="0" xmlns="http://www.w3.org/2000/svg"><filter height="120%" id="hand-ink-filter" width="120%" x="-10%" y="-10%"><feturbulence basefrequency="0.035" numoctaves="2" result="noise" seed="7" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="noise" scale="1.4" xchannelselector="R" ychannelselector="G"></fedisplacementmap></filter></svg>
@@ -3143,7 +3269,7 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
 </div>
 </div>
 </section>
-<section class="section skills-section" id="skills"><div class="skills-heading"><div><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle sketch-star" viewbox="0 0 40 40"><path d="M20 3 C21 9 21 12 23 16 L36 12 L27 21 L36 31 L23 27 L19 38 L16 27 L4 30 L13 20 L4 12 L16 16 Z"></path><path d="M18 6 L19 14 M7 13 L14 18 M27 27 L32 30"></path></svg><span>What I bring to a team</span></p><h2>Technical &amp; Design Skills<span class="skills-heading-dot">.</span></h2></div></div><div class="skills-grid"><div class="skill-card"><div class="skill-card-top"><span aria-hidden="true" class="skill-card-symbol skill-code"><svg aria-hidden="true" class="sketch-skill-icon" viewbox="0 0 54 54"><path d="M18 13 Q12 16 8 25 L17 34 M36 13 Q42 19 46 25 L37 35 M31 9 Q28 24 23 43"></path><path class="light-stroke" d="M16 11 L6 25 L16 37 M38 11 L48 25 L38 37 M33 10 L25 44"></path></svg></span></div><h3>Technical <em>Skills</em></h3><div class="skill-list"><span>Unity</span><span>Unreal Engine</span><span>C#</span><span>Google Docs</span><span>Visual Studio</span><span>Excel &amp; Spreadsheets</span><span>Aseprite</span><span>Version Control</span></div><span class="skill-card-footer">DEVELOPMENT &amp; PRODUCTION</span></div><div class="skill-card"><div class="skill-card-top"><span aria-hidden="true" class="skill-card-symbol skill-pencil"><svg aria-hidden="true" class="sketch-pencil" viewbox="0 0 54 54"><path d="M10 42 L13 32 L37 8 Q40 5 43 8 L47 12 Q49 15 46 18 L22 42 L10 45 Z"></path><path d="M13 32 L22 42 M35 11 L44 20 M38 9 L46 17 M10 45 L17 42 M17 36 L40 13"></path><path d="M7 48 Q24 45 35 48 M9 50 Q26 48 40 50"></path></svg></span></div><h3>Design <em>Skills</em></h3><div class="skill-list"><span>Prototyping</span><span>UI &amp; UX Design</span><span>Level Design</span><span>Narrative Design</span><span>Detailed Documentation</span><span>Menu layout design &amp; implementation</span><span>Dialogue Systems</span><span>Mechanics &amp; gameplay design</span><span>2D Pixel Art Assets</span></div><span class="skill-card-footer">EXPERIENCE &amp; INTERACTION</span></div></div></section>
+<section class="section skills-section" id="skills"><div class="skills-heading"><div><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle sketch-star" viewbox="0 0 40 40"><path d="M20 3 C21 9 21 12 23 16 L36 12 L27 21 L36 31 L23 27 L19 38 L16 27 L4 30 L13 20 L4 12 L16 16 Z"></path><path d="M18 6 L19 14 M7 13 L14 18 M27 27 L32 30"></path></svg><span>What I bring to a team</span></p><h2>Technical &amp; Design Skills<span class="skills-heading-dot">.</span></h2></div></div><div class="skills-grid"><div class="skill-card"><div class="skill-card-top"><span aria-hidden="true" class="skill-card-symbol skill-code"><svg aria-hidden="true" class="sketch-skill-icon" viewbox="0 0 54 54"><path d="M18 13 Q12 16 8 25 L17 34 M36 13 Q42 19 46 25 L37 35 M31 9 Q28 24 23 43"></path><path class="light-stroke" d="M16 11 L6 25 L16 37 M38 11 L48 25 L38 37 M33 10 L25 44"></path></svg></span></div><h3>Technical <em>Skills</em></h3><div class="skill-list"><span>Unity</span><span>Unreal Engine</span><span>C#</span><span>Google Docs</span><span>Visual Studio</span><span>Excel &amp; Spreadsheets</span><span>Aseprite</span><span>FMOD</span><span>Version Control</span></div><span class="skill-card-footer">DEVELOPMENT &amp; PRODUCTION</span></div><div class="skill-card"><div class="skill-card-top"><span aria-hidden="true" class="skill-card-symbol skill-pencil"><svg aria-hidden="true" class="sketch-pencil" viewbox="0 0 54 54"><path d="M10 42 L13 32 L37 8 Q40 5 43 8 L47 12 Q49 15 46 18 L22 42 L10 45 Z"></path><path d="M13 32 L22 42 M35 11 L44 20 M38 9 L46 17 M10 45 L17 42 M17 36 L40 13"></path><path d="M7 48 Q24 45 35 48 M9 50 Q26 48 40 50"></path></svg></span></div><h3>Design <em>Skills</em></h3><div class="skill-list"><span>Prototyping</span><span>UI &amp; UX Design</span><span>Level Design</span><span>Narrative Design</span><span>Detailed Documentation</span><span>Menu layout design &amp; implementation</span><span>Dialogue Systems</span><span>Mechanics &amp; gameplay design</span><span>2D Pixel Art Assets</span></div><span class="skill-card-footer">EXPERIENCE &amp; INTERACTION</span></div></div></section>
 <section class="showreel-section" id="showreel"><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle sketch-motion" viewbox="0 0 44 40"><path d="M9 7 Q7 6 7 11 L7 29 Q7 34 12 33 L34 33 Q37 32 37 28 L37 11 Q36 7 32 7 Z"></path><path d="M11 9 L33 9 M10 31 L35 30 M18 13 L18 28 L30 20 Z"></path><path d="M2 15 L5 14 M1 23 L5 23 M39 13 L43 11 M39 26 L43 28"></path></svg><span>A look in motion</span></p><h2 class="section-title" style="font-family:var(--site-font-heading);font-size:clamp(36px,5vw,62px);font-weight:400;margin:0">Showreel</h2><p class="section-copy" style="margin:18px auto 0">A short showcase of my projects, process, and design work.</p><div class="showreel-frame"><div><div aria-hidden="true" class="play-mark">▶</div><p>Showreel video placeholder · Add your video here</p></div></div><a class="more-projects" href="#portfolio-cta">More projects <span aria-hidden="true"><svg class="handdrawn-arrow sketch-down-arrow" viewBox="0 0 36 36" focusable="false"><path d="M18 4 Q17 16 18 30 M9 22 Q14 27 18 31 Q23 27 28 22"/><path class="pencil-echo" d="M20 6 Q19 18 20 26"/></svg></span></a></section>
 <section class="section portfolio-cta" id="portfolio-cta"><div><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-inline-doodle" viewbox="0 0 48 48"><path d="M24 3 Q26 15 28 19 L43 13 L33 25 L43 36 L28 30 L23 45 L19 30 L5 36 L15 24 L5 12 L20 19 Z"></path><path class="light-stroke" d="M22 6 L24 16 M8 14 L17 21 M32 30 L39 35"></path></svg><span>Keep exploring</span></p><h2>There's more to discover.</h2><p class="section-copy">Take a closer look at my portfolio for more projects, design breakdowns, and the thinking behind each experience.</p></div><a class="button" href="#/portfolio">Explore the projects <span aria-hidden="true"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></a></section>
 <section class="section" id="hobbies"><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-inline-doodle" viewbox="0 0 48 48"><path d="M40 14 Q32 4 20 9 Q7 12 8 25 Q9 38 24 39 Q37 38 38 26 Q37 17 27 17 Q18 17 18 25 Q19 31 26 30"></path><path d="M29 26 L26 30 L31 33"></path><path class="light-stroke" d="M38 11 Q27 3 17 10 M11 32 Q16 42 28 40"></path></svg><span>Outside of game design</span></p><h2>Hobbies &amp; Inspirations</h2><p class="section-copy">The interests and creative rabbit holes that keep me curious and influence the way I think about games.</p><div class="hobbies-grid"><div class="hobby"><strong>Gaming</strong><span>Exploring different genres, systems, stories, and player experiences.</span></div><div class="hobby"><strong>Storytelling</strong><span>Enjoying character-driven stories, worldbuilding, and narrative choices.</span></div><div class="hobby"><strong>Creative projects</strong><span>Experimenting with ideas, learning new tools, and making things just for fun.</span></div></div><div class="button-row" style="margin-top:30px"><a class="button" href="#/hobbies">Explore My Creative Projects <span aria-hidden="true"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></a></div></section>
@@ -3278,45 +3404,47 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
 </div>
 <section aria-label="Design documents archive" class="section route-page docs-archive" id="documents-page">
 <a class="route-back" href="#/portfolio"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M31 18 Q18 17 5 18 M12 10 Q8 14 4 18 Q8 23 12 26"></path><path class="pencil-echo" d="M28 20 Q18 19 8 20"></path></svg> Back to portfolio</a>
+<header class="docs-page-head"><h1>Design Documents</h1><p>Explore my design documentation by project.</p></header>
 <div class="docs-carousel">
 <nav aria-label="Select game documents" class="docs-index">
-<span class="docs-index-label">DOCUMENT COLLECTIONS</span>
+<span class="docs-index-label">SELECT PROJECT</span>
 <button class="docs-index-btn active" data-doc-slide="0" type="button">01 <span>Breaking Point</span></button>
 <button class="docs-index-btn" data-doc-slide="1" type="button">02 <span>August In Maplewood</span></button>
 <button class="docs-index-btn" data-doc-slide="2" type="button">03 <span>Carlos The Penguin!</span></button>
-<span class="docs-index-count">01 / 03</span>
 </nav>
 <div aria-label="Document collections. Use left and right arrows to switch games" class="docs-window" tabindex="0">
 <div class="docs-track">
-<article aria-label="Breaking Point documents" class="docs-slide">
-<div class="docs-slide-head"><div><span class="docs-eyebrow">COLLECTION 01 / 03</span><h2>Breaking Point</h2><p>Documentation, systems and interface work from my final major university project.</p></div><img alt="Breaking Point poster" src="assets/BP_poster_final.png"/></div>
-<div class="docs-card-grid">
-<button class="docs-card" data-doc="bp-design" type="button"><span class="docs-card-type">01 · GAME DESIGN</span><span class="docs-card-symbol">▤</span><strong>Game Design Document</strong><span>Concept, mechanics and overall design direction.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
-<button class="docs-card" data-doc="bp-systems" type="button"><span class="docs-card-type">02 · SYSTEMS</span><span class="docs-card-symbol">◇</span><strong>Gameplay Systems</strong><span>Dialogue, inventory, survival and progression systems.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
-<button class="docs-card" data-doc="bp-ui" type="button"><span class="docs-card-type">03 · INTERFACE</span><span class="docs-card-symbol">▧</span><strong>UI / UX Design</strong><span>Menu, settings, journal and player-facing interface work.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
-</div>
+<article aria-label="Breaking Point documents" class="docs-slide docs-bp-library">
+<div class="docs-slide-head"><div class="docs-project-copy"><h2>Breaking Point</h2><p>Design, research, development and production documentation from my final major university project.</p></div><div class="docs-project-visual"><img alt="Breaking Point poster" src="assets/BP_poster_final.png"/></div></div>
+
+<section class="docs-file-group" aria-label="Game &amp; Narrative Design"><div class="docs-grid-heading"><h3>Game &amp; Narrative Design</h3><span>2 entries</span></div><div class="docs-card-grid"><button class="docs-card docs-file-card" data-doc="bp-pitch" type="button"><div class="docs-file-thumb"><img src="assets/documents/breaking-point/breaking-point-pitch-preview.jpg" alt="" loading="lazy" decoding="async"/></div><span class="docs-card-type">PRESENTATION · 18 slides</span><strong>Game Pitch</strong><span class="docs-card-description">Project concept, player experience, target audience, visual direction, scope and initial prototypes.</span><span class="docs-card-bottom">View presentation <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button><button class="docs-card docs-file-card" data-doc="bp-story" type="button"><div class="docs-file-thumb"><img src="assets/documents/breaking-point/breaking-point-story-narrative-design-preview.jpg" alt="" loading="lazy" decoding="async"/></div><span class="docs-card-type">PDF · 18 pages</span><strong>Story &amp; Narrative Design</strong><span class="docs-card-description">Character development, story structure and narrative direction for Alice’s journey.</span><span class="docs-card-bottom">View document <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button></div></section>
+<section class="docs-file-group" aria-label="UI &amp; UX Design"><div class="docs-grid-heading"><h3>UI &amp; UX Design</h3><span>2 entries</span></div><div class="docs-card-grid"><button class="docs-card docs-file-card" data-doc="bp-main-menu" type="button"><div class="docs-file-thumb"><img src="assets/documents/breaking-point/breaking-point-main-menu-ui-initial-draft-design-preview.jpg" alt="" loading="lazy" decoding="async"/></div><span class="docs-card-type">PDF · 2 pages</span><strong>Main Menu UI Initial Draft Design</strong><span class="docs-card-description">Early wireframes and notes for the title screen and main menu layout.</span><span class="docs-card-bottom">View document <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button><button class="docs-card docs-file-card" data-doc="bp-in-game-ui" type="button"><div class="docs-file-thumb"><img src="assets/documents/breaking-point/breaking-point-in-game-ui-initial-designs-preview.jpg" alt="" loading="lazy" decoding="async"/></div><span class="docs-card-type">PDF · 6 pages</span><strong>In-Game UI Initial Designs</strong><span class="docs-card-description">Initial player interface concepts, including dialogue, inventory and other gameplay UI.</span><span class="docs-card-bottom">View document <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button></div></section>
+<section class="docs-file-group" aria-label="Development &amp; Playtesting"><div class="docs-grid-heading"><h3>Development &amp; Playtesting</h3><span>2 entries</span></div><div class="docs-card-grid"><button class="docs-card docs-file-card" data-doc="bp-dev-log" type="button"><div class="docs-file-thumb"><img src="assets/documents/breaking-point/breaking-point-dev-log-preview.jpg" alt="" loading="lazy" decoding="async"/></div><span class="docs-card-type">PDF · 57 pages</span><strong>Development Log</strong><span class="docs-card-description">Documented development practice, prototyping, implementation, meeting notes and iterative refinements.</span><span class="docs-card-bottom">View document <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button><button class="docs-card docs-file-card" data-doc="bp-survey" type="button"><div class="docs-file-thumb"><img src="assets/documents/breaking-point/breaking-point-playtesting-survey-preview.jpg" alt="" loading="lazy" decoding="async"/></div><span class="docs-card-type">PDF · 14 pages</span><strong>Playtesting Survey</strong><span class="docs-card-description">The Level 1 playtest questionnaire covering story, onboarding, exploration and player feedback.</span><span class="docs-card-bottom">View document <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button></div></section>
+<section class="docs-file-group" aria-label="Production &amp; Project Management"><div class="docs-grid-heading"><h3>Production &amp; Project Management</h3><span>3 entries</span></div><div class="docs-card-grid"><button class="docs-card docs-file-card" data-doc="bp-schedule" type="button"><div class="docs-file-thumb"><img src="assets/documents/breaking-point/breaking-point-schedule-preview.jpg" alt="" loading="lazy" decoding="async"/></div><span class="docs-card-type">PDF · 2 pages</span><strong>Project Schedule</strong><span class="docs-card-description">Sprint planning, milestones, production phases and the team’s development timeline.</span><span class="docs-card-bottom">View document <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button><button class="docs-card docs-file-card" data-doc="bp-asset-list" type="button"><div class="docs-file-thumb"><img src="assets/documents/breaking-point/breaking-point-asset-list-preview.jpg" alt="" loading="lazy" decoding="async"/></div><span class="docs-card-type">PDF · 1 page</span><strong>Asset List</strong><span class="docs-card-description">Asset requirements, priorities, team assignments and completion tracking.</span><span class="docs-card-bottom">View document <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button><button class="docs-card docs-file-card" data-doc="bp-trello" type="button"><div class="docs-file-thumb docs-trello-thumb" aria-hidden="true"><span class="docs-trello-wordmark">Trello</span><span class="docs-trello-note">Project board</span></div><span class="docs-card-type">EXTERNAL LINK</span><strong>Trello Project Board</strong><span class="docs-card-description">Board link for task organization and project management.</span><span class="docs-card-bottom">View board details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button></div></section>
 </article>
 <article aria-label="August In Maplewood documents" class="docs-slide">
-<div class="docs-slide-head"><div><span class="docs-eyebrow">COLLECTION 02 / 03</span><h2>August In Maplewood</h2><p>Concept and design materials for a 2.5D small-town murder mystery.</p></div><img alt="August In Maplewood poster" src="assets/august-in-maplewood-poster.png"/></div>
+<div class="docs-slide-head"><div class="docs-project-copy"><h2>August In Maplewood</h2><p>Concept and design materials for a 2.5D small-town murder mystery.</p></div><div class="docs-project-visual"><img alt="August In Maplewood poster" src="assets/august-in-maplewood-poster.png"/></div></div>
+<div class="docs-grid-heading"><h3>Documents</h3><span>3 entries</span></div>
 <div class="docs-card-grid">
-<button class="docs-card" data-doc="aug-concept" type="button"><span class="docs-card-type">01 · CONCEPT</span><span class="docs-card-symbol">▤</span><strong>Game Concept</strong><span>Project premise, player experience and overall direction.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
-<button class="docs-card" data-doc="aug-narrative" type="button"><span class="docs-card-type">02 · NARRATIVE</span><span class="docs-card-symbol">✧</span><strong>Mystery &amp; Narrative</strong><span>Story structure, investigation and clue-tracking concepts.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
-<button class="docs-card" data-doc="aug-ui" type="button"><span class="docs-card-type">03 · INTERFACE</span><span class="docs-card-symbol">▧</span><strong>UI Design</strong><span>Interface and investigation flow planning.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
+<button class="docs-card" data-doc="aug-concept" type="button"><span class="docs-card-type">CONCEPT</span><strong>Game Concept</strong><span class="docs-card-description">Project premise, player experience and overall direction.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
+<button class="docs-card" data-doc="aug-narrative" type="button"><span class="docs-card-type">NARRATIVE</span><strong>Mystery &amp; Narrative</strong><span class="docs-card-description">Story structure, investigation and clue-tracking concepts.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
+<button class="docs-card" data-doc="aug-ui" type="button"><span class="docs-card-type">INTERFACE</span><strong>UI Design</strong><span class="docs-card-description">Interface and investigation flow planning.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
 </div>
 </article>
 <article aria-label="Carlos The Penguin documents" class="docs-slide">
-<div class="docs-slide-head"><div><span class="docs-eyebrow">COLLECTION 03 / 03</span><h2>Carlos The Penguin!</h2><p>Early platforming mechanics and level-design work from my studies.</p></div><img alt="Carlos The Penguin! thumbnail" src="assets/carlos-the-penguin-poster.png"/></div>
+<div class="docs-slide-head"><div class="docs-project-copy"><h2>Carlos The Penguin!</h2><p>Early platforming mechanics and level-design work from my studies.</p></div><div class="docs-project-visual"><img alt="Carlos The Penguin! thumbnail" src="assets/carlos-the-penguin-poster.png"/></div></div>
+<div class="docs-grid-heading"><h3>Documents</h3><span>2 entries</span></div>
 <div class="docs-card-grid">
-<button class="docs-card" data-doc="car-mechanics" type="button"><span class="docs-card-type">01 · MECHANICS</span><span class="docs-card-symbol">◇</span><strong>Core Mechanics</strong><span>Timed platforming and the ten-second level objective.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
-<button class="docs-card" data-doc="car-levels" type="button"><span class="docs-card-type">02 · LEVEL DESIGN</span><span class="docs-card-symbol">▦</span><strong>Level Design</strong><span>Level layouts, timing and platforming challenges.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
+<button class="docs-card" data-doc="car-mechanics" type="button"><span class="docs-card-type">MECHANICS</span><strong>Core Mechanics</strong><span class="docs-card-description">Timed platforming and the ten-second level objective.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
+<button class="docs-card" data-doc="car-levels" type="button"><span class="docs-card-type">LEVEL DESIGN</span><strong>Level Design</strong><span class="docs-card-description">Level layouts, timing and platforming challenges.</span><span class="docs-card-bottom">View document details <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></button>
 </div>
 </article>
 </div>
-<div class="docs-controls"><button aria-label="Previous document collection" id="docs-prev" type="button"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M31 18 Q18 17 5 18 M12 10 Q8 14 4 18 Q8 23 12 26"></path><path class="pencil-echo" d="M28 20 Q18 19 8 20"></path></svg></button><span id="docs-progress">01 — 03</span><button aria-label="Next document collection" id="docs-next" type="button"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M5 18 Q17 17 31 18 M24 10 Q28 14 32 18 Q28 23 24 26"></path><path class="pencil-echo" d="M8 20 Q18 19 28 20"></path></svg></button></div>
+<div class="docs-controls"><button aria-label="Previous document collection" id="docs-prev" type="button"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M31 18 Q18 17 5 18 M12 10 Q8 14 4 18 Q8 23 12 26"></path><path class="pencil-echo" d="M28 20 Q18 19 8 20"></path></svg></button><span id="docs-progress" aria-live="polite" aria-atomic="true">01 — 03</span><button aria-label="Next document collection" id="docs-next" type="button"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M5 18 Q17 17 31 18 M24 10 Q28 14 32 18 Q28 23 24 26"></path><path class="pencil-echo" d="M8 20 Q18 19 28 20"></path></svg></button></div>
 </div>
 </div>
 </section>
-<div aria-label="Document details" aria-modal="true" class="docs-modal" hidden="" id="docs-modal" role="dialog">
+<div aria-labelledby="docs-modal-title" aria-hidden="true" aria-modal="true" class="docs-modal" hidden="" id="docs-modal" role="dialog">
 <div class="docs-modal-shade" data-close-doc=""></div><div class="docs-modal-panel" tabindex="-1"><button aria-label="Close document details" class="docs-modal-close" data-close-doc="" type="button">×</button><div id="docs-modal-content"></div></div>
 </div>
 <section class="section route-page" id="showreel-page"><a class="route-back" href="#/home"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M31 18 Q18 17 5 18 M12 10 Q8 14 4 18 Q8 23 12 26"></path><path class="pencil-echo" d="M28 20 Q18 19 8 20"></path></svg> Back to home</a><div class="route-head"><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle sketch-motion" viewBox="0 0 44 40"><path d="M9 7 Q7 6 7 11 L7 29 Q7 34 12 33 L34 33 Q37 32 37 28 L37 11 Q36 7 32 7 Z"/><path d="M11 9 L33 9 M10 31 L35 30 M18 13 L18 28 L30 20 Z"/></svg><span>Video showcase</span></p><h2>Showreel</h2><p class="section-copy">A dedicated page for your video reel, so visitors can watch your work without leaving the page. We can embed your YouTube, Vimeo, or hosted video once you have its link.</p></div><div class="showreel-frame"><div><div aria-hidden="true" class="play-mark">▶</div><p>Showreel video placeholder · Add your video link</p></div></div><div class="button-row" style="justify-content:center"><a class="button" href="#/portfolio">Explore my portfolio <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></a></div></section>
@@ -4876,27 +5004,192 @@ go(0);
 <script>
 (()=>{
  const root=document.getElementById('documents-page');if(!root)return;
- const track=root.querySelector('.docs-track'),tabs=[...root.querySelectorAll('.docs-index-btn')],progress=document.getElementById('docs-progress'),count=root.querySelector('.docs-index-count');
+ const track=root.querySelector('.docs-track'),tabs=[...root.querySelectorAll('.docs-index-btn')],progress=document.getElementById('docs-progress'),slides=[...root.querySelectorAll('.docs-slide')];
  const modal=document.getElementById('docs-modal'),content=document.getElementById('docs-modal-content');
  const entries={
-  'bp-design':['Breaking Point','Game Design Document','Concept, mechanics and overall design direction for Breaking Point.'],
-  'bp-systems':['Breaking Point','Gameplay Systems','Dialogue, inventory, survival and progression systems.'],
-  'bp-ui':['Breaking Point','UI / UX Design','Menu, settings, journal and player-facing interface work.'],
   'aug-concept':['August In Maplewood','Game Concept','Project premise, player experience and overall design direction.'],
   'aug-narrative':['August In Maplewood','Mystery & Narrative','Story structure, investigation and clue-tracking concepts.'],
   'aug-ui':['August In Maplewood','UI Design','Interface and investigation flow planning.'],
   'car-mechanics':['Carlos The Penguin!','Core Mechanics','Timed platforming and the ten-second level objective.'],
   'car-levels':['Carlos The Penguin!','Level Design','Level layouts, timing and platforming challenges.']
  };
- let active=0,focusBefore=null;
- function go(i){active=(i+3)%3;track.style.transform=`translateX(-${active*100}%)`;tabs.forEach((b,j)=>{b.classList.toggle('active',j===active);b.setAttribute('aria-current',j===active?'true':'false')});const n=String(active+1).padStart(2,'0');progress.textContent=n+' — 03';count.textContent=n+' / 03'}
+ const documentFiles={"bp-pitch":{"title":"Game Pitch","description":"Project concept, player experience, target audience, visual direction, scope and initial prototypes.","kind":"presentation","download":"assets/documents/breaking-point/breaking-point-pitch.pptx","pdf":"assets/documents/breaking-point/breaking-point-pitch-preview.pdf","pages":18,"preview":"assets/documents/breaking-point/breaking-point-pitch-preview.jpg"},"bp-story":{"title":"Story & Narrative Design","description":"Character development, story structure and narrative direction for Alice’s journey.","kind":"pdf","download":"assets/documents/breaking-point/breaking-point-story-narrative-design.pdf","pdf":"assets/documents/breaking-point/breaking-point-story-narrative-design.pdf","pages":18,"preview":"assets/documents/breaking-point/breaking-point-story-narrative-design-preview.jpg"},"bp-main-menu":{"title":"Main Menu UI Initial Draft Design","description":"Early wireframes and notes for the title screen and main menu layout.","kind":"pdf","download":"assets/documents/breaking-point/breaking-point-main-menu-ui-initial-draft-design.pdf","pdf":"assets/documents/breaking-point/breaking-point-main-menu-ui-initial-draft-design.pdf","pages":2,"preview":"assets/documents/breaking-point/breaking-point-main-menu-ui-initial-draft-design-preview.jpg"},"bp-in-game-ui":{"title":"In-Game UI Initial Designs","description":"Initial player interface concepts, including dialogue, inventory and other gameplay UI.","kind":"pdf","download":"assets/documents/breaking-point/breaking-point-in-game-ui-initial-designs.pdf","pdf":"assets/documents/breaking-point/breaking-point-in-game-ui-initial-designs.pdf","pages":6,"preview":"assets/documents/breaking-point/breaking-point-in-game-ui-initial-designs-preview.jpg"},"bp-dev-log":{"title":"Development Log","description":"Documented development practice, prototyping, implementation, meeting notes and iterative refinements.","kind":"pdf","download":"assets/documents/breaking-point/breaking-point-dev-log.pdf","pdf":"assets/documents/breaking-point/breaking-point-dev-log.pdf","pages":57,"preview":"assets/documents/breaking-point/breaking-point-dev-log-preview.jpg"},"bp-survey":{"title":"Playtesting Survey","description":"The Level 1 playtest questionnaire covering story, onboarding, exploration and player feedback.","kind":"pdf","download":"assets/documents/breaking-point/breaking-point-playtesting-survey.pdf","pdf":"assets/documents/breaking-point/breaking-point-playtesting-survey.pdf","pages":14,"preview":"assets/documents/breaking-point/breaking-point-playtesting-survey-preview.jpg"},"bp-schedule":{"title":"Project Schedule","description":"Sprint planning, milestones, production phases and the team’s development timeline.","kind":"pdf","download":"assets/documents/breaking-point/breaking-point-schedule.pdf","pdf":"assets/documents/breaking-point/breaking-point-schedule.pdf","pages":2,"preview":"assets/documents/breaking-point/breaking-point-schedule-preview.jpg"},"bp-asset-list":{"title":"Asset List","description":"Asset requirements, priorities, team assignments and completion tracking.","kind":"pdf","download":"assets/documents/breaking-point/breaking-point-asset-list.pdf","pdf":"assets/documents/breaking-point/breaking-point-asset-list.pdf","pages":1,"preview":"assets/documents/breaking-point/breaking-point-asset-list-preview.jpg"},"bp-trello":{"title":"Trello Project Board","description":"Board link for task organization and project management.","kind":"link","url":"https://trello.com/b/7dPvGMh3"}};
+ let active=0;
+ function syncHeight(){
+  const h=slides[active]?.getBoundingClientRect().height;
+  if(h>0)track.style.height=Math.ceil(h)+'px';
+ }
+ if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(syncHeight);slides.forEach(slide=>observer.observe(slide))}
+ window.addEventListener('resize',syncHeight);
+ function go(i){
+  const total=slides.length;
+  if(!total)return;
+  const next=(i+total)%total;
+  const win=root.querySelector('.docs-window');
+  if(next!==active&&slides[active].contains(document.activeElement))win.focus({preventScroll:true});
+  active=next;track.style.transform=`translateX(-${active*100}%)`;
+  slides.forEach((slide,j)=>{slide.inert=j!==active;slide.setAttribute('aria-hidden',j===active?'false':'true')});
+  tabs.forEach((b,j)=>{b.classList.toggle('active',j===active);b.setAttribute('aria-current',j===active?'true':'false')});
+  progress.textContent=String(active+1).padStart(2,'0')+' — '+String(total).padStart(2,'0');
+  syncHeight();
+ }
  tabs.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.docSlide)));
  document.getElementById('docs-prev').addEventListener('click',()=>go(active-1));document.getElementById('docs-next').addEventListener('click',()=>go(active+1));
  const win=root.querySelector('.docs-window');win.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(active+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(active-1);e.preventDefault()}});
  let touch=null;win.addEventListener('touchstart',e=>touch=e.changedTouches[0].screenX,{passive:true});win.addEventListener('touchend',e=>{if(touch===null)return;const d=e.changedTouches[0].screenX-touch;if(Math.abs(d)>60)go(active+(d<0?1:-1));touch=null},{passive:true});
- root.querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>{const [game,title,description]=entries[b.dataset.doc];focusBefore=b;content.replaceChildren();const label=document.createElement('span');label.className='docs-eyebrow';label.textContent=game.toUpperCase();const heading=document.createElement('h2');heading.textContent=title;const p=document.createElement('p');p.textContent=description;const pending=document.createElement('div');pending.className='docs-pending';pending.textContent='Document preview and PDF link coming soon. This is a planned collection entry, not an uploaded document.';content.append(label,heading,p,pending);modal.hidden=false;modal.querySelector('.docs-modal-panel').focus();document.body.style.overflow='hidden'}));
- function close(){if(modal.hidden)return;modal.hidden=true;document.body.style.overflow='';focusBefore?.focus()}
- modal.querySelectorAll('[data-close-doc]').forEach(b=>b.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});window.addEventListener('hashchange',close);
+// Document popup motion: match the exact clicked document card's viewport rectangle.
+const documentPopupPanel=modal.querySelector('.docs-modal-panel');
+const documentPopupBackdrop=modal.querySelector('.docs-modal-shade');
+let documentPopupOrigin=null,documentPopupMotion=null,documentPopupClosing=false,previousBodyOverflow='';
+function cancelDocumentPopupMotion(){
+ const motion=documentPopupMotion;
+ documentPopupMotion=null;
+ if(motion)motion.forEach(animation=>{animation.finished.catch(()=>{});animation.cancel()});
+}
+function documentPopupTransform(rect,base){
+ return {transformOrigin:'top left',transform:
+  'translate('+ (rect.left-base.left)+'px, '+(rect.top-base.top)+'px) scale('+
+   (rect.width/base.width)+', '+(rect.height/base.height)+')'};
+}
+function usableDocumentPopupRect(rect){
+ return rect.width>0&&rect.height>0&&rect.right>0&&rect.bottom>0&&
+  rect.left<window.innerWidth&&rect.top<window.innerHeight;
+}
+function animateDocumentPopup(closing){
+ // Respect the user's motion preference; unsupported browsers keep the original behavior.
+ if(!documentPopupOrigin?.isConnected||typeof documentPopupPanel.animate!=='function'||
+    window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
+  cancelDocumentPopupMotion();return false;
+ }
+ const buttonRect=documentPopupOrigin.getBoundingClientRect();
+ if(!usableDocumentPopupRect(buttonRect)){cancelDocumentPopupMotion();return false;}
+ const visibleRect=documentPopupPanel.getBoundingClientRect();
+ const content=[...documentPopupPanel.children];
+ const backdropOpacity=closing?getComputedStyle(documentPopupBackdrop).opacity:'0';
+ const contentOpacity=closing?content.map(el=>getComputedStyle(el).opacity):[];
+ // Snapshot the current animated rectangle before canceling; early close reverses smoothly.
+ cancelDocumentPopupMotion();
+ const base=documentPopupPanel.getBoundingClientRect();
+ if(!base.width||!base.height)return false;
+ const collapsed=documentPopupTransform(buttonRect,base);
+ const expanded=documentPopupTransform(base,base);
+ const from=closing?documentPopupTransform(visibleRect,base):collapsed;
+ const to=closing?collapsed:expanded;
+ const duration=closing?360:470;
+ const motion=[];
+ documentPopupMotion=motion;
+ try{
+  motion.push(documentPopupPanel.animate([from,to],{
+   duration,easing:closing?'cubic-bezier(.4,0,.25,1)':'cubic-bezier(.16,1,.3,1)',fill:'both'
+  }));
+  motion.push(documentPopupBackdrop.animate(
+   [{opacity:backdropOpacity},{opacity:closing?'0':'1'}],
+   {duration,easing:'ease-in-out',fill:'both'}));
+  content.forEach((el,i)=>{
+   // Fade the contents in after expansion begins, and out before the panel is tiny.
+   const frames=closing?
+    [{opacity:contentOpacity[i],offset:0},{opacity:0,offset:.67},{opacity:0,offset:1}]:
+    [{opacity:0,offset:0},{opacity:0,offset:.16},{opacity:1,offset:.82},{opacity:1,offset:1}];
+   motion.push(el.animate(frames,{duration,easing:'ease-in-out',fill:'both'}));
+  });
+  motion[0].finished.then(()=>{
+   if(documentPopupMotion!==motion)return;
+   if(closing)finishDocumentPopupClose(true);
+   else cancelDocumentPopupMotion();
+  }).catch(()=>{
+   // A canceled or interrupted animation cannot leave the modal inaccessible.
+   if(documentPopupMotion!==motion)return;
+   if(closing)finishDocumentPopupClose(true);
+   else cancelDocumentPopupMotion();
+  });
+  return true;
+ }catch(error){
+  cancelDocumentPopupMotion();return false;
+ }
+}
+
+function finishDocumentPopupClose(restoreFocus){
+ const trigger=documentPopupOrigin;
+ modal.hidden=true;
+ modal.setAttribute('aria-hidden','true');
+ cancelDocumentPopupMotion();
+ documentPopupClosing=false;
+ delete modal.dataset.docClosing;
+ documentPopupOrigin=null;
+ document.body.style.overflow=previousBodyOverflow;
+ delete modal.dataset.docMode;
+ content.replaceChildren();
+ trigger?.setAttribute('aria-expanded','false');
+ if(restoreFocus&&trigger?.isConnected)trigger.focus({preventScroll:true});
+}
+function closeDocumentPopup(immediate=false){
+ if(modal.hidden)return;
+ if(immediate===true){finishDocumentPopupClose(false);return;}
+ if(documentPopupClosing)return;
+ documentPopupClosing=true;
+ modal.dataset.docClosing='true';
+ if(!animateDocumentPopup(true))finishDocumentPopupClose(true);
+}
+
+ root.querySelectorAll('[data-doc]').forEach(b=>{
+  b.setAttribute('aria-haspopup','dialog');
+  b.setAttribute('aria-controls','docs-modal');
+  b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',()=>{
+   if(!modal.hidden)return;
+
+   const file=documentFiles[b.dataset.doc];
+   const entry=entries[b.dataset.doc];
+   if(!file&&!entry)return;
+   const [game,title,description]=file?['Breaking Point',file.title,file.description]:entry;
+   documentPopupOrigin=b;
+   b.setAttribute('aria-expanded','true');
+   content.replaceChildren();
+   modal.dataset.docMode=file?(file.kind==='link'?'link':'pdf'):'placeholder';
+   const label=document.createElement('span');label.className='docs-eyebrow';label.textContent=game.toUpperCase();
+   const heading=document.createElement('h2');heading.textContent=title;heading.id='docs-modal-title';
+   const p=document.createElement('p');p.textContent=description;
+   content.append(label,heading,p);
+   function makeLink(text,url,download=false){
+    const a=document.createElement('a');a.className='button docs-file-action';a.textContent=text;a.href=url;
+    if(download)a.setAttribute('download','');
+    else {a.target='_blank';a.rel='noopener noreferrer';}
+    return a;
+   }
+   if(file?.kind==='link'){
+    const box=document.createElement('div');box.className='docs-trello-detail';
+    const subtitle=document.createElement('h3');subtitle.textContent='Project management';
+    const tip=document.createElement('p');tip.textContent='Open the board on Trello. If the board is restricted, Trello may require permission or sign-in.';
+    box.append(subtitle,tip,makeLink('Open Trello Board',file.url));content.append(box);
+   }else if(file){
+    const toolbar=document.createElement('div');toolbar.className='docs-viewer-toolbar';
+    const meta=document.createElement('span');meta.className='docs-file-meta';meta.textContent=file.kind==='presentation'?file.pages+' slides · PowerPoint':file.pages+' '+(file.pages===1?'page':'pages')+' · PDF';
+    const actions=document.createElement('div');actions.className='docs-file-actions';
+    actions.append(makeLink(file.kind==='presentation'?'Open slides as PDF':'Open full PDF',file.pdf),makeLink(file.kind==='presentation'?'Download PowerPoint':'Download PDF',file.download,true));
+    toolbar.append(meta,actions);content.append(toolbar);
+    const preview=document.createElement('div');preview.className='docs-pdf-preview';
+    const iframe=document.createElement('iframe');iframe.className='docs-pdf-frame';iframe.title=title+' — PDF document';iframe.src=file.pdf+'#view=FitH&toolbar=1&navpanes=0';iframe.loading='lazy';
+    const cover=document.createElement('div');cover.className='docs-mobile-preview';
+    const img=document.createElement('img');img.src=file.preview;img.alt='First page of '+title;
+    const hint=document.createElement('p');hint.textContent='First page preview. Use Open full PDF to read the complete document.';if(file.kind==='presentation')hint.textContent='First slide preview. Use Open slides as PDF to view the entire presentation.';
+    cover.append(img,hint);preview.append(iframe,cover);content.append(preview);
+   }else{
+    const pending=document.createElement('div');pending.className='docs-pending';pending.textContent='Document preview and PDF link coming soon. This is a planned collection entry, not an uploaded document.';
+    content.append(pending);
+   }
+   previousBodyOverflow=document.body.style.overflow;
+   document.body.style.overflow='hidden';
+   modal.hidden=false;
+   modal.setAttribute('aria-hidden','false');
+   documentPopupPanel.scrollTop=0;
+   animateDocumentPopup(false);
+   documentPopupPanel.focus({preventScroll:true});
+  });
+ });
+ modal.querySelectorAll('[data-close-doc]').forEach(b=>b.addEventListener('click',()=>closeDocumentPopup()));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeDocumentPopup()});
+ // Route changes close immediately: the source card may no longer be visible.
+ window.addEventListener('hashchange',()=>closeDocumentPopup(true));
  go(0);
 })();
 </script>
