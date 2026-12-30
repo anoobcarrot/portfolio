@@ -3106,6 +3106,9 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
 }
 #game-modal .bp-technical-image-stack img { flex-shrink:0; margin:0 auto !important; }
 </style>
+<style id="contribution-popup-button-motion">
+#game-modal[data-contribution-closing="true"] .game-modal-panel{pointer-events:none!important}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute;pointer-events:none" width="0" xmlns="http://www.w3.org/2000/svg"><filter height="120%" id="hand-ink-filter" width="120%" x="-10%" y="-10%"><feturbulence basefrequency="0.035" numoctaves="2" result="noise" seed="7" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="noise" scale="1.4" xchannelselector="R" ychannelselector="G"></fedisplacementmap></filter></svg>
@@ -3886,11 +3889,11 @@ function openDrawer(i){
  document.getElementById('game-drawer-content').innerHTML=`
  <div class="game-detail-banner ${'game-detail-banner--artwork'} ${i===0?'game-detail-banner--breaking':''} ${i===1?'game-detail-banner--maplewood':i===2?'game-detail-banner--carlos':i===3?'game-detail-banner--mental':i===4?'game-detail-banner--dance':i===5?'game-detail-banner--environmental':i===6?'game-detail-banner--celestria':i===7?'game-detail-banner--shadows':''}">${g.banner?`<img src="${g.banner}" alt="${i===0?'Breaking Point illustrated mountain banner with the game title':i===1?'August In Maplewood illustrated forest banner with the game title':i===6?'Celestria illustrated pastel fantasy banner with game title':i===7?'Shadows of the Past game banner':'Project banner'}">`:''}${i===0||i===1||i===2||i===3||i===4||i===5||i===6||i===7?`<div class="game-detail-intro"><p class="game-detail-role">${escapeHTML(g.role)}</p><p class="game-detail-tagline">${escapeHTML(g.short)}</p></div>`:`<div class="game-detail-banner-content"><p>${escapeHTML(g.role)}</p><h2>${escapeHTML(g.title)}</h2><p>${escapeHTML(g.short)}</p></div>`}</div>${g.trailer?'<div class="game-trailer-action"><button type="button" class="button game-trailer-btn" data-trailer>▶ View Trailer</button></div>':'<div class="game-no-trailer-divider" aria-hidden="true"></div>'}
  <div class="game-detail-body"><h3>My Contributions</h3>${g.contributionGroups?`<div class="game-contrib-groups">${g.contributionGroups.map((group,i)=>`<section class="game-contrib-group"><div class="game-contrib-heading"><span>${String(i+1).padStart(2,'0')}</span><h4>${escapeHTML(group.title)}</h4></div><ul>${group.items.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul></section>`).join('')}</div>`:`<ul>${g.contributions.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul>`}
- ${g.gameplay.length||g.technical.length?`<div class="game-detail-actions"><button type="button" class="button game-trailer-btn contribution-action" data-evidence="gameplay">Gameplay Design Contributions <svg class="handdrawn-arrow" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"/><path class="pencil-echo" d="M10 30 Q20 20 28 12"/></svg></button><button type="button" class="button game-trailer-btn contribution-action" data-evidence="technical">Technical Design Contributions <svg class="handdrawn-arrow" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"/><path class="pencil-echo" d="M10 30 Q20 20 28 12"/></svg></button></div>`:''}
+ ${g.gameplay.length||g.technical.length?`<div class="game-detail-actions"><button type="button" class="button game-trailer-btn contribution-action" data-evidence="gameplay" aria-haspopup="dialog" aria-controls="game-modal" aria-expanded="false">Gameplay Design Contributions <svg class="handdrawn-arrow" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"/><path class="pencil-echo" d="M10 30 Q20 20 28 12"/></svg></button><button type="button" class="button game-trailer-btn contribution-action" data-evidence="technical" aria-haspopup="dialog" aria-controls="game-modal" aria-expanded="false">Technical Design Contributions <svg class="handdrawn-arrow" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"/><path class="pencil-echo" d="M10 30 Q20 20 28 12"/></svg></button></div>`:''}
  <h3>Project Details</h3><dl class="game-detail-meta">${g.meta.map(([a,b])=>`<div class="${a==='Status'?'game-meta-status':''}"><dt>${escapeHTML(a)}</dt><dd>${escapeHTML(b)}</dd></div>`).join('')}</dl>${g.link?`<p style="margin-top:28px"><a class="button secondary" href="${g.link}" target="_blank" rel="noopener noreferrer">${"View Playable Project ↗"}</a></p>`:''}</div>`;
  drawer.scrollTop=0;drawer.dataset.game=i;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');scrim.hidden=false;requestAnimationFrame(()=>scrim.classList.add('visible'));document.body.style.overflow='hidden';drawer.scrollTop=0;drawer.focus({preventScroll:true});
 }
-function closeDrawer(){resetModalVideos();if(!modal.hidden)closeModal();drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');scrim.classList.remove('visible');document.body.style.overflow='';setTimeout(()=>{if(!drawer.classList.contains('open'))scrim.hidden=true},570);lastFocus?.focus()}
+function closeDrawer(){if(!modal.hidden)closeModal(true);else resetModalVideos();drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');scrim.classList.remove('visible');document.body.style.overflow='';setTimeout(()=>{if(!drawer.classList.contains('open'))scrim.hidden=true},570);lastFocus?.focus()}
 const ecMedia={
    "2D Sprites in Aseprite": ["assets/carlos-aseprite-main-menu-button.png","assets/carlos-aseprite-slider-button.png","assets/carlos-aseprite-slider.png","assets/carlos-aseprite-level-select-button.png"],
    "Dreams Design": ["assets/august-dream-day-1.mp4","assets/august-dream-day-2.mp4","assets/august-dream-day-3.mp4"],
@@ -4462,7 +4465,8 @@ function bpTechnicalGallery(name){
  return `<div class="survival-tabs" role="tablist" aria-label="${escapeHTML(name)} media">${items.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" id="bp-tech-tab-${group}-${i}" aria-controls="${panelId}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-bp-tech-tab="${i}">${escapeHTML(label)}</button>`).join('')}</div><div id="${panelId}" class="survival-player" role="tabpanel" aria-labelledby="bp-tech-tab-${group}-0">${bpTechnicalMedia(...items[0])}</div>`;
 }
 
-function openModal(kind){
+function openModal(kind,trigger){
+ if(!modal.hidden)return;
  resetModalVideos();
  const g=games[+drawer.dataset.game],items=g[kind],title=kind==='gameplay'?'Gameplay Design Contributions':'Technical Design Contributions';
  const mediaMarkup=(name,src)=>{
@@ -4533,7 +4537,12 @@ function openModal(kind){
    return `<div class="survival-tabs" role="tablist" aria-label="${escapeHTML(name)} videos">${clips.map(([label],i)=>`<button type="button" class="survival-tab" role="tab" aria-selected="${i===0}" data-clip-tab="${i}">${escapeHTML(label)}</button>`).join('')}</div><div class="survival-player">${["Level Design","Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name)?`<img src="${clips[0][1]}" alt="${escapeHTML(clips[0][0])}" style="display:block;width:100%;height:auto;object-fit:contain">`:`<video controls playsinline preload="metadata" src="${clips[0][1]}" aria-label="${clips[0][0]} footage"></video>`}</div>`;
  };
  document.getElementById('game-modal-content').innerHTML=`<h2>${title}</h2>${items.map(([name,desc,img],idx)=>`<section class="game-evidence game-evidence--visual" data-evidence-name="${escapeHTML(name)}"><div class="game-evidence-label"><span class="game-evidence-number">${String(idx+1).padStart(2,'0')}</span><h3>${escapeHTML(name)}</h3><span class="game-evidence-line" aria-hidden="true"></span></div>${(g.title === "Breaking Point" && kind === "technical" && bpTechnicalGalleries[name]) ? bpTechnicalGallery(name) : (g.title === "Shadows of the Past" && shadowsGalleries[name]) ? shadowsGallery(name) : (g.title === "Celestria" && name === "Dialogue System Implementation") ? celestriaDialogueGallery() : (g.title === "Celestria" && name === "Level Design") ? celestriaLevelGallery() : ((g.title === "Breaking Point") || (g.title === "Mental Maze - The Asylum Experiment" && name === "Level Design" || g.title === "Dance Beatz" && ["Pixel Art & Backgrounds","Arrow & Rhythm Assets","UI Buttons & Elements","Score Feedback Art"].includes(name))) && galleries[name] ? clipGallery(name) : ((g.title === "Environmental Cleanup" || (g.title === "August In Maplewood" && ["Dreams Design","Worldbuilding","Reminders Phone App","Puzzles","NPC Dialogue","Dream Setups","Phone Setup","Dialogue Setups","NPC Setup","Puzzles Setup"].includes(name)) || (g.title === "Carlos The Penguin!" && ["Main Menu UI Design","Tutorial Onboarding","Powerups","UI Sprites","2D Sprites in Aseprite"].includes(name))) && ecTabs[name] ? ecGallery(name) : (img?mediaMarkup(name,img):(g.title === "Environmental Cleanup" ? `<div class="ec-media-slot"></div>` : (desc?`<p>${escapeHTML(desc)}</p>`:``))))}</section>`).join('')}`;
- modal.hidden=false;modal.setAttribute('aria-hidden','false');modal.querySelector('.game-modal-panel').focus();
+ modal.hidden=false;modal.setAttribute('aria-hidden','false');
+ contributionOrigin=trigger||drawer.querySelector('[data-evidence="'+kind+'"]');
+ contributionOrigin?.setAttribute('aria-expanded','true');
+ contributionPanel.scrollTop=0;
+ animateContributionPopup(false);
+ contributionPanel.focus({preventScroll:true});
 }
 
 // Scope gallery events to Breaking Point's technical card and swap media types safely.
@@ -4684,10 +4693,104 @@ function resetModalVideos(){
    video.load();
  });
 }
-function closeModal(){resetModalVideos();modal.hidden=true;modal.setAttribute('aria-hidden','true');drawer.focus()}
+// Shared contribution popup motion: match the exact clicked button's viewport rectangle.
+const contributionPanel=modal.querySelector('.game-modal-panel');
+const contributionBackdrop=modal.querySelector('.game-modal-backdrop');
+let contributionOrigin=null,contributionMotion=null,contributionClosing=false;
+function cancelContributionMotion(){
+ const motion=contributionMotion;
+ contributionMotion=null;
+ if(motion)motion.forEach(animation=>animation.cancel());
+}
+function contributionTransform(rect,base){
+ return {transformOrigin:'top left',transform:
+  'translate('+ (rect.left-base.left)+'px, '+(rect.top-base.top)+'px) scale('+
+   (rect.width/base.width)+', '+(rect.height/base.height)+')'};
+}
+function usableContributionRect(rect){
+ return rect.width>0&&rect.height>0&&rect.right>0&&rect.bottom>0&&
+  rect.left<window.innerWidth&&rect.top<window.innerHeight;
+}
+function animateContributionPopup(closing){
+ // Respect the user's motion preference; unsupported browsers keep the original behavior.
+ if(!contributionOrigin?.isConnected||typeof contributionPanel.animate!=='function'||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  cancelContributionMotion();return false;
+ }
+ const buttonRect=contributionOrigin.getBoundingClientRect();
+ if(!usableContributionRect(buttonRect)){cancelContributionMotion();return false;}
+ const visibleRect=contributionPanel.getBoundingClientRect();
+ const content=[...contributionPanel.children];
+ const backdropOpacity=closing?getComputedStyle(contributionBackdrop).opacity:'0';
+ const contentOpacity=closing?content.map(el=>getComputedStyle(el).opacity):[];
+ // Snapshot the current animated rectangle before canceling; early close reverses smoothly.
+ cancelContributionMotion();
+ const base=contributionPanel.getBoundingClientRect();
+ if(!base.width||!base.height)return false;
+ const collapsed=contributionTransform(buttonRect,base);
+ const expanded=contributionTransform(base,base);
+ const from=closing?contributionTransform(visibleRect,base):collapsed;
+ const to=closing?collapsed:expanded;
+ const duration=closing?360:470;
+ const motion=[];
+ contributionMotion=motion;
+ try{
+  motion.push(contributionPanel.animate([from,to],{
+   duration,easing:closing?'cubic-bezier(.4,0,.25,1)':'cubic-bezier(.16,1,.3,1)',fill:'both'
+  }));
+  motion.push(contributionBackdrop.animate(
+   [{opacity:backdropOpacity},{opacity:closing?'0':'1'}],
+   {duration,easing:'ease-in-out',fill:'both'}));
+  content.forEach((el,i)=>{
+   // Fade the contents in after expansion begins, and out before the panel is tiny.
+   const frames=closing?
+    [{opacity:contentOpacity[i],offset:0},{opacity:0,offset:.67},{opacity:0,offset:1}]:
+    [{opacity:0,offset:0},{opacity:0,offset:.16},{opacity:1,offset:.82},{opacity:1,offset:1}];
+   motion.push(el.animate(frames,{duration,easing:'ease-in-out',fill:'both'}));
+  });
+  motion[0].finished.then(()=>{
+   if(contributionMotion!==motion)return;
+   if(closing)finishModalClose(true);
+   else cancelContributionMotion();
+  }).catch(()=>{
+   // A canceled or interrupted animation cannot leave the modal inaccessible.
+   if(contributionMotion!==motion)return;
+   if(closing)finishModalClose(true);
+   else cancelContributionMotion();
+  });
+  return true;
+ }catch(error){
+  cancelContributionMotion();return false;
+ }
+}
+function finishModalClose(restoreFocus){
+ const trigger=contributionOrigin;
+ modal.hidden=true;
+ modal.setAttribute('aria-hidden','true');
+ cancelContributionMotion();
+ resetModalVideos();
+ contributionClosing=false;
+ delete modal.dataset.contributionClosing;
+ contributionOrigin=null;
+ trigger?.setAttribute('aria-expanded','false');
+ if(restoreFocus){
+  if(trigger?.isConnected)trigger.focus({preventScroll:true});
+  else drawer.focus({preventScroll:true});
+ }
+}
+function closeModal(immediate){
+ if(modal.hidden)return;
+ if(immediate===true){finishModalClose(false);return;}
+ if(contributionClosing)return;
+ // Pause audio immediately; retain the visual frame until the animation is over.
+ modal.querySelectorAll('video').forEach(video=>video.pause());
+ contributionClosing=true;
+ modal.dataset.contributionClosing='true';
+ if(!animateContributionPopup(true))finishModalClose(true);
+}
 root.querySelectorAll('.game-open').forEach(b=>b.addEventListener('click',()=>openDrawer(+b.dataset.game)));
 document.getElementById('game-drawer-close').addEventListener('click',closeDrawer);scrim.addEventListener('click',closeDrawer);
-drawer.addEventListener('click',e=>{const b=e.target.closest('[data-evidence]');if(b)openModal(b.dataset.evidence);if(e.target.closest('[data-trailer]')){const g=games[+drawer.dataset.game];if(g.trailer){document.getElementById('game-modal-content').innerHTML=`<h2>${escapeHTML(g.title)} — Trailer</h2><video src="${g.trailer}" controls autoplay playsinline preload="metadata" style="width:100%;max-height:65vh"></video>`;modal.hidden=false;modal.setAttribute("aria-hidden","false");modal.querySelector(".game-modal-panel").focus()}}});
+drawer.addEventListener('click',e=>{const b=e.target.closest('[data-evidence]');if(b){openModal(b.dataset.evidence,b);return;}if(e.target.closest('[data-trailer]')){const g=games[+drawer.dataset.game];if(g.trailer&&modal.hidden){document.getElementById('game-modal-content').innerHTML=`<h2>${escapeHTML(g.title)} — Trailer</h2><video src="${g.trailer}" controls autoplay playsinline preload="metadata" style="width:100%;max-height:65vh"></video>`;modal.hidden=false;modal.setAttribute("aria-hidden","false");modal.querySelector(".game-modal-panel").focus()}}});
 modal.querySelectorAll('[data-close-modal]').forEach(b=>b.addEventListener('click',closeModal));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!modal.hidden)closeModal();else if(drawer.classList.contains('open'))closeDrawer()}});
 window.addEventListener('hashchange',()=>{resetModalVideos();if(drawer.classList.contains('open'))closeDrawer()});
