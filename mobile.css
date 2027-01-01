@@ -1,0 +1,29 @@
+/* Mobile layout only; original desktop rules remain in index.html. */
+@media (max-width: 800px) {
+html,body{max-width:100%;overflow-x:clip}
+.site-root,.section,.route-page{min-width:0;max-width:100%;box-sizing:border-box}
+.section h2,.section-head h2,.game-slide-copy h2{max-width:100%;white-space:normal!important;overflow-wrap:break-word}
+#games-page .game-carousel{grid-template-columns:minmax(0,1fr)!important;min-width:0}
+#games-page .game-window{width:100%;min-width:0;overflow:hidden}
+#games-page .game-track{width:100%;min-width:0}
+#games-page .game-slide{flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important;gap:20px;padding:10px 4px;align-items:start}
+#games-page .game-slide-copy{min-width:0;max-width:100%;overflow-wrap:break-word}
+#games-page .game-slide-visual{width:100%;min-width:0;min-height:0!important;height:auto!important;max-height:none!important;display:block!important;align-self:start}
+#games-page .game-slide-visual img{display:block;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+#games-page .game-index-scroll{height:auto!important;max-height:220px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));overflow-y:auto!important;overflow-x:hidden!important}
+#games-page .game-index-scroll .game-index-btn{min-width:0!important;width:100%;white-space:normal;overflow-wrap:break-word}
+#portfolio-page .category-card .poster-card{height:auto!important;display:block!important}
+#portfolio-page .category-card .poster-art{height:auto!important;min-height:200px!important;aspect-ratio:4/3;position:relative!important}
+#portfolio-page .category-card .poster-caption{position:relative!important;inset:auto!important;height:auto!important;min-height:74px!important;overflow:visible!important}
+#portfolio-page .category-card .category-reveal{position:relative!important;inset:auto!important;transform:none!important;max-height:0!important;margin:0!important;opacity:0!important;pointer-events:none!important}
+#portfolio-page .category-card.is-expanded .category-reveal{max-height:300px!important;margin-top:9px!important;opacity:1!important;pointer-events:auto!important}
+#portfolio-page .category-card:not(.is-expanded) .toggle-vertical{opacity:1!important;visibility:visible!important}
+#portfolio-page .category-card.is-expanded .toggle-vertical{opacity:0!important;visibility:hidden!important}
+#portfolio-page .category-card:hover{transform:none!important}
+a.button,button.button,.game-trailer-btn,.game-detail-actions button,.contact-form button.button{max-width:100%;white-space:normal;box-sizing:border-box;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;-webkit-appearance:none;appearance:none}
+#home button.hg-opening-skip{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;clip-path:none!important;appearance:none;-webkit-appearance:none}
+#home button.hg-opening-skip::before,#home button.hg-opening-skip::after{display:none!important;content:none!important}
+#home button.hg-opening-skip:focus:not(:focus-visible){outline:none!important}
+.showreel-frame{max-width:100%;min-width:0}.portfolio-showreel{width:100%;height:auto;aspect-ratio:16/9}
+.mobile-ink-icon{display:inline-block;width:1.2em;height:1.2em;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+}

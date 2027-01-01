@@ -4011,7 +4011,8 @@ html:has(#song-dock:not([hidden])){scroll-padding-top:var(--player-header,121px)
 }
 @media(max-width:1050px){#about #listening .tune-notes{display:none}}
 @media(max-width:700px){#home.hero.hero-intro{padding:28px 16px 24px;gap:14px}}
-</style></head>
+</style><link rel="stylesheet" href="mobile.css" media="(max-width: 800px)">
+</head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute;pointer-events:none" width="0" xmlns="http://www.w3.org/2000/svg"><filter height="120%" id="hand-ink-filter" width="120%" x="-10%" y="-10%"><feturbulence basefrequency="0.035" numoctaves="2" result="noise" seed="7" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="noise" scale="1.4" xchannelselector="R" ychannelselector="G"></fedisplacementmap></filter></svg>
 <div class="site-root" data-sites-preview-theme="">
@@ -4581,15 +4582,8 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
 
   const showreels = document.querySelectorAll('video.portfolio-showreel');
   showreels.forEach(player => {
-    const offerDownload = () => {
-      player.parentElement.querySelector('.reel-play')?.remove();
-      const link = player.querySelector('a').cloneNode(true);
-      link.textContent = 'Playback unavailable. Download showreel (MP4, 966 MB)';
-      link.style.cssText = 'display:grid;place-items:center;height:100%;padding:1rem;text-align:center;background:#301321;color:#fff;text-decoration:underline';
-      player.replaceWith(link);
-    };
-    if (player.error) offerDownload();
-    else player.addEventListener('error', offerDownload, { once: true });
+    // Playback recovery is handled by showreel-playback.js; keep the player mounted.
+
   });
   function renderRoute() {
     const route = location.hash.startsWith('#/') ? location.hash.slice(1) : '/home';
@@ -8024,4 +8018,6 @@ play.onclick=toggle.onclick=()=>{
 if(!configuredTitle||!artist.textContent)fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(!configuredTitle&&d.title)nameSong(d.title);if(!artist.textContent&&d.author_name)artist.textContent=d.author_name}).catch(()=>{});
 })();
 </script>
+<script src="mobile.js"></script>
+<script src="showreel-playback.js"></script>
 </body></html>
