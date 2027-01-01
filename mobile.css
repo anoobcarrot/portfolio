@@ -338,10 +338,6 @@ html{scroll-padding-top:var(--phone-header,70px)!important}
 html,body{max-width:100%;overflow-x:clip}
 .site-root,.route-page,.section,.work-layout,.work-copy,.work-project-grid{min-width:0;max-width:100%;box-sizing:border-box}
 body > aside.floating-socials{display:none!important}
-.site-root a.button,.site-root button.button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;max-width:100%!important;min-width:0!important;width:fit-content!important;white-space:normal!important;text-align:center!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;box-sizing:border-box!important;padding:12px 18px!important;min-height:48px!important;font-size:18px!important;line-height:1.3!important}
-.site-root .button > span{background:none!important;border:0!important;box-shadow:none!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:0!important;margin:0!important;transform:none!important}
-.site-root .button > span::before,.site-root .button > span::after{content:none!important;display:none!important}
-.site-root .button svg{width:24px!important;height:24px!important;flex:none!important}
 #games-page .game-carousel,#documents-page .docs-carousel{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;gap:18px!important}
 #games-page .game-window,#documents-page .docs-window{width:100%!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
 #games-page .game-track,#documents-page .docs-track{display:flex!important;width:100%!important;min-width:0!important;max-width:100%!important;gap:0!important;align-items:flex-start!important}
@@ -365,22 +361,18 @@ body > aside.floating-socials{display:none!important}
 @media(max-width:800px){
 #games-page .game-slide-visual{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;padding:0!important;overflow:hidden!important;align-self:stretch!important}
 #games-page .game-slide-visual img{width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;object-fit:contain!important;margin:0!important;position:static!important}
-#home #hg-opening-skip{appearance:none!important;-webkit-appearance:none!important;background:none!important;border:0!important;box-shadow:none!important;outline-offset:2px;}
-#home #hg-opening-skip::before,#home #hg-opening-skip::after{content:none!important;display:none!important}
-.site-root :is(a.button,button.button),.site-root :is(a.button,button.button):is(:hover,:active,:focus){background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;transform:none!important;clip-path:none!important;overflow:visible!important;-webkit-tap-highlight-color:transparent}
-.site-root .button > span,.site-root .button:is(:hover,:active,:focus) > span{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;transform:none!important;position:static!important;flex:none!important;}
-.site-root .button > span::before,.site-root .button > span::after{display:none!important;content:none!important}
-.site-root .button svg{display:block!important;}
 .floating-socials{display:none!important}
 }
 @media (max-width:800px){
-#home #hg-opening-skip,#home #hg-opening-skip:is(:focus,:focus-visible,:hover,:active){outline:none!important;border:0!important;border-image:none!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;appearance:none!important;-webkit-appearance:none!important;}
-#home #hg-opening-skip::before,#home #hg-opening-skip::after{content:none!important;display:none!important;}
 }
 @media (hover:none), (pointer:coarse) {
 #hobby-video-modal .hobby-animation-tabs,#game-modal .survival-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:100%;}
-:is(#hobby-video-modal,#game-modal) :is(.hobby-animation-tab,.survival-tab):is(button,button:hover,button:active,button:focus){appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;box-sizing:border-box;flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;transform:none!important;box-shadow:none!important;background:#2b1926!important;color:#e5bfce!important;border:1px solid #80546a!important;border-radius:100px!important;padding:9px 15px!important;font-family:var(--site-font-body,"Architects Daughter",sans-serif)!important;font-size:12px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:.03em;transition:background .2s,border-color .2s,color .2s;touch-action:manipulation;}
-:is(#hobby-video-modal,#game-modal) :is(.hobby-animation-tab[aria-pressed="true"],.survival-tab[aria-selected="true"]){background:#a25e7e!important;border-color:#dba4be!important;color:#fff!important;}
-:is(#hobby-video-modal,#game-modal) :is(.hobby-animation-tab,.survival-tab):focus:not(:focus-visible){outline:none!important;}
 html[data-touch-input] :is(#hobby-video-modal,#game-modal) :is(.hobby-animation-tab,.survival-tab):focus{outline:none!important;}
 }
+@media(max-width:800px){
+.site-root :is(a.button,button.button){max-width:100%;white-space:normal;box-sizing:border-box;touch-action:manipulation}
+#games-page .game-slide-visual{height:auto!important;min-height:0!important;aspect-ratio:auto!important;display:grid!important;place-items:center}
+#games-page .game-slide-visual img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+#hobby-video-modal .hobby-animation-tabs,#game-modal .survival-tabs{display:flex;flex-wrap:wrap;max-width:100%}
+}
+@media(hover:none){html[data-touch-input] :is(button,a):focus:not(:focus-visible){outline:none} }
