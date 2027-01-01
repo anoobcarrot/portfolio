@@ -3,9 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<!-- Paste a Spotify track URL between the content quotes below. -->
-<meta name="music-artist" content="Mckenna Grace, The Hunger Games">
-<meta name="spotify-track" content="https://open.spotify.com/track/1U7QuT205EmqaSHniqN8xO">
+<!-- Music settings are in spotify.json next to this file. -->
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Leyla Flachs | Game Designer</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -7874,12 +7872,18 @@ document.querySelectorAll('video.portfolio-showreel').forEach(video=>{
 });
 </script>
 <script>
-(()=>{
+(async()=>{
 function trackID(raw){
  try{const u=new URL(raw.trim());if(u.protocol!=='https:'||u.hostname!=='open.spotify.com')return '';
  return u.pathname.match(/^\/(?:intl-[a-z-]+\/)?(?:embed\/)?track\/([a-zA-Z0-9]{22})\/?$/)?.[1]||''}catch{return ''}
 }
-const id=trackID(document.querySelector('meta[name="spotify-track"]').content);
+let music;
+try{
+ const response=await fetch(new URL('./spotify.json',document.baseURI),{cache:'no-store'});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ music=await response.json();
+}catch(err){ console.warn('Could not load spotify.json. Serve both files together over HTTP.',err);return }
+const id=typeof music?.track==='string'?trackID(music.track):'';
 if(!id)return;
 const el=x=>document.getElementById('listen-'+x),play=el('play'),panel=el('panel'),status=el('status'),title=el('track');
 const url='https://open.spotify.com/track/'+id;
@@ -7905,11 +7909,11 @@ function expand(show){panel.hidden=!show}
 let ctrl,apiRef,playing=false,ready=false,timeout,generation=0,announced=false,loading=false;
 const seek=dock.querySelector('#song-seek'),loop=dock.querySelector('#song-loop');
 const songName=dock.querySelector('.song-name'),artist=dock.querySelector('.song-artist');
-const known=id==='1U7QuT205EmqaSHniqN8xO';
-artist.textContent=document.querySelector('meta[name="music-artist"]')?.content||(known?'Mckenna Grace, The Hunger Games':'');
+const configuredTitle=typeof music.title==='string'?music.title.trim():'';
+artist.textContent=typeof music.artist==='string'?music.artist.trim():'';
 artist.title=artist.textContent;
 function nameSong(name){songName.textContent=title.textContent=name;songName.title=title.title=name}
-nameSong(known?'Half Alive':'Spotify');
+nameSong(configuredTitle||'Spotify');
 const bar=brand.closest('header');
 new ResizeObserver(()=>document.documentElement.style.setProperty('--player-header',bar.offsetHeight+'px')).observe(bar);
 let duration=0,position=0,dragging=false,looping=false,ending=false,finished=false,hold=0,seekTarget=0;
@@ -8017,7 +8021,7 @@ play.onclick=toggle.onclick=()=>{
  const api=document.createElement('script');api.id='listen-api';api.src='https://open.spotify.com/embed/iframe-api/v1';api.onerror=()=>{clearTimeout(timeout);fallback();api.remove()};document.head.append(api)
 };
 
-fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(d.title)nameSong(d.title);if(!artist.textContent&&d.author_name)artist.textContent=d.author_name}).catch(()=>{});
+if(!configuredTitle||!artist.textContent)fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(!configuredTitle&&d.title)nameSong(d.title);if(!artist.textContent&&d.author_name)artist.textContent=d.author_name}).catch(()=>{});
 })();
 </script>
 </body></html>
