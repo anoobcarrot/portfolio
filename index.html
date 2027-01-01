@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <!-- Paste a Spotify track URL between the content quotes below. -->
+<meta name="music-artist" content="Mckenna Grace, The Hunger Games">
 <meta name="spotify-track" content="https://open.spotify.com/track/1U7QuT205EmqaSHniqN8xO">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Leyla Flachs | Game Designer</title>
@@ -3948,24 +3949,50 @@ body:has(.showreel-frame:is(:hover,:focus-within)) #pc-thought {visibility:hidde
 .pc-notes path+path{animation-delay:-.9s}
 @keyframes note-lift{0%{transform:translateY(6px);opacity:0}25%,70%{opacity:1}100%{transform:translate(3px,-7px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#player-companion[data-music=on] .pc-avatar canvas,.pc-notes path{animation:none!important}}
-#music-brand{display:flex;align-items:center;gap:clamp(7px,1vw,14px);flex:none}
+#music-brand{display:flex;align-items:center;gap:clamp(12px,2vw,30px);flex:none}
 #music-brand .wordmark{white-space:nowrap}
-@media(max-width:1000px) and (min-width:701px){.topbar:has(#music-brand) .nav a{font-size:clamp(15px,2.1vw,19px)!important}}
-@media(max-width:700px){.topbar:has(#music-brand) .nav{gap:3px 14px}.topbar:has(#music-brand) .nav a{padding:3px 0}.site-root:has(#music-brand){padding-top:128px}}
 #song-dock[hidden],#listen-status:empty{display:none}
-#song-dock .song-tools{display:flex;align-items:center;gap:1px}
-#song-dock button{cursor:pointer;border:none;background:transparent;color:#ffe7da;width:34px;height:36px;display:grid;place-items:center;padding:0}
-#song-dock svg{width:27px;height:27px}
-#song-dock button:hover svg{transform:rotate(-5deg) scale(1.1)}
-#song-dock button:focus-visible{outline:2px dashed #f7b7cc;outline-offset:1px;border-radius:50%}
-@media(max-width:960px) and (min-width:701px){
- .topbar:has(#music-brand){flex-direction:row;gap:9px;padding-inline:3vw!important}
- .topbar:has(#music-brand) .nav{gap:10px;font-size:14px}
+#song-dock{width:246px;text-align:center;position:relative;isolation:isolate;color:#ffe9d9;padding:5px 12px 2px;box-sizing:border-box}
+#song-dock:before,#song-dock:after{content:'';position:absolute;inset:0;background:#40192c;border:1px solid #b97e98;border-radius:12px 7px 15px 8px/7px 15px 8px 11px;z-index:-1;pointer-events:none}
+#song-dock:after{background:none;inset:2px -2px -1px 2px;transform:rotate(-.65deg);border-color:#d391a56b}
+#song-dock .song-name,#song-dock .song-artist{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#song-dock .song-name{white-space:normal;overflow-wrap:anywhere;font:700 19px/1.1 var(--site-font-heading);letter-spacing:.02em}
+#song-dock .song-artist{white-space:normal;overflow-wrap:anywhere;font:13px/1.3 var(--site-font-body);color:#efb6c9}
+#song-dock .song-tools{display:flex;justify-content:center;gap:16px;align-items:center}
+#song-dock button{background:none;border:0;padding:0;display:grid;place-items:center;color:#ffe5dc;width:36px;height:34px;cursor:pointer;border-radius:50%}
+#song-dock button:hover svg{transform:rotate(-5deg) scale(1.08)}
+#song-dock button:focus-visible,#song-seek:focus-visible{outline:2px dashed #fbbfcb;outline-offset:1px}
+#song-dock button svg{height:26px;width:26px}
+#song-dock #song-toggle svg{width:33px;height:33px}
+#song-dock #song-loop[aria-pressed=true]{color:#ffe39e;background:#89405c;box-shadow:inset 0 0 0 1px #ffdf9b}
+#song-dock .music-times{display:grid;grid-template-columns:35px 1fr 35px;align-items:center;gap:5px;font:13px/1 var(--site-font-body);color:#ffdfe7}
+#song-seek{appearance:none;-webkit-appearance:none;display:block;width:100%;min-width:0;background:transparent;margin:0;height:24px;padding:0;cursor:pointer;touch-action:pan-y;--pos:0%}
+#song-seek:disabled{opacity:.5;cursor:wait}
+#song-seek::-webkit-slider-runnable-track{height:4px;border-radius:50%;background:linear-gradient(to right,#ffc8d8 var(--pos),#9f617b var(--pos))}
+#song-seek::-moz-range-track{height:4px;border-radius:50%;background:linear-gradient(to right,#ffc8d8 var(--pos),#9f617b var(--pos))}
+#song-seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:13px;margin-top:-5px;border:2px solid #ffe8d6;background:#b85782;transform:rotate(35deg);border-radius:5px 2px 5px 3px}
+#song-seek::-moz-range-thumb{width:9px;height:10px;border:2px solid #ffe8d6;background:#b85782;transform:rotate(35deg);border-radius:5px 2px 5px 3px}
+.topbar:has(#song-dock:not([hidden])){padding-block:7px!important;gap:10px}
+.site-root:has(#song-dock:not([hidden])){padding-top:var(--player-header,121px)}
+html:has(#song-dock:not([hidden])){scroll-padding-top:var(--player-header,121px)}
+@media(max-width:1140px){
+.topbar:has(#song-dock:not([hidden])){padding-inline:3vw!important}
+.topbar:has(#song-dock:not([hidden])) .nav{gap:5px 13px}
+.topbar:has(#song-dock:not([hidden])) .nav a{font-size:17px!important;padding-block:3px}
 }
-@media(max-width:700px){
- .topbar:has(#music-brand){flex-direction:column;gap:5px}
- #song-dock button{width:38px;height:38px}
+@media(max-width:915px){
+.topbar:has(#song-dock:not([hidden])) .nav{max-width:310px;justify-content:center}
 }
+@media(max-width:750px){
+.topbar:has(#song-dock:not([hidden])){flex-direction:column;gap:6px}
+.topbar:has(#song-dock:not([hidden])) .nav{max-width:100%;gap:2px 12px}
+#song-dock{width:clamp(190px,55vw,246px);padding-inline:6px}
+#music-brand{gap:9px}
+#music-brand:has(#song-dock:not([hidden])) .wordmark{font-size:clamp(15px,4.5vw,22px)}
+#song-dock .song-artist{font-size:12px}
+#song-dock .song-tools{gap:10px}
+}
+@media(max-width:355px){#music-brand:has(#song-dock:not([hidden])) .wordmark{white-space:normal;width:74px;text-align:center}}
 </style></head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute;pointer-events:none" width="0" xmlns="http://www.w3.org/2000/svg"><filter height="120%" id="hand-ink-filter" width="120%" x="-10%" y="-10%"><feturbulence basefrequency="0.035" numoctaves="2" result="noise" seed="7" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="noise" scale="1.4" xchannelselector="R" ychannelselector="G"></fedisplacementmap></filter></svg>
@@ -7840,7 +7867,13 @@ const pc=document.getElementById('player-companion');
 pc.querySelector('.pc-avatar').insertAdjacentHTML('beforeend','<svg class="pc-notes" aria-hidden="true" viewBox="0 0 60 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible"><path d="M10 20L7 5l8 1M10 20c-8-5-10 7-2 4q3-1 2-4"/><path d="M41 17L44 3l11 4-3 13M41 17c-8-5-9 6-2 4q3-1 2-4M52 20c-8-4-9 7-2 4q3-1 2-4"/></svg>');
 const dock=document.createElement('aside');
 dock.id='song-dock';dock.hidden=true;dock.setAttribute('aria-label','Spotify playback');
-dock.innerHTML='<div class="song-tools"><button type="button" id="song-toggle"></button><button id="song-stop" type="button" title="Stop music" aria-label="Stop music"><svg viewBox="0 0 40 40" fill="none" stroke="#f5b2c7" stroke-width="1.6" aria-hidden="true"><path d="M19 2C43 1 45 37 21 38S-5 4 19 2Z"/><path d="M13 13L27 12 28 27 13 28Z" fill="#ffe8dc"/></svg></button></div>';
+dock.innerHTML=`<strong class="song-name"></strong><span class="song-artist"></span>
+<div class="music-times"><span id="song-time">0:00</span><input id="song-seek" type="range" min="0" max="1" step="1" value="0" disabled aria-label="Seek in song"><span id="song-length">–:–</span></div>
+<div class="song-tools">
+<button id="song-stop" type="button" title="Stop and close player" aria-label="Stop and close player"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M6 7Q14 5 25 6L26 25 7 26Z" fill="#a24969" stroke-width="1.8"/><path d="M4 12L5 28 22 27M9 17L17 9M9 22L22 9M15 22L22 15M20 22L23 19" opacity=".7"/></svg></button>
+<button type="button" id="song-toggle"></button>
+<button id="song-loop" type="button" aria-pressed="false" aria-label="Loop song" title="Loop song"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 17Q2 8 11 8L25 7 20 3M25 7L21 12M28 15Q30 24 21 24L7 25 12 29M7 25L11 20"/><path d="M6 14Q5 10 13 10M26 18Q26 22 18 22" stroke-width="1" opacity=".55"/></svg></button>
+</div>`;
 const wordmark=document.querySelector('.topbar .wordmark');
 const brand=document.createElement('div');brand.id='music-brand';
 wordmark.before(brand);brand.append(wordmark,dock);
@@ -7848,6 +7881,57 @@ const toggle=dock.querySelector('#song-toggle');
 toggle.append(play.querySelector('svg').cloneNode(true));
 function expand(show){panel.hidden=!show}
 let ctrl,apiRef,playing=false,ready=false,timeout,generation=0,announced=false,loading=false;
+const seek=dock.querySelector('#song-seek'),loop=dock.querySelector('#song-loop');
+const songName=dock.querySelector('.song-name'),artist=dock.querySelector('.song-artist');
+const known=id==='1U7QuT205EmqaSHniqN8xO';
+artist.textContent=document.querySelector('meta[name="music-artist"]')?.content||(known?'Mckenna Grace, The Hunger Games':'');
+artist.title=artist.textContent;
+function nameSong(name){songName.textContent=title.textContent=name;songName.title=title.title=name}
+nameSong(known?'Half Alive':'Spotify');
+const bar=brand.closest('header');
+new ResizeObserver(()=>document.documentElement.style.setProperty('--player-header',bar.offsetHeight+'px')).observe(bar);
+let duration=0,position=0,dragging=false,looping=false,ending=false,finished=false,hold=0,seekTarget=0;
+const clock=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
+function progress(ms){
+ dock.querySelector('#song-time').textContent=clock(ms);
+ dock.querySelector('#song-length').textContent=duration?clock(duration):'–:–';
+ seek.value=Math.floor(ms/1000);
+ seek.style.setProperty('--pos',(duration?Math.min(100,100*ms/duration):0)+'%');
+ seek.setAttribute('aria-valuetext',clock(ms)+' of '+clock(duration));
+}
+function setLoop(on){looping=on;loop.setAttribute('aria-pressed',String(on));loop.title=on?'Turn off loop':'Loop song'}
+loop.onclick=()=>setLoop(!looping);
+seek.oninput=()=>{dragging=true;progress(Number(seek.value)*1000)};
+seek.onpointercancel=()=>{dragging=false;progress(position)};
+seek.onchange=()=>{
+ dragging=false;
+ if(!ready||!duration)return;
+ const seconds=Number(seek.value);seekTarget=seconds*1000;hold=performance.now()+1500;
+ finished=ending=false;
+ try{ctrl.seek(seconds);progress(seekTarget)}catch{hold=0;progress(position);status.textContent='Seeking is unavailable for this playback.'}
+};
+function replay(){
+ ending=true;finished=false;hold=0;position=0;progress(0);
+ try{if(typeof ctrl.restart==='function')ctrl.restart();else{ctrl.seek(0);start()}}catch{ending=false;fallback()}
+}
+function updateTime(data){
+ const prev=position;
+ if(data.duration>0&&Number.isFinite(data.duration))duration=data.duration;
+ if(!duration||!Number.isFinite(data.position))return;
+ position=Math.max(0,Math.min(duration,data.position));
+ seek.max=Math.floor(duration/1000);seek.disabled=!ready||typeof ctrl.seek!=='function';
+ if(dragging)return;
+ if(hold>performance.now()&&Math.abs(position-seekTarget)>1200)return;
+ hold=0;
+ if(ending){if(position<duration/2&&!data.isPaused)ending=false;else return}
+ const ended=!data.isBuffering&&(position>=duration||(data.isPaused&&position===0&&prev>=duration-1000&&prev>0));
+ if(ended){
+  if(looping){replay();return}
+  finished=true;paint(false);progress(duration);return
+ }
+ if(!data.isPaused)finished=false;
+ progress(finished?duration:position);
+}
 function paint(active,dancing=active){
  playing=active;
  pc.dataset.music=dancing?'on':'off';
@@ -7874,6 +7958,7 @@ function start(){
  }catch{fallback()}
 }
 function stop(){
+ setLoop(false);position=duration=hold=0;dragging=finished=ending=false;seek.disabled=true;progress(0);
  generation++;clearTimeout(timeout);loading=false;ready=false;announced=false;
  const old=ctrl;ctrl=null;paint(false);
  try{old?.pause()}catch{}
@@ -7893,7 +7978,7 @@ function create(){
   c.addListener('playback_update',e=>{
    if(token!==generation)return;
    const {isPaused,isBuffering}=e.data;
-   paint(!isPaused,!isPaused&&!isBuffering);
+   paint(!isPaused,!isPaused&&!isBuffering);updateTime(e.data);
    if(!isPaused){clearTimeout(timeout);status.textContent=''}
   });
  });
@@ -7901,7 +7986,7 @@ function create(){
 play.onclick=toggle.onclick=()=>{
  if(playing){clearTimeout(timeout);ctrl.pause();return}
  dock.hidden=false;
- if(ready){start();return}
+ if(ready){if(finished)replay();else start();return}
  expand(true);status.textContent='Loading Spotify…';
  clearTimeout(timeout);timeout=setTimeout(fallback,7000);
  if(apiRef){create();return}
@@ -7910,7 +7995,7 @@ play.onclick=toggle.onclick=()=>{
  const api=document.createElement('script');api.id='listen-api';api.src='https://open.spotify.com/embed/iframe-api/v1';api.onerror=()=>{clearTimeout(timeout);fallback();api.remove()};document.head.append(api)
 };
 
-fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(d.title){title.textContent=d.title;title.title=d.title}}).catch(()=>{});
+fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(d.title)nameSong(d.title);if(!artist.textContent&&d.author_name)artist.textContent=d.author_name}).catch(()=>{});
 })();
 </script>
 </body></html>
