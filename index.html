@@ -4011,7 +4011,7 @@ html:has(#song-dock:not([hidden])){scroll-padding-top:var(--player-header,121px)
 }
 @media(max-width:1050px){#about #listening .tune-notes{display:none}}
 @media(max-width:700px){#home.hero.hero-intro{padding:28px 16px 24px;gap:14px}}
-</style><link rel="stylesheet" href="mobile.css" media="(max-width: 800px)">
+</style><style>.trailer-doodle{width:28px;height:28px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}</style><link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute;pointer-events:none" width="0" xmlns="http://www.w3.org/2000/svg"><filter height="120%" id="hand-ink-filter" width="120%" x="-10%" y="-10%"><feturbulence basefrequency="0.035" numoctaves="2" result="noise" seed="7" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="noise" scale="1.4" xchannelselector="R" ychannelselector="G"></fedisplacementmap></filter></svg>
@@ -4582,8 +4582,15 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
 
   const showreels = document.querySelectorAll('video.portfolio-showreel');
   showreels.forEach(player => {
-    // Playback recovery is handled by showreel-playback.js; keep the player mounted.
-
+    const offerDownload = () => {
+      player.parentElement.querySelector('.reel-play')?.remove();
+      const link = player.querySelector('a').cloneNode(true);
+      link.textContent = 'Playback unavailable. Download showreel (MP4, 966 MB)';
+      link.style.cssText = 'display:grid;place-items:center;height:100%;padding:1rem;text-align:center;background:#301321;color:#fff;text-decoration:underline';
+      player.replaceWith(link);
+    };
+    if (player.error) offerDownload();
+    else player.addEventListener('error', offerDownload, { once: true });
   });
   function renderRoute() {
     const route = location.hash.startsWith('#/') ? location.hash.slice(1) : '/home';
@@ -5049,7 +5056,7 @@ const escapeHTML=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 function openDrawer(i){
  const g=games[i];lastFocus=document.activeElement;
  document.getElementById('game-drawer-content').innerHTML=`
- <div class="game-detail-banner ${'game-detail-banner--artwork'} ${i===0?'game-detail-banner--breaking':''} ${i===1?'game-detail-banner--maplewood':i===2?'game-detail-banner--carlos':i===3?'game-detail-banner--mental':i===4?'game-detail-banner--dance':i===5?'game-detail-banner--environmental':i===6?'game-detail-banner--celestria':i===7?'game-detail-banner--shadows':''}">${g.banner?`<img src="${g.banner}" alt="${i===0?'Breaking Point illustrated mountain banner with the game title':i===1?'August In Maplewood illustrated forest banner with the game title':i===6?'Celestria illustrated pastel fantasy banner with game title':i===7?'Shadows of the Past game banner':'Project banner'}">`:''}${i===0||i===1||i===2||i===3||i===4||i===5||i===6||i===7?`<div class="game-detail-intro"><p class="game-detail-role">${escapeHTML(g.role)}</p><p class="game-detail-tagline">${escapeHTML(g.short)}</p></div>`:`<div class="game-detail-banner-content"><p>${escapeHTML(g.role)}</p><h2>${escapeHTML(g.title)}</h2><p>${escapeHTML(g.short)}</p></div>`}</div>${g.trailer?'<div class="game-trailer-action"><button type="button" class="button game-trailer-btn" data-trailer>▶ View Trailer</button></div>':'<div class="game-no-trailer-divider" aria-hidden="true"></div>'}
+ <div class="game-detail-banner ${'game-detail-banner--artwork'} ${i===0?'game-detail-banner--breaking':''} ${i===1?'game-detail-banner--maplewood':i===2?'game-detail-banner--carlos':i===3?'game-detail-banner--mental':i===4?'game-detail-banner--dance':i===5?'game-detail-banner--environmental':i===6?'game-detail-banner--celestria':i===7?'game-detail-banner--shadows':''}">${g.banner?`<img src="${g.banner}" alt="${i===0?'Breaking Point illustrated mountain banner with the game title':i===1?'August In Maplewood illustrated forest banner with the game title':i===6?'Celestria illustrated pastel fantasy banner with game title':i===7?'Shadows of the Past game banner':'Project banner'}">`:''}${i===0||i===1||i===2||i===3||i===4||i===5||i===6||i===7?`<div class="game-detail-intro"><p class="game-detail-role">${escapeHTML(g.role)}</p><p class="game-detail-tagline">${escapeHTML(g.short)}</p></div>`:`<div class="game-detail-banner-content"><p>${escapeHTML(g.role)}</p><h2>${escapeHTML(g.title)}</h2><p>${escapeHTML(g.short)}</p></div>`}</div>${g.trailer?'<div class="game-trailer-action"><button type="button" class="button game-trailer-btn" data-trailer><svg class="trailer-doodle" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5 Q17 10 26 16 Q17 22 9 27 Q8 17 9 5Z"/><path d="M11 8 L23 16 L11 24" opacity=".35"/></svg> View Trailer</button></div>':'<div class="game-no-trailer-divider" aria-hidden="true"></div>'}
  <div class="game-detail-body"><h3>My Contributions</h3>${g.contributionGroups?`<div class="game-contrib-groups">${g.contributionGroups.map((group,i)=>`<section class="game-contrib-group"><div class="game-contrib-heading"><span>${String(i+1).padStart(2,'0')}</span><h4>${escapeHTML(group.title)}</h4></div><ul>${group.items.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul></section>`).join('')}</div>`:`<ul>${g.contributions.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul>`}
  ${g.gameplay.length||g.technical.length?`<div class="game-detail-actions"><button type="button" class="button game-trailer-btn contribution-action" data-evidence="gameplay" aria-haspopup="dialog" aria-controls="game-modal" aria-expanded="false">Gameplay Design Contributions <svg class="handdrawn-arrow" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"/><path class="pencil-echo" d="M10 30 Q20 20 28 12"/></svg></button><button type="button" class="button game-trailer-btn contribution-action" data-evidence="technical" aria-haspopup="dialog" aria-controls="game-modal" aria-expanded="false">Technical Design Contributions <svg class="handdrawn-arrow" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"/><path class="pencil-echo" d="M10 30 Q20 20 28 12"/></svg></button></div>`:''}
  <h3>Project Details</h3><dl class="game-detail-meta">${g.meta.map(([a,b])=>`<div class="${a==='Status'?'game-meta-status':''}"><dt>${escapeHTML(a)}</dt><dd>${escapeHTML(b)}</dd></div>`).join('')}</dl>${g.link?`<p style="margin-top:28px"><a class="button secondary" href="${g.link}" target="_blank" rel="noopener noreferrer">${"View Playable Project ↗"}</a></p>`:''}</div>`;
@@ -5953,7 +5960,7 @@ function closeModal(immediate){
 }
 root.querySelectorAll('.game-open').forEach(b=>b.addEventListener('click',()=>openDrawer(+b.dataset.game)));
 document.getElementById('game-drawer-close').addEventListener('click',closeDrawer);scrim.addEventListener('click',closeDrawer);
-drawer.addEventListener('click',e=>{const b=e.target.closest('[data-evidence]');if(b){openModal(b.dataset.evidence,b);return;}if(e.target.closest('[data-trailer]')){const g=games[+drawer.dataset.game];if(g.trailer&&modal.hidden){document.getElementById('game-modal-content').innerHTML=`<h2>${escapeHTML(g.title)} — Trailer</h2><video src="${g.trailer}" controls autoplay playsinline preload="metadata" style="width:100%;max-height:65vh"></video>`;modal.hidden=false;modal.setAttribute("aria-hidden","false");modal.querySelector(".game-modal-panel").focus()}}});
+drawer.addEventListener('click',e=>{const b=e.target.closest('[data-evidence]');if(b){openModal(b.dataset.evidence,b);return;}const trailerTrigger=e.target.closest('[data-trailer]');if(trailerTrigger){const g=games[+drawer.dataset.game];if(g.trailer&&modal.hidden){resetModalVideos();contributionOrigin=trailerTrigger;trailerTrigger.setAttribute('aria-expanded','true');document.getElementById('game-modal-content').innerHTML=`<h2>${escapeHTML(g.title)} — Trailer</h2><video src="${escapeHTML(g.trailer)}" controls playsinline preload="metadata" style="width:100%;max-height:65vh"></video>`;modal.hidden=false;modal.setAttribute('aria-hidden','false');contributionPanel.scrollTop=0;contributionPanel.focus({preventScroll:true});animateContributionPopup(false);const video=modal.querySelector('video');video.play().catch(()=>{});}}});
 modal.querySelectorAll('[data-close-modal]').forEach(b=>b.addEventListener('click',closeModal));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!modal.hidden)closeModal();else if(drawer.classList.contains('open'))closeDrawer()}});
 window.addEventListener('hashchange',()=>{resetModalVideos();if(drawer.classList.contains('open'))closeDrawer()});
@@ -8018,6 +8025,4 @@ play.onclick=toggle.onclick=()=>{
 if(!configuredTitle||!artist.textContent)fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(!configuredTitle&&d.title)nameSong(d.title);if(!artist.textContent&&d.author_name)artist.textContent=d.author_name}).catch(()=>{});
 })();
 </script>
-<script src="mobile.js"></script>
-<script src="showreel-playback.js"></script>
-</body></html>
+<script src="mobile.js"></script><script src="showreel-playback.js"></script></body></html>
