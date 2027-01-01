@@ -4232,7 +4232,7 @@ html:has(#song-dock:not([hidden])){scroll-padding-top:var(--player-header,121px)
 <section class="showreel-section" id="showreel"><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle sketch-motion" viewbox="0 0 44 40"><path d="M9 7 Q7 6 7 11 L7 29 Q7 34 12 33 L34 33 Q37 32 37 28 L37 11 Q36 7 32 7 Z"></path><path d="M11 9 L33 9 M10 31 L35 30 M18 13 L18 28 L30 20 Z"></path><path d="M2 15 L5 14 M1 23 L5 23 M39 13 L43 11 M39 26 L43 28"></path></svg><span>A look in motion</span></p><h2 class="section-title" style="font-family:var(--site-font-heading);font-size:clamp(36px,5vw,62px);font-weight:400;margin:0">Showreel</h2><p class="section-copy" style="margin:18px auto 0">A short showcase of my projects, process, and design work.</p><div class="showreel-frame">
   <video class="portfolio-showreel" controls playsinline preload="none" width="1920" height="1080"
          aria-label="Leyla Flachs – Game Design Showreel" poster="assets/showreel/cover.jpg"
-         data-enhanced-src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">
+         data-enhanced-src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4" data-local-fallback="assets/showreel/Showreel-Web.mp4">
     <a href="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">Download my game design showreel (MP4)</a>
   </video>
 </div><a class="more-projects" href="#portfolio-cta">More projects <span aria-hidden="true"><svg class="handdrawn-arrow sketch-down-arrow" viewBox="0 0 36 36" focusable="false"><path d="M18 4 Q17 16 18 30 M9 22 Q14 27 18 31 Q23 27 28 22"/><path class="pencil-echo" d="M20 6 Q19 18 20 26"/></svg></span></a></section>
@@ -4475,7 +4475,7 @@ html:has(#song-dock:not([hidden])){scroll-padding-top:var(--player-header,121px)
 <div class="route-head"><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle sketch-motion" viewBox="0 0 44 40"><path d="M9 7 Q7 6 7 11 L7 29 Q7 34 12 33 L34 33 Q37 32 37 28 L37 11 Q36 7 32 7 Z"/><path d="M11 9 L33 9 M10 31 L35 30 M18 13 L18 28 L30 20 Z"/></svg><span>Video showcase</span></p><h2>Showreel</h2><p class="section-copy">Explore my work in gameplay and systems design, UI and level design across projects like August in Maplewood and Breaking Point.</p></div><div class="showreel-frame">
   <video class="portfolio-showreel" controls playsinline preload="none" width="1920" height="1080"
          aria-label="Leyla Flachs – Game Design Showreel" poster="assets/showreel/cover.jpg"
-         data-enhanced-src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">
+         data-enhanced-src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4" data-local-fallback="assets/showreel/Showreel-Web.mp4">
     <a href="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">Download my game design showreel (MP4)</a>
   </video>
 </div><div class="button-row" style="justify-content:center"><a class="button" href="#/portfolio">Explore my portfolio <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></a></div></section>
@@ -6383,7 +6383,7 @@ function closeDocumentPopup(immediate=false){
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const hit = links.find(link => {
         const r = link.getBoundingClientRect();
-        return event.clientX >= r.left && event.clientX <= r.right &&
+        return r.width > 0 && r.height > 0 && event.clientX >= r.left && event.clientX <= r.right &&
                event.clientY >= r.top && event.clientY <= r.bottom;
       });
       if (!hit) return;
@@ -8009,6 +8009,6 @@ play.onclick=toggle.onclick=()=>{
 if(!configuredTitle||!artist.textContent)fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(!configuredTitle&&d.title)nameSong(d.title);if(!artist.textContent&&d.author_name)artist.textContent=d.author_name}).catch(()=>{});
 })();
 </script>
-<link rel="stylesheet" href="mobile.css?v=20270101-r7">
-<script src="mobile.js?v=20270101-r7"></script>
-<script src="showreel-playback.js?v=20270101-r7"></script></body></html>
+<link rel="stylesheet" href="mobile.css?v=20270101-r8">
+<script src="mobile.js?v=20270101-r8"></script>
+<script src="showreel-playback.js?v=20270101-r8"></script></body></html>

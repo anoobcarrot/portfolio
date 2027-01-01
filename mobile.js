@@ -19,6 +19,8 @@
     if (source) {
       const links = document.createElement('div');
       links.className = 'mobile-social-links';
+      links.setAttribute('role','group');
+      links.setAttribute('aria-label',source.getAttribute('aria-label') || 'Social profiles');
       for (const a of source.querySelectorAll('a')) links.append(a.cloneNode(true));
       nav.append(links);
     }
@@ -51,18 +53,17 @@
 
   // Eliminate the iOS tiled-background bug without redrawing the user's button.
   // Read the existing ink SVG from the computed CSS for each eligible control.
-  const eligible = 'a.button,button.button,.game-index-btn,.docs-index-btn,.game-controls button,.docs-controls button,.game-modal-close,.game-drawer-close,.docs-modal-close,.survival-tab,.hobby-animation-tab,.footer-back-top,.more-projects';
+  const eligible = 'a.button,button.button,.game-index-btn,.docs-index-btn,.game-controls button,.docs-controls button,.game-modal-close,.game-drawer-close,.docs-modal-close,.survival-tab,.hobby-animation-tab,.game-trailer-btn,.game-detail-actions button,.contact-form button';
   const inked = new Map();
   const parser = new DOMParser();
-  const originalButtonArt = {"normal":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\" preserveAspectRatio=\"none\"><path d=\"M5 5 Q35 2 72 5 Q122 3 162 5 Q182 4 195 6 Q198 22 195 43 Q198 60 195 75 Q150 78 102 75 Q52 78 5 75 Q2 57 5 38 Q3 18 5 5Z\" fill=\"#652c43\" stroke=\"#e5adc2\" stroke-width=\"2\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/><path d=\"M10 8 Q54 6 97 8 M107 8 Q151 7 190 9 M191 15 Q193 39 191 65 M184 72 Q111 74 21 72\" fill=\"none\" stroke=\"#e5adc2\" stroke-opacity=\".28\" stroke-width=\".75\" vector-effect=\"non-scaling-stroke\" stroke-linecap=\"round\"/></svg>","secondary":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\" preserveAspectRatio=\"none\"><path d=\"M5 5 Q35 2 72 5 Q122 3 162 5 Q182 4 195 6 Q198 22 195 43 Q198 60 195 75 Q150 78 102 75 Q52 78 5 75 Q2 57 5 38 Q3 18 5 5Z\" fill=\"#2f1a25\" stroke=\"#e5adc2\" stroke-width=\"2\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/><path d=\"M10 8 Q54 6 97 8 M107 8 Q151 7 190 9 M191 15 Q193 39 191 65 M184 72 Q111 74 21 72\" fill=\"none\" stroke=\"#e5adc2\" stroke-opacity=\".28\" stroke-width=\".75\" vector-effect=\"non-scaling-stroke\" stroke-linecap=\"round\"/></svg>"};
   function extractArt(el) {
     const bg = getComputedStyle(el).backgroundImage;
     const match = bg.match(/url\(["']?data:image\/svg\+xml,([^"']+)["']?\)/);
     try {
-      // If a transient pressed style has already replaced the CSS image,
-      // core buttons still use the exact original normal/secondary SVG.
-      const core = el.matches('a.button,button.button,.game-index-btn,.docs-index-btn,.footer-back-top,.more-projects');
-      const decoded = match ? decodeURIComponent(match[1]) : core ? originalButtonArt[el.classList.contains('secondary')?'secondary':'normal'] : '';
+      // No fabricated fallback art: a text-only or bespoke control must stay
+      // text-only/bespoke. Only convert a desktop control that owns this SVG.
+      if (!match || el.matches('.footer-back-top,.more-projects')) return null;
+      const decoded = decodeURIComponent(match[1]);
       // Only the original shared hand-drawn button silhouette. Other bespoke artwork is untouched.
       if (!decoded.includes('M5 5 Q35 2 72 5')) return null;
       const svg = parser.parseFromString(decoded,'image/svg+xml').documentElement;
@@ -99,7 +100,7 @@
 
   // Reuse the site's actual handdrawn arrow art for remaining literal glyphs.
   // Keep all label text intact; do not split it into per-character flex items.
-  const sourceArrow = document.querySelector('.handdrawn-arrow');
+  const sourceArrow = [...document.querySelectorAll('.handdrawn-arrow')].find(svg => svg.querySelector('path')?.getAttribute('d')?.startsWith('M8 28 Q18 18 29 8'));
   const glyphSelector = 'button,a.button,a.hobby-video-action,.hobby-video-action,.desk-object-label';
   function replaceGlyphs(el) {
     if (!mq.matches || !sourceArrow) return;
