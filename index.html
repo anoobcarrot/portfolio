@@ -3932,6 +3932,41 @@ body:has(.showreel-frame:is(:hover,:focus-within)) #pc-thought {visibility:hidde
 }
 @media(max-width:570px){#listening .tune-notes{display:none}}
 @media(max-width:450px){#listening .listen-row{gap:6px;padding-right:7px;min-height:82px}#listen-play{width:59px;height:59px}#listen-track{font-size:14px}#listen-link svg{width:25px}#listening .listen-row::after{width:46px;height:13px}}
+</style><style id="music-companion-style">
+#player-companion[data-music="on"] .pc-avatar canvas{animation:music-step 1.2s ease-in-out infinite!important;opacity:1}
+#player-companion[data-music="on"] .pc-avatar::after{display:none!important}
+@keyframes music-step{
+ 0%,100%{transform:translate(-3px,0) rotate(-8deg)}
+ 12%,62%{transform:translateY(1px) scaleY(.94)}
+ 25%{transform:translate(3px,-7px) rotate(6deg)}
+ 50%{transform:translate(4px,0) rotate(9deg)}
+ 75%{transform:translate(-2px,-6px) rotate(-5deg)}
+}
+#player-companion .pc-notes{display:none;position:absolute;pointer-events:none;top:-12px;left:4px;width:60px;height:28px;color:#ffccda;filter:drop-shadow(1px 1px 1px #310f22)}
+#player-companion[data-music=on] .pc-notes{display:block}
+.pc-notes path{animation:note-lift 1.8s ease-out infinite}
+.pc-notes path+path{animation-delay:-.9s}
+@keyframes note-lift{0%{transform:translateY(6px);opacity:0}25%,70%{opacity:1}100%{transform:translate(3px,-7px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#player-companion[data-music=on] .pc-avatar canvas,.pc-notes path{animation:none!important}}
+#song-dock{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(355px,calc(100vw - 50px));z-index:1100;color:#ffe1df;font:16px 'Architects Daughter',cursive}
+#song-dock[hidden],#song-dock #listen-panel[hidden]{display:none!important}
+#song-dock .song-tools{display:flex;align-items:center;gap:5px;background:#421b30;border:1.5px solid #edadc0;border-radius:15px 9px 16px 10px;padding:3px 7px;box-shadow:2px 3px 0 #210f1b,0 0 0 3px #a86c8177}
+#song-dock button{color:#ffe1df;background:none;border:0;cursor:pointer;padding:0;font:inherit;min-width:42px;min-height:42px;display:grid;place-items:center}
+#song-dock button:hover,#song-dock button:focus-visible{background:#71304a;border-radius:9px}
+#song-dock button svg{width:33px;height:33px}
+#song-dock #song-title{flex:1;display:block;text-align:left;min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#song-dock #listen-panel{margin:0 0 8px;box-shadow:0 6px 20px #19071088}
+#song-dock #listen-status:empty{display:none}
+@media(max-width:820px){
+ #song-dock{left:auto;right:72px;transform:none;width:min(290px,calc(100vw - 95px));bottom:calc(10px + env(safe-area-inset-bottom))}
+ #song-dock .song-tools{width:fit-content;margin-left:auto;gap:1px;padding:2px 4px}
+ #song-dock #listen-panel{margin-bottom:88px}
+ #player-companion .pc-avatar span{max-width:calc(100vw - 297px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #song-dock button{min-width:38px}
+
+ #song-dock #song-title{font-size:0;flex:none;width:38px}
+ #song-dock #song-title:before{content:'♫';font:23px serif;display:block;text-align:center}
+}
 </style></head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute;pointer-events:none" width="0" xmlns="http://www.w3.org/2000/svg"><filter height="120%" id="hand-ink-filter" width="120%" x="-10%" y="-10%"><feturbulence basefrequency="0.035" numoctaves="2" result="noise" seed="7" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="noise" scale="1.4" xchannelselector="R" ychannelselector="G"></fedisplacementmap></filter></svg>
@@ -7689,7 +7724,7 @@ const drawer=document.getElementById('game-drawer-content');const shell=drawer?.
 </style><style>
 #player-companion{position:fixed;left:16px;bottom:18px;z-index:1080;color:#f6dce6;font:inherit;max-width:calc(100vw - 32px)}#player-companion button{font:inherit;color:inherit;cursor:pointer;background:#38212e;border:1px solid #a77c89;border-radius:9px;padding:7px 10px}#player-companion .pc-avatar{display:flex;align-items:center;gap:8px;box-shadow:0 5px 18px #0005}#player-companion canvas{width:48px;height:60px;image-rendering:pixelated;transform-origin:bottom center}#pc-menu{background:#28151f;border:1px solid #a77c89;border-radius:12px;padding:12px;margin-bottom:8px;width:240px;box-shadow:0 8px 24px #0006}#pc-menu[hidden],#pc-thought[hidden]{display:none}#pc-menu .pc-actions{display:flex;flex-wrap:wrap;gap:6px}#pc-thought{background:#38212e;border:1px solid #a77c89;border-radius:10px;padding:9px 12px;margin-bottom:8px;max-width:230px;font-size:14px}#pc-menu p{margin:0 0 9px;font-size:13px}#player-companion[data-emote=cheer] canvas{animation:pc-hop .42s ease-in-out 3}#player-companion[data-emote=dance] canvas{animation:pc-dance .4s ease-in-out 6}#player-companion[data-emote=wave] canvas{animation:pc-dance .5s ease-in-out 2}#player-companion[data-emote=rest] canvas{transform:translateY(5px) scaleY(.88)}#player-companion[data-emote=walk] canvas{animation:pc-hop .24s ease-in-out 4}@keyframes pc-hop{50%{transform:translateY(-9px)}}@keyframes pc-dance{25%{transform:translateY(-5px) rotate(-12deg)}75%{transform:translateY(-5px) rotate(12deg)}}@media(max-width:600px){#player-companion{left:8px;bottom:8px}#player-companion canvas{width:32px;height:40px}}@media(prefers-reduced-motion:reduce){#player-companion canvas{animation:none!important}}
 </style><script>
-(()=>{const el=document.createElement('aside');el.id='player-companion';el.setAttribute('aria-label','Your adventurer');el.innerHTML=`<div id="pc-thought" role="status" hidden></div><div id="pc-menu" hidden><p id="pc-context"></p><div class="pc-actions"><button data-emote="wave">Wave</button><button data-emote="dance">Dance</button><button data-emote="cheer">Cheer</button><button data-emote="rest">Rest</button><button data-emote="think">Thoughts</button><button data-emote="bag">Inventory</button></div><p id="pc-bag" hidden></p></div><button class="pc-avatar" aria-expanded="false" aria-controls="pc-menu"><canvas width="32" height="40" aria-hidden="true"></canvas><span></span></button>`;document.body.append(el);const q=x=>el.querySelector(x),menu=q('#pc-menu'),thought=q('#pc-thought'),avatar=q('.pc-avatar');let timer,anim,frame=0;const contexts={games:'Which game should we discover next?',documents:'Time to look through the design notes!',hobbies:'There is more creativity to discover here.',contact:'Shall we leave Leyla a message?',showreel:'Let’s watch the showreel!',about:'Let’s get to know Leyla.',home:'Where should we adventure next?',portfolio:'Choose a new destination!'};const area=()=>Object.keys(contexts).find(k=>location.hash.includes(k)&&k!=='home'&&k!=='portfolio')|| (location.hash.includes('portfolio')?'portfolio':'home');let pointer=null;document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;pointer={x:e.clientX,y:e.clientY};draw();},{passive:true});function draw(){const canvas=q('canvas'),r=canvas.getBoundingClientRect();const dx=pointer?pointer.x-r.left-r.width/2:0,dy=pointer?pointer.y-r.top-r.height/2:0;const gaze=pointer?{x:Math.abs(dx)>24?Math.sign(dx):0,y:Math.abs(dy)>24?Math.sign(dy):0}:null;window.portfolioAvatar?.(canvas,frame,1,['rest','sleep'].includes(el.dataset.emote),gaze);avatar.querySelector('span').textContent=window.portfolioPlayerName?.()||'Explorer';}function say(msg,emote='cheer'){
+(()=>{const el=document.createElement('aside');el.id='player-companion';el.setAttribute('aria-label','Your adventurer');el.innerHTML=`<div id="pc-thought" role="status" hidden></div><div id="pc-menu" hidden><p id="pc-context"></p><div class="pc-actions"><button data-emote="wave">Wave</button><button data-emote="dance">Dance</button><button data-emote="cheer">Cheer</button><button data-emote="rest">Rest</button><button data-emote="think">Thoughts</button><button data-emote="bag">Inventory</button></div><p id="pc-bag" hidden></p></div><button class="pc-avatar" aria-expanded="false" aria-controls="pc-menu"><canvas width="32" height="40" aria-hidden="true"></canvas><span></span></button>`;document.body.append(el);const q=x=>el.querySelector(x),menu=q('#pc-menu'),thought=q('#pc-thought'),avatar=q('.pc-avatar');let timer,anim,frame=0;const contexts={games:'Which game should we discover next?',documents:'Time to look through the design notes!',hobbies:'There is more creativity to discover here.',contact:'Shall we leave Leyla a message?',showreel:'Let’s watch the showreel!',about:'Let’s get to know Leyla.',home:'Where should we adventure next?',portfolio:'Choose a new destination!'};const area=()=>Object.keys(contexts).find(k=>location.hash.includes(k)&&k!=='home'&&k!=='portfolio')|| (location.hash.includes('portfolio')?'portfolio':'home');let pointer=null;document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;pointer={x:e.clientX,y:e.clientY};draw();},{passive:true});function draw(){const canvas=q('canvas'),r=canvas.getBoundingClientRect();const dx=pointer?pointer.x-r.left-r.width/2:0,dy=pointer?pointer.y-r.top-r.height/2:0;const gaze=pointer?{x:Math.abs(dx)>24?Math.sign(dx):0,y:Math.abs(dy)>24?Math.sign(dy):0}:null;window.portfolioAvatar?.(canvas,frame,1,el.dataset.music!=='on'&&['rest','sleep'].includes(el.dataset.emote),gaze);avatar.querySelector('span').textContent=window.portfolioPlayerName?.()||'Explorer';}function say(msg,emote='cheer'){
  clearTimeout(timer);clearTimeout(anim);
  // Reset the animation state even when the new line uses the same emote.
  delete el.dataset.speaking;delete el.dataset.emote;void avatar.querySelector('canvas').offsetWidth;
@@ -7700,7 +7735,7 @@ const drawer=document.getElementById('game-drawer-content');const shell=drawer?.
   draw();
  },3200);
 }
-window.portfolioPlayerSay=say;function route(){menu.hidden=true;avatar.setAttribute('aria-expanded','false');q('#pc-context').textContent=contexts[area()];draw();say(contexts[area()],'walk');}avatar.onclick=()=>{if(['rest','sleep'].includes(el.dataset.emote))delete el.dataset.emote;menu.hidden=!menu.hidden;avatar.setAttribute('aria-expanded',String(!menu.hidden));draw();};q('.pc-actions').onclick=e=>{const a=e.target.dataset.emote;if(!a)return;if(a==='bag'){let state={};try{state=JSON.parse(localStorage.getItem('leyla-adventure-v2')||'{}')}catch{}const b=q('#pc-bag');b.hidden=!b.hidden;b.textContent=`Destination stamps: ${state.stamps?.length||0}/6 · Chess puzzles: ${state.chessSolved?.length||0}/15 · Equipped: ${state.avatar?.accessory||'none'}`;return;}say(({wave:'Hello, adventurer!',dance:'Dance break!',cheer:'We did it!',rest:'A little rest…',think:contexts[area()]})[a],a);};window.addEventListener('hashchange',route);document.addEventListener('click',e=>{if(!el.contains(e.target)){menu.hidden=true;avatar.setAttribute('aria-expanded','false');}if(e.target.closest('.game-index-btn'))say('A new project to discover!');if(e.target.closest('.contribution-action'))say('Let’s read the contribution notes.','wave');if(e.target.closest('.leyla-guide-trigger[aria-expanded="true"]'))say('Hello, Leyla!','wave');});document.addEventListener('portfolio-guide-dismissed',()=>say('Goodbye, Leyla!','wave'));document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;avatar.setAttribute('aria-expanded','false');}});const chess=document.getElementById('desk-chess-feedback');if(chess)new MutationObserver(()=>{if(chess.textContent.startsWith('Checkmate!'))say('Checkmate! We did it!');}).observe(chess,{childList:true,subtree:true,characterData:true});setInterval(()=>{frame=el.dataset.emote==='walk'?1-frame:0;draw();},300);route();})();
+window.portfolioPlayerSay=say;function route(){menu.hidden=true;avatar.setAttribute('aria-expanded','false');q('#pc-context').textContent=contexts[area()];draw();say(contexts[area()],'walk');}avatar.onclick=()=>{if(['rest','sleep'].includes(el.dataset.emote))delete el.dataset.emote;menu.hidden=!menu.hidden;avatar.setAttribute('aria-expanded',String(!menu.hidden));draw();};q('.pc-actions').onclick=e=>{const a=e.target.dataset.emote;if(!a)return;if(a==='bag'){let state={};try{state=JSON.parse(localStorage.getItem('leyla-adventure-v2')||'{}')}catch{}const b=q('#pc-bag');b.hidden=!b.hidden;b.textContent=`Destination stamps: ${state.stamps?.length||0}/6 · Chess puzzles: ${state.chessSolved?.length||0}/15 · Equipped: ${state.avatar?.accessory||'none'}`;return;}say(({wave:'Hello, adventurer!',dance:'Dance break!',cheer:'We did it!',rest:'A little rest…',think:contexts[area()]})[a],a);};window.addEventListener('hashchange',route);document.addEventListener('click',e=>{if(!el.contains(e.target)){menu.hidden=true;avatar.setAttribute('aria-expanded','false');}if(e.target.closest('.game-index-btn'))say('A new project to discover!');if(e.target.closest('.contribution-action'))say('Let’s read the contribution notes.','wave');if(e.target.closest('.leyla-guide-trigger[aria-expanded="true"]'))say('Hello, Leyla!','wave');});document.addEventListener('portfolio-guide-dismissed',()=>say('Goodbye, Leyla!','wave'));document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;avatar.setAttribute('aria-expanded','false');}});const chess=document.getElementById('desk-chess-feedback');if(chess)new MutationObserver(()=>{if(chess.textContent.startsWith('Checkmate!'))say('Checkmate! We did it!');}).observe(chess,{childList:true,subtree:true,characterData:true});setInterval(()=>{frame=el.dataset.emote==='walk'||(el.dataset.music==='on'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)?1-frame:0;draw();},300);route();})();
 </script><style>
 #player-companion,#player-companion button,#player-companion p,#pc-thought,.paper-player,.adventure-carrot,.quest-log,.leyla-choice{font-family:var(--site-font-body,"Architects Daughter",cursive)!important}#player-companion .pc-avatar span,#quest-title,.quest-log strong{font-family:var(--site-font-heading,"Cabin Sketch",cursive)!important}#player-companion .pc-avatar{touch-action:none}#player-companion[data-emote=sleep] canvas{transform:rotate(-12deg);opacity:.7}#pc-summon{position:fixed;bottom:18px;left:16px;z-index:1081}.quest-log{position:fixed;bottom:100px;left:16px;width:min(340px,calc(100vw - 32px));max-height:65vh;overflow:auto;z-index:1100;background:#301722;color:#f5dbe6;border:1px solid #bd829a;border-radius:12px;padding:16px;box-shadow:0 8px 30px #0008}.quest-log[hidden],#pc-summon[hidden]{display:none!important}.quest-log p{margin:8px 0}.quest-log button,#pc-summon,.leyla-choice{background:#482539;color:#f5dbe6;border:1px solid #bd829a;border-radius:7px;padding:6px 10px;cursor:pointer;font-family:var(--site-font-body)!important}.quest-log header{display:flex;justify-content:space-between;align-items:center}.adventure-carrot{border:0;background:none;color:#e8b5c7;cursor:pointer;font-size:21px;padding:8px;vertical-align:middle}.adventure-carrot:hover{transform:rotate(-15deg) scale(1.2)}.leyla-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.quest-done{color:#e7b7ca}.quest-log small{display:block;opacity:.8}.quest-log progress{width:100%;accent-color:#bd829a}
 </style><script>
@@ -7708,7 +7743,7 @@ window.portfolioPlayerSay=say;function route(){menu.hidden=true;avatar.setAttrib
 const carrotSVG='<svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M9 7L2 22Q1 24 4 23L17 11Q19 5 9 7" fill="#db9869"/><path d="M11 7L9 1M13 7L17 2M14 8L20 6" stroke="#8fa77b" stroke-width="2" fill="none"/><path d="M7 12l4 2M4 17l3 1" stroke="#8b5144"/></svg>';areas.forEach((a,i)=>{const section=document.getElementById(a+'-page');if(!section)return;const host=section.querySelector('.adventure-passport')||section;const b=document.createElement('button');b.className='adventure-carrot';b.type='button';b.innerHTML=carrotSVG;b.title='A little discovery';b.setAttribute('aria-label','Collect hidden carrot');b.hidden=st.carrots.includes(a);host.append(b);b.onclick=()=>{if(!st.carrots.includes(a)){st.carrots.push(a);save();render();b.hidden=true;window.portfolioPlayerSay('A carrot! '+st.carrots.length+'/6','cheer');}}});
 const answers=[['What do you specialise in?',"UI, level design and gameplay & systems. I love making mechanics work together."],['What games inspire you?',"I love narrative-driven games with memorable characters and meaningful choices. I love exploring a world filled with unique interactions that you won't find in normal gameplay. Games like Baldurs Gate 3, Cyberpunk 2077, Until Dawn & Detroit: Become Human."],['Any secrets?',"Look for my lil' carrots around my portfolio. There are six to discover!"]];document.querySelectorAll('.leyla-guide-panel').forEach(panel=>{const choices=document.createElement('div');choices.className='leyla-choices';answers.forEach(([q,a])=>{const b=document.createElement('button');b.className='leyla-choice';b.textContent=q;b.onclick=()=>window.portfolioGuideReply?.(panel,a);choices.append(b)});panel.append(choices)});
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const t=b.textContent.trim().toLowerCase();if(t.includes('explore project')&&route()==='games')mark('game');if(t.includes('gameplay design contributions'))mark('gameplay');if(t.includes('technical design contributions'))mark('technical');if(b.closest('#documents-page')&&(b.classList.contains('docs-index-btn')||t.includes('explore project')))mark('document');if(b.closest('.leyla-guide-trigger'))mark('talk-'+route());});const chess=document.getElementById('desk-chess-feedback');if(chess)new MutationObserver(()=>{if(chess.textContent.includes('Checkmate!'))mark('chess')}).observe(chess,{childList:true,subtree:true,characterData:true});
-let drag=null;avatar.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=pc.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,left:r.left,bottom:innerHeight-r.bottom,moved:false};avatar.setPointerCapture(e.pointerId)});avatar.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;if(drag.moved){pc.style.left=Math.max(0,Math.min(innerWidth-100,drag.left+dx))+'px';pc.style.bottom=Math.max(0,Math.min(innerHeight-70,drag.bottom-dy))+'px'}});avatar.addEventListener('pointerup',()=>{if(drag?.moved){avatar.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault()},{capture:true,once:true})}drag=null});avatar.addEventListener('dblclick',()=>avatar.animate([{transform:'none'},{transform:'translateY(-18px)'},{transform:'none'}],{duration:450}));let idle;function wake(){clearTimeout(idle);if(pc.dataset.emote==='sleep')delete pc.dataset.emote;idle=setTimeout(()=>{if(pc.dataset.emote!=='rest')pc.dataset.emote='sleep'},45000)}document.addEventListener('pointermove',wake,{passive:true});document.addEventListener('keydown',wake);wake();window.addEventListener('hashchange',()=>log.hidden=true);
+let drag=null;avatar.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=pc.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,left:r.left,bottom:innerHeight-r.bottom,moved:false};avatar.setPointerCapture(e.pointerId)});avatar.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;if(drag.moved){pc.style.left=Math.max(0,Math.min(innerWidth-100,drag.left+dx))+'px';pc.style.bottom=Math.max(0,Math.min(innerHeight-70,drag.bottom-dy))+'px'}});avatar.addEventListener('pointerup',()=>{if(drag?.moved){avatar.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault()},{capture:true,once:true})}drag=null});avatar.addEventListener('dblclick',()=>avatar.animate([{transform:'none'},{transform:'translateY(-18px)'},{transform:'none'}],{duration:450}));let idle;function wake(){clearTimeout(idle);if(pc.dataset.emote==='sleep')delete pc.dataset.emote;idle=setTimeout(()=>{if(pc.dataset.emote!=='rest'&&pc.dataset.music!=='on')pc.dataset.emote='sleep'},45000)}document.addEventListener('pointermove',wake,{passive:true});document.addEventListener('keydown',wake);wake();window.addEventListener('hashchange',()=>log.hidden=true);
 })();
 </script><style>
 #hobby-video-modal .hobby-animation-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 17px}#hobby-video-modal .hobby-animation-tabs[hidden]{display:none}#hobby-video-modal .hobby-animation-tab,#game-modal .survival-tab{cursor:pointer;background:#2b1926;color:#e5bfce;border:1px solid #80546a;border-radius:100px;padding:9px 15px;font-family:var(--site-font-body);font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.03em;transition:background .2s,border-color .2s,color .2s}#hobby-video-modal .hobby-animation-tab:hover,#game-modal .survival-tab:hover{border-color:#e5a7c3;background:#46263a}#hobby-video-modal .hobby-animation-tab[aria-pressed=true],#game-modal .survival-tab[aria-selected=true]{background:#a25e7e;border-color:#dba4be;color:#fff}#player-companion[hidden]{display:none!important}#pc-wardrobe{display:grid;gap:6px;margin-top:10px}#pc-wardrobe[hidden]{display:none}#pc-wardrobe button:disabled{opacity:.55;cursor:default}#pc-wardrobe small{display:block} @media(max-width:540px){#hobby-video-modal .hobby-animation-tab,#game-modal .survival-tab{padding:8px 11px;font-size:11px}}
@@ -7802,30 +7837,75 @@ const el=x=>document.getElementById('listen-'+x),play=el('play'),panel=el('panel
 const url='https://open.spotify.com/track/'+id;
 el('link').href=url;document.getElementById('listening').hidden=false;
 const glyph=play.querySelector('svg').querySelectorAll('path')[2],original=glyph.getAttribute('d');
-let ctrl,playing=false,ready=false,timeout;
-function paint(active){
- playing=active;document.getElementById('listening').dataset.spinning=String(active);glyph.setAttribute('d',active?'M34 30h11v40H34z M55 30h11v40H55z':original);
- play.setAttribute('aria-label',active?'Pause song':'Play song');
+const pc=document.getElementById('player-companion');
+pc.querySelector('.pc-avatar').insertAdjacentHTML('beforeend','<svg class="pc-notes" aria-hidden="true" viewBox="0 0 60 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible"><path d="M10 20L7 5l8 1M10 20c-8-5-10 7-2 4q3-1 2-4"/><path d="M41 17L44 3l11 4-3 13M41 17c-8-5-9 6-2 4q3-1 2-4M52 20c-8-4-9 7-2 4q3-1 2-4"/></svg>');
+const dock=document.createElement('aside');
+dock.id='song-dock';dock.hidden=true;dock.setAttribute('aria-label','Spotify playback');
+dock.innerHTML='<div class="song-tools"><button type="button" id="song-toggle"></button><button type="button" id="song-title" aria-expanded="true" aria-controls="listen-panel" aria-label="Show or hide Spotify player"></button><button id="song-stop" type="button" title="Stop music" aria-label="Stop music"><svg viewBox="0 0 40 40" fill="none" stroke="#f5b2c7" stroke-width="1.6" aria-hidden="true"><path d="M19 2C43 1 45 37 21 38S-5 4 19 2Z"/><path d="M13 13L27 12 28 27 13 28Z" fill="#ffe8dc"/></svg></button></div>';
+dock.prepend(panel);document.body.append(dock);
+const toggle=dock.querySelector('#song-toggle'),label=dock.querySelector('#song-title');
+toggle.append(play.querySelector('svg').cloneNode(true));
+function trackLabel(){label.textContent='♫  '+title.textContent;label.title=title.textContent+' · Show or hide Spotify'}
+trackLabel();new MutationObserver(trackLabel).observe(title,{childList:true});
+function expand(show){panel.hidden=!show;label.setAttribute('aria-expanded',String(show))}
+label.onclick=()=>expand(panel.hidden);
+let ctrl,apiRef,playing=false,ready=false,timeout,generation=0,announced=false,loading=false;
+function paint(active,dancing=active){
+ playing=active;
+ pc.dataset.music=dancing?'on':'off';
+ if(dancing&&!announced){
+  announced=true;window.portfolioPlayerSay?.('Ooh, I like this one! ♪','dance');
+ }
+ if(!dancing&&pc.dataset.emote==='dance'&&document.getElementById('pc-thought').textContent.includes('I like this one')){
+  delete pc.dataset.emote;delete pc.dataset.speaking;document.getElementById('pc-thought').hidden=true;
+ }
+ document.getElementById('listening').dataset.spinning=String(dancing);
+ const shape=active?'M34 30h11v40H34z M55 30h11v40H55z':original;
+ glyph.setAttribute('d',shape);toggle.querySelectorAll('path')[2].setAttribute('d',shape);
+ for(const btn of [play,toggle]){
+  btn.title=active?'Pause music':'Play music';btn.setAttribute('aria-label',btn===play?(active?'Pause song':'Play song'):btn.title);
+ }
 }
-function fallback(){status.textContent='Try the Spotify player or open the song with the Spotify icon.'}
-function start(){if(panel.hidden)return;try{ctrl.play();clearTimeout(timeout);timeout=setTimeout(fallback,4000)}catch{fallback()}}
-function stop(){if(ctrl)ctrl.pause();paint(false);panel.hidden=true;clearTimeout(timeout)}
-play.onclick=()=>{
- if(playing){ctrl.pause();return}
- panel.hidden=false;
- if(ready){start();return}
- if(document.getElementById('listen-api')){fallback();return}
- status.textContent='Loading Spotify…';
- timeout=setTimeout(fallback,7000);
- window.onSpotifyIframeApiReady=api=>api.createController(el('slot'),{width:'100%',height:80,uri:'spotify:track:'+id},c=>{
-  ctrl=c;c.addListener('ready',()=>{ready=true;clearTimeout(timeout);status.textContent='';start()});
-  c.addListener('playback_update',e=>{if(panel.hidden&&!e.data.isPaused){ctrl.pause();return}
-   paint(!e.data.isPaused);if(playing){clearTimeout(timeout);status.textContent=''}});
+paint(false);
+function fallback(){if(!dock.hidden){expand(true);status.textContent='Try the Spotify player or open the song on Spotify.'}}
+function start(){try{clearTimeout(timeout);timeout=setTimeout(fallback,5000);ctrl.play()}catch{fallback()}}
+function stop(){
+ generation++;clearTimeout(timeout);loading=false;ready=false;announced=false;
+ const old=ctrl;ctrl=null;paint(false);
+ try{old?.pause()}catch{}
+ try{old?.destroy?.()}catch{}
+ const slot=document.createElement('div');slot.id='listen-slot';panel.replaceChildren(slot,status);
+ status.textContent='';dock.hidden=true;expand(false);
+ if(pc.dataset.speaking==='true'&&document.getElementById('pc-thought').textContent.includes('I like this one'))document.getElementById('pc-thought').hidden=true;
+}
+dock.querySelector('#song-stop').onclick=stop;
+function create(){
+ if(dock.hidden||!apiRef||ctrl||loading)return;
+ loading=true;const token=generation;
+ apiRef.createController(el('slot'),{width:'100%',height:80,uri:'spotify:track:'+id},c=>{
+  if(token!==generation){c.destroy?.();return}
+  ctrl=c;loading=false;
+  c.addListener('ready',()=>{if(token!==generation)return;ready=true;status.textContent='';start()});
+  c.addListener('playback_update',e=>{
+   if(token!==generation)return;
+   const {isPaused,isBuffering}=e.data;
+   paint(!isPaused,!isPaused&&!isBuffering);
+   if(!isPaused){clearTimeout(timeout);status.textContent=''}
+  });
  });
+}
+play.onclick=toggle.onclick=()=>{
+ if(playing){ctrl.pause();return}
+ dock.hidden=false;
+ if(ready){start();return}
+ expand(true);status.textContent='Loading Spotify…';
+ clearTimeout(timeout);timeout=setTimeout(fallback,7000);
+ if(apiRef){create();return}
+ if(document.getElementById('listen-api'))return;
+ window.onSpotifyIframeApiReady=api=>{apiRef=api;create()};
  const api=document.createElement('script');api.id='listen-api';api.src='https://open.spotify.com/embed/iframe-api/v1';api.onerror=()=>{clearTimeout(timeout);fallback();api.remove()};document.head.append(api)
 };
-window.addEventListener('hashchange',stop);
-document.addEventListener('play',e=>{if(e.target.matches('video,audio'))stop()},true);
+window.addEventListener('hashchange',()=>{if(playing)expand(false)});
 fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(d.title){title.textContent=d.title;title.title=d.title}}).catch(()=>{});
 })();
 </script>
