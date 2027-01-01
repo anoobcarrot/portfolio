@@ -1,9 +1,9 @@
-LEYLA FLACHS PORTFOLIO — INTERACTIONS R9
+LEYLA FLACHS PORTFOLIO — INTERACTIONS R10
 =========================================
 
-Built on the tested R8 mobile parity release. Copy all SIX files to the
-ROOT of the existing portfolio folder, replacing the four older files
-and adding the two new portfolio-interactions files:
+Built on R9, with targeted fixes and no general layout redesign. Copy
+all SIX files to the ROOT of the existing portfolio folder, replacing
+the existing files:
 
   index.html
   mobile.css
@@ -28,7 +28,12 @@ Save uses the existing leyla-adventure-v2 storage key and all unlock rules.
 
 AVATAR / HOBBIES
 ----------------
-Thoughts shows an original hand-drawn thought cloud.
+Thoughts shows the existing hand-drawn thought cloud in a reserved
+space beside, rather than on top of, the dialogue text.
+Equipping an unlocked accessory updates the actual character canvas
+immediately; the accessory-only preview remains separate.
+The footer heart burst uses the same SVG heart and sparkle on desktop
+and mobile, avoiding operating-system emoji substitutions.
 Dance shows the same floating music notes used by Spotify, even when
 music is not playing. The existing avatar remains unchanged.
 Hobby clip thumbnails and popup controls have a new hand-drawn play stamp;
@@ -39,11 +44,15 @@ Pixel animations continue to autoplay muted and loop when supported.
 
 SPOTIFY
 -------
-spotify.json is unchanged. The controller now prepares once configuration
-loads, without starting audio. The first click calls playback on the
-already-ready controller. A very early tap queues the request instead.
-Safari/Spotify can still restrict playback; if they do, the visible native
-Spotify embed remains available. There is no attempt to bypass its rules.
+spotify.json is unchanged. The first tap calls Spotify's prewarmed
+controller directly. The play/pause and dancing states only indicate
+playback after Spotify reports actual timeline progress. Buffering or
+a frozen position triggers an official Spotify player with its native
+controls. That player is mounted outside the route-specific section,
+so it can be used regardless of which page is open. If the API cannot
+load, an official iframe and Open in Spotify link remain available.
+Safari and Spotify can still require a direct tap on the official
+player and can limit available playback. No restrictions are bypassed.
 
 POPUPS
 ------
@@ -62,10 +71,14 @@ If testing locally, keep the exact case-sensitive optimized filename above.
 
 TESTED
 ------
-WebKit at 390 CSS pixels and resized to desktop 1280. Live avatar canvas,
-six category controls, gallery selection, locked preview/save, manual
-dance while Spotify is off, thought icon, hobby tab selection/identical
-SVG and font on phone and desktop, nested lock/unlock, drawer scrolling,
-silent sample video readiness and looping. Spotify first-tap tested using
-a simulated controller (not the live Spotify account). Actual user assets,
-remote fonts and real iPhone Safari were not available in the test browser.
+WebKit at a 390 x 844 CSS-pixel viewport, then desktop 1440 x 900:
+- Thought icon and dialogue bounds are separate at both widths.
+- Equipping and swapping accessories changes the main canvas and
+  saved accessory, and preserves the separate wardrobe preview.
+- Exactly 22 SVG particles render in the footer heart burst at both widths.
+- Simulated Spotify controller: initial play request, buffering, no false
+  playing state while stalled, official player fallback, confirmed timeline
+  progress, pause, resume, and stop all pass.
+- No JavaScript errors in the test. All JavaScript syntax checks passed.
+Actual user assets, remote fonts, Spotify audio/authentication and a
+physical iPhone were not available in the local test environment.

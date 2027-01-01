@@ -4739,7 +4739,9 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
       for (let i = 0; i < 22; i++) {
         const spark = document.createElement('span');
         spark.className = 'heart-spark';
-        spark.textContent = i % 3 === 0 ? '✦' : '♥';
+        spark.innerHTML = i % 3 === 0
+          ? '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 0Q13.5 9.5 24 12Q13.5 14.5 12 24Q10.5 14.5 0 12Q10.5 9.5 12 0Z"/></svg>'
+          : '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 22S1 14.4 1 7.5C1 1 9-.9 12 5.4 15-.9 23 1 23 7.5 23 14.4 12 22 12 22Z"/></svg>';
         spark.setAttribute('aria-hidden', 'true');
         spark.style.left = x + 'px';
         spark.style.top = y + 'px';
@@ -4751,6 +4753,7 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
         spark.style.animationDelay = (i % 5) * 28 + 'ms';
         document.body.appendChild(spark);
         spark.addEventListener('animationend', () => spark.remove(), {once:true});
+        setTimeout(() => spark.remove(), 1600);
       }
     }
   });
@@ -6729,7 +6732,7 @@ const adventurerName=()=>state.avatar.name.trim()||'Explorer';
 const unlocked=key=>key==='none'||Boolean(rewardDefs.find(r=>r.key===key)?.test(state));
 if(!unlocked(state.avatar.accessory))state.avatar.accessory='none';
 if(!characterUnlocked(state.avatar.character))state.avatar.character='explorer';
-function save(){if(state.stamps.length===6&&!state.completedAt)state.completedAt=new Date().toISOString();try{localStorage.setItem('leyla-adventure-v2',JSON.stringify(state));}catch{};refreshDesk();refreshSectionGuides();}
+function save(){if(state.stamps.length===6&&!state.completedAt)state.completedAt=new Date().toISOString();try{localStorage.setItem('leyla-adventure-v2',JSON.stringify(state));}catch{};refreshDesk();refreshSectionGuides();document.dispatchEvent(new Event('portfolio-avatar-changed'));}
 let scene='talk', returnFocus, travelRAF=0, travelling=false, travelGeneration=0, danceRAF=0,danceActive=false,danceStartTime=0,currentBeat=-1,dancePoints=0,combo=0,maxCombo=0,danceHistory=[],danceSequence=[],danceAnimTimer=0;
 function setView(name){
  scene=name;dialog.dataset.scene=name;
@@ -7896,18 +7899,18 @@ const drawer=document.getElementById('game-drawer-content');const shell=drawer?.
 </style><style>
 #player-companion{position:fixed;left:16px;bottom:18px;z-index:1080;color:#f6dce6;font:inherit;max-width:calc(100vw - 32px)}#player-companion button{font:inherit;color:inherit;cursor:pointer;background:#38212e;border:1px solid #a77c89;border-radius:9px;padding:7px 10px}#player-companion .pc-avatar{display:flex;align-items:center;gap:8px;box-shadow:0 5px 18px #0005}#player-companion canvas{width:48px;height:60px;image-rendering:pixelated;transform-origin:bottom center}#pc-menu{background:#28151f;border:1px solid #a77c89;border-radius:12px;padding:12px;margin-bottom:8px;width:240px;box-shadow:0 8px 24px #0006}#pc-menu[hidden],#pc-thought[hidden]{display:none}#pc-menu .pc-actions{display:flex;flex-wrap:wrap;gap:6px}#pc-thought{background:#38212e;border:1px solid #a77c89;border-radius:10px;padding:9px 12px;margin-bottom:8px;max-width:230px;font-size:14px}#pc-menu p{margin:0 0 9px;font-size:13px}#player-companion[data-emote=cheer] canvas{animation:pc-hop .42s ease-in-out 3}#player-companion[data-emote=dance] canvas{animation:pc-dance .4s ease-in-out 6}#player-companion[data-emote=wave] canvas{animation:pc-dance .5s ease-in-out 2}#player-companion[data-emote=rest] canvas{transform:translateY(5px) scaleY(.88)}#player-companion[data-emote=walk] canvas{animation:pc-hop .24s ease-in-out 4}@keyframes pc-hop{50%{transform:translateY(-9px)}}@keyframes pc-dance{25%{transform:translateY(-5px) rotate(-12deg)}75%{transform:translateY(-5px) rotate(12deg)}}@media(max-width:600px){#player-companion{left:8px;bottom:8px}#player-companion canvas{width:32px;height:40px}}@media(prefers-reduced-motion:reduce){#player-companion canvas{animation:none!important}}
 </style><script>
-(()=>{const el=document.createElement('aside');el.id='player-companion';el.setAttribute('aria-label','Your adventurer');el.innerHTML=`<div id="pc-thought" role="status" hidden></div><div id="pc-menu" hidden><p id="pc-context"></p><div class="pc-actions"><button data-emote="wave">Wave</button><button data-emote="dance">Dance</button><button data-emote="cheer">Cheer</button><button data-emote="rest">Rest</button><button data-emote="think">Thoughts</button><button data-emote="bag">Inventory</button></div><p id="pc-bag" hidden></p></div><button class="pc-avatar" aria-expanded="false" aria-controls="pc-menu"><canvas width="32" height="40" aria-hidden="true"></canvas><span></span></button>`;document.body.append(el);const q=x=>el.querySelector(x),menu=q('#pc-menu'),thought=q('#pc-thought'),avatar=q('.pc-avatar');avatar.insertAdjacentHTML('beforeend','<svg class="pc-notes" aria-hidden="true" viewBox="0 0 60 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible"><path d="M10 20L7 5l8 1M10 20c-8-5-10 7-2 4q3-1 2-4"/><path d="M41 17L44 3l11 4-3 13M41 17c-8-5-9 6-2 4q3-1 2-4M52 20c-8-4-9 7-2 4q3-1 2-4"/></svg>');avatar.insertAdjacentHTML('beforeend','<svg class="pc-think-icon" aria-hidden="true" viewBox="0 0 60 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24Q4 23 6 15Q5 8 15 7Q17 0 27 4Q37 0 42 7Q54 5 55 16Q58 27 45 28Q38 34 29 29Q19 33 12 24Z" fill="#482438" stroke-width="1.7"/><path d="M12 26Q15 27 19 25M28 6Q33 4 39 8" stroke-width=".8" opacity=".55"/><path d="M14 31Q9 29 7 33Q6 37 11 38Q15 39 16 35Q17 33 14 31ZM5 39Q2 38 2 41Q3 44 6 42" fill="#482438" stroke-width="1.4"/><path d="M20 17h.5M30 17h.5M40 17h.5" stroke-width="3.6"/></svg>');let timer,anim,frame=0;const contexts={games:'Which game should we discover next?',documents:'Time to look through the design notes!',hobbies:'There is more creativity to discover here.',contact:'Shall we leave Leyla a message?',showreel:'Let’s watch the showreel!',about:'Let’s get to know Leyla.',home:'Where should we adventure next?',portfolio:'Choose a new destination!'};const area=()=>Object.keys(contexts).find(k=>location.hash.includes(k)&&k!=='home'&&k!=='portfolio')|| (location.hash.includes('portfolio')?'portfolio':'home');let pointer=null;document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;pointer={x:e.clientX,y:e.clientY};draw();},{passive:true});function draw(){const canvas=q('canvas'),r=canvas.getBoundingClientRect();const dx=pointer?pointer.x-r.left-r.width/2:0,dy=pointer?pointer.y-r.top-r.height/2:0;const gaze=pointer?{x:Math.abs(dx)>24?Math.sign(dx):0,y:Math.abs(dy)>24?Math.sign(dy):0}:null;window.portfolioAvatar?.(canvas,frame,1,el.dataset.music!=='on'&&['rest','sleep'].includes(el.dataset.emote),gaze);avatar.querySelector('span').textContent=window.portfolioPlayerName?.()||'Explorer';}function say(msg,emote='cheer'){
+(()=>{const el=document.createElement('aside');el.id='player-companion';el.setAttribute('aria-label','Your adventurer');el.innerHTML=`<div id="pc-thought" role="status" hidden></div><div id="pc-menu" hidden><p id="pc-context"></p><div class="pc-actions"><button data-emote="wave">Wave</button><button data-emote="dance">Dance</button><button data-emote="cheer">Cheer</button><button data-emote="rest">Rest</button><button data-emote="think">Thoughts</button><button data-emote="bag">Inventory</button></div><p id="pc-bag" hidden></p></div><button class="pc-avatar" aria-expanded="false" aria-controls="pc-menu"><canvas width="32" height="40" aria-hidden="true"></canvas><span></span></button>`;document.body.append(el);const q=x=>el.querySelector(x),menu=q('#pc-menu'),thought=q('#pc-thought'),avatar=q('.pc-avatar');avatar.insertAdjacentHTML('beforeend','<svg class="pc-notes" aria-hidden="true" viewBox="0 0 60 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="overflow:visible"><path d="M10 20L7 5l8 1M10 20c-8-5-10 7-2 4q3-1 2-4"/><path d="M41 17L44 3l11 4-3 13M41 17c-8-5-9 6-2 4q3-1 2-4M52 20c-8-4-9 7-2 4q3-1 2-4"/></svg>');thought.insertAdjacentHTML('beforeend','<svg class="pc-think-icon" aria-hidden="true" viewBox="0 0 60 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24Q4 23 6 15Q5 8 15 7Q17 0 27 4Q37 0 42 7Q54 5 55 16Q58 27 45 28Q38 34 29 29Q19 33 12 24Z" fill="#482438" stroke-width="1.7"/><path d="M12 26Q15 27 19 25M28 6Q33 4 39 8" stroke-width=".8" opacity=".55"/><path d="M14 31Q9 29 7 33Q6 37 11 38Q15 39 16 35Q17 33 14 31ZM5 39Q2 38 2 41Q3 44 6 42" fill="#482438" stroke-width="1.4"/><path d="M20 17h.5M30 17h.5M40 17h.5" stroke-width="3.6"/></svg>');const thoughtCopy=document.createElement('span');thoughtCopy.className='pc-thought-copy';thought.append(thoughtCopy);let timer,anim,frame=0;const contexts={games:'Which game should we discover next?',documents:'Time to look through the design notes!',hobbies:'There is more creativity to discover here.',contact:'Shall we leave Leyla a message?',showreel:'Let’s watch the showreel!',about:'Let’s get to know Leyla.',home:'Where should we adventure next?',portfolio:'Choose a new destination!'};const area=()=>Object.keys(contexts).find(k=>location.hash.includes(k)&&k!=='home'&&k!=='portfolio')|| (location.hash.includes('portfolio')?'portfolio':'home');let pointer=null;document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;pointer={x:e.clientX,y:e.clientY};draw();},{passive:true});function draw(){const canvas=avatar.querySelector('canvas'),r=canvas.getBoundingClientRect();const dx=pointer?pointer.x-r.left-r.width/2:0,dy=pointer?pointer.y-r.top-r.height/2:0;const gaze=pointer?{x:Math.abs(dx)>24?Math.sign(dx):0,y:Math.abs(dy)>24?Math.sign(dy):0}:null;window.portfolioAvatar?.(canvas,frame,1,el.dataset.music!=='on'&&['rest','sleep'].includes(el.dataset.emote),gaze);avatar.querySelector('span').textContent=window.portfolioPlayerName?.()||'Explorer';}function say(msg,emote='cheer'){
  clearTimeout(timer);clearTimeout(anim);
  // Reset the animation state even when the new line uses the same emote.
  delete el.dataset.speaking;delete el.dataset.emote;void avatar.querySelector('canvas').offsetWidth;
- thought.textContent=msg;thought.hidden=false;el.dataset.emote=emote;el.dataset.speaking='true';draw();
+ thoughtCopy.textContent=msg;thought.hidden=false;el.dataset.emote=emote;el.dataset.speaking='true';draw();
  timer=setTimeout(()=>{
   thought.hidden=true;delete el.dataset.speaking;
   if(el.dataset.emote===emote&&emote!=='rest')delete el.dataset.emote;
   draw();
  },3200);
 }
-window.portfolioPlayerSay=say;function route(){menu.hidden=true;avatar.setAttribute('aria-expanded','false');q('#pc-context').textContent=contexts[area()];draw();say(contexts[area()],'walk');}avatar.onclick=()=>{if(['rest','sleep'].includes(el.dataset.emote))delete el.dataset.emote;menu.hidden=!menu.hidden;avatar.setAttribute('aria-expanded',String(!menu.hidden));draw();};q('.pc-actions').onclick=e=>{const a=e.target.dataset.emote;if(!a)return;if(a==='bag'){let state={};try{state=JSON.parse(localStorage.getItem('leyla-adventure-v2')||'{}')}catch{}const b=q('#pc-bag');b.hidden=!b.hidden;b.textContent=`Destination stamps: ${state.stamps?.length||0}/6 · Chess puzzles: ${state.chessSolved?.length||0}/15 · Equipped: ${state.avatar?.accessory||'none'}`;return;}say(({wave:'Hello, adventurer!',dance:'Dance break!',cheer:'We did it!',rest:'A little rest…',think:contexts[area()]})[a],a);};window.addEventListener('hashchange',route);document.addEventListener('click',e=>{if(!el.contains(e.target)){menu.hidden=true;avatar.setAttribute('aria-expanded','false');}if(e.target.closest('.game-index-btn'))say('A new project to discover!');if(e.target.closest('.contribution-action'))say('Let’s read the contribution notes.','wave');if(e.target.closest('.leyla-guide-trigger[aria-expanded="true"]'))say('Hello, Leyla!','wave');});document.addEventListener('portfolio-guide-dismissed',()=>say('Goodbye, Leyla!','wave'));document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;avatar.setAttribute('aria-expanded','false');}});const chess=document.getElementById('desk-chess-feedback');if(chess)new MutationObserver(()=>{if(chess.textContent.startsWith('Checkmate!'))say('Checkmate! We did it!');}).observe(chess,{childList:true,subtree:true,characterData:true});setInterval(()=>{frame=(['walk','dance'].includes(el.dataset.emote)||el.dataset.music==='on')&&!matchMedia('(prefers-reduced-motion: reduce)').matches?1-frame:0;draw();},300);route();})();
+document.addEventListener('portfolio-avatar-changed',draw);window.portfolioPlayerSay=say;function route(){menu.hidden=true;avatar.setAttribute('aria-expanded','false');q('#pc-context').textContent=contexts[area()];draw();say(contexts[area()],'walk');}avatar.onclick=()=>{if(['rest','sleep'].includes(el.dataset.emote))delete el.dataset.emote;menu.hidden=!menu.hidden;avatar.setAttribute('aria-expanded',String(!menu.hidden));draw();};q('.pc-actions').onclick=e=>{const a=e.target.dataset.emote;if(!a)return;if(a==='bag'){let state={};try{state=JSON.parse(localStorage.getItem('leyla-adventure-v2')||'{}')}catch{}const b=q('#pc-bag');b.hidden=!b.hidden;b.textContent=`Destination stamps: ${state.stamps?.length||0}/6 · Chess puzzles: ${state.chessSolved?.length||0}/15 · Equipped: ${state.avatar?.accessory||'none'}`;return;}say(({wave:'Hello, adventurer!',dance:'Dance break!',cheer:'We did it!',rest:'A little rest…',think:contexts[area()]})[a],a);};window.addEventListener('hashchange',route);document.addEventListener('click',e=>{if(!el.contains(e.target)){menu.hidden=true;avatar.setAttribute('aria-expanded','false');}if(e.target.closest('.game-index-btn'))say('A new project to discover!');if(e.target.closest('.contribution-action'))say('Let’s read the contribution notes.','wave');if(e.target.closest('.leyla-guide-trigger[aria-expanded="true"]'))say('Hello, Leyla!','wave');});document.addEventListener('portfolio-guide-dismissed',()=>say('Goodbye, Leyla!','wave'));document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;avatar.setAttribute('aria-expanded','false');}});const chess=document.getElementById('desk-chess-feedback');if(chess)new MutationObserver(()=>{if(chess.textContent.startsWith('Checkmate!'))say('Checkmate! We did it!');}).observe(chess,{childList:true,subtree:true,characterData:true});setInterval(()=>{frame=(['walk','dance'].includes(el.dataset.emote)||el.dataset.music==='on')&&!matchMedia('(prefers-reduced-motion: reduce)').matches?1-frame:0;draw();},300);route();})();
 </script><style>
 #player-companion,#player-companion button,#player-companion p,#pc-thought,.paper-player,.adventure-carrot,.quest-log,.leyla-choice{font-family:var(--site-font-body,"Architects Daughter",cursive)!important}#player-companion .pc-avatar span,#quest-title,.quest-log strong{font-family:var(--site-font-heading,"Cabin Sketch",cursive)!important}#player-companion .pc-avatar{touch-action:none}#player-companion[data-emote=sleep] canvas{transform:rotate(-12deg);opacity:.7}#pc-summon{position:fixed;bottom:18px;left:16px;z-index:1081}.quest-log{position:fixed;bottom:100px;left:16px;width:min(340px,calc(100vw - 32px));max-height:65vh;overflow:auto;z-index:1100;background:#301722;color:#f5dbe6;border:1px solid #bd829a;border-radius:12px;padding:16px;box-shadow:0 8px 30px #0008}.quest-log[hidden],#pc-summon[hidden]{display:none!important}.quest-log p{margin:8px 0}.quest-log button,#pc-summon,.leyla-choice{background:#482539;color:#f5dbe6;border:1px solid #bd829a;border-radius:7px;padding:6px 10px;cursor:pointer;font-family:var(--site-font-body)!important}.quest-log header{display:flex;justify-content:space-between;align-items:center}.adventure-carrot{border:0;background:none;color:#e8b5c7;cursor:pointer;font-size:21px;padding:8px;vertical-align:middle}.adventure-carrot:hover{transform:rotate(-15deg) scale(1.2)}.leyla-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.quest-done{color:#e7b7ca}.quest-log small{display:block;opacity:.8}.quest-log progress{width:100%;accent-color:#bd829a}
 </style><script>
@@ -7920,7 +7923,7 @@ let drag=null;avatar.addEventListener('pointerdown',e=>{if(e.button!==0)return;c
 </script><style>
 #hobby-video-modal .hobby-animation-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 17px}#hobby-video-modal .hobby-animation-tabs[hidden]{display:none}#hobby-video-modal .hobby-animation-tab,:is(#game-modal,#hobby-video-modal) .survival-tab{cursor:pointer;background:#2b1926;color:#e5bfce;border:1px solid #80546a;border-radius:100px;padding:9px 15px;font-family:var(--site-font-body);font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.03em;transition:background .2s,border-color .2s,color .2s}#hobby-video-modal .hobby-animation-tab:hover,:is(#game-modal,#hobby-video-modal) .survival-tab:hover{border-color:#e5a7c3;background:#46263a}#hobby-video-modal .hobby-animation-tab[aria-pressed=true],:is(#game-modal,#hobby-video-modal) .survival-tab[aria-selected=true]{background:#a25e7e;border-color:#dba4be;color:#fff}#player-companion[hidden]{display:none!important}#pc-wardrobe{display:grid;gap:6px;margin-top:10px}#pc-wardrobe[hidden]{display:none}#pc-wardrobe button:disabled{opacity:.55;cursor:default}#pc-wardrobe small{display:block} @media(max-width:540px){#hobby-video-modal .hobby-animation-tab,:is(#game-modal,#hobby-video-modal) .survival-tab{padding:8px 11px;font-size:11px}}
 </style><script>
-(()=>{const pc=document.getElementById('player-companion'),avatar=pc.querySelector('.pc-avatar'),actions=pc.querySelector('.pc-actions'),canvas=avatar.querySelector('canvas');const wardrobe=document.createElement('div');wardrobe.id='pc-wardrobe';wardrobe.hidden=true;actions.after(wardrobe);const button=document.createElement('button');button.textContent='Accessories';actions.append(button);function render(){wardrobe.replaceChildren();for(const r of window.portfolioWardrobe()){const b=document.createElement('button');b.disabled=!r.unlocked;b.textContent=r.name+(r.equipped?' • Equipped':r.unlocked?' • Equip':' • Locked');const detail=document.createElement('small');detail.textContent=r.condition;const preview=document.createElement('canvas');window.portfolioAccessoryPreview(preview,r.key);b.prepend(preview);b.append(detail);b.onclick=()=>{window.portfolioEquip(r.key);render()};wardrobe.append(b)}}button.onclick=()=>{wardrobe.hidden=!wardrobe.hidden;if(!wardrobe.hidden)render()};})();
+(()=>{const pc=document.getElementById('player-companion'),avatar=pc.querySelector('.pc-avatar'),actions=pc.querySelector('.pc-actions'),canvas=avatar.querySelector('canvas');const wardrobe=document.createElement('div');wardrobe.id='pc-wardrobe';wardrobe.hidden=true;actions.after(wardrobe);const button=document.createElement('button');button.textContent='Accessories';actions.append(button);function render(){wardrobe.replaceChildren();for(const r of window.portfolioWardrobe()){const b=document.createElement('button');b.disabled=!r.unlocked;b.dataset.accessoryKey=r.key;b.setAttribute('aria-pressed',String(r.equipped));b.textContent=r.name+(r.equipped?' • Equipped':r.unlocked?' • Equip':' • Locked');const detail=document.createElement('small');detail.textContent=r.condition;const preview=document.createElement('canvas');window.portfolioAccessoryPreview(preview,r.key);b.prepend(preview);b.append(detail);b.onclick=()=>{window.portfolioEquip(r.key);render()};wardrobe.append(b)}}button.onclick=()=>{wardrobe.hidden=!wardrobe.hidden;if(!wardrobe.hidden)render()};})();
 </script><style>#home .hg-accessory-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}#home .hg-accessory-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;background:#301924;color:#edc4d2;border:1px solid #ab738b;border-radius:6px 9px 4px 8px;font:14px var(--site-font-body);cursor:pointer}#home .hg-accessory-tile[aria-pressed=true]{border-color:#f4c1d4;background:#62374d}#home .hg-accessory-tile canvas,#pc-wardrobe canvas{width:48px;height:48px;image-rendering:pixelated}#home .hg-accessory-tile small{font:12px var(--site-font-body)}#hg-accessory-status{grid-column:1/-1;font-family:var(--site-font-body);color:#edc4d2}#pc-wardrobe canvas{display:block;margin:auto}</style><style>
 #player-companion .pc-avatar{position:relative}
 #player-companion[data-emote=rest] .pc-avatar canvas,#player-companion[data-emote=sleep] .pc-avatar canvas{transform:scaleY(.88);opacity:1}
@@ -8006,6 +8009,13 @@ const url='https://open.spotify.com/track/'+id;
 el('link').href=url;document.getElementById('listening').hidden=false;
 const glyph=play.querySelector('svg').querySelectorAll('path')[2],original=glyph.getAttribute('d');
 const pc=document.getElementById('player-companion');
+// Keep a single player mounted outside the route-specific About/Home content.
+const host=document.createElement('div');host.id='listen-player-host';
+host.append(el('slot'));const tools=document.createElement('div');tools.className='listen-popup-tools';
+const spotifyLink=document.createElement('a');spotifyLink.href=url;spotifyLink.target='_blank';spotifyLink.rel='noopener noreferrer';spotifyLink.textContent='Open in Spotify';
+const dismiss=document.createElement('button');dismiss.type='button';dismiss.textContent='Hide player';dismiss.onclick=()=>expand(false);
+tools.append(spotifyLink,dismiss);panel.replaceChildren(status,host,tools);document.body.append(panel);
+function freshSlot(){const slot=document.createElement('div');slot.id='listen-slot';host.replaceChildren(slot);return slot;}
 
 const dock=document.createElement('aside');
 dock.id='song-dock';dock.hidden=true;dock.setAttribute('aria-label','Spotify playback');
@@ -8026,6 +8036,8 @@ function expand(show){
  if(!show)panel.dataset.prewarm='true';else delete panel.dataset.prewarm;
 }
 let ctrl,apiRef,playing=false,ready=false,timeout,generation=0,announced=false,loading=false,wantPlayback=false;
+let nativeOnly=false,lastPosition=null,lastProgressAt=0,everPlayed=false,pauseRequested=false;
+const waitLimit=7000,stallLimit=7000;
 expand(false);
 const seek=dock.querySelector('#song-seek'),loop=dock.querySelector('#song-loop');
 const songName=dock.querySelector('.song-name'),artist=dock.querySelector('.song-artist');
@@ -8058,6 +8070,7 @@ seek.onchange=()=>{
 };
 function replay(){
  ending=true;finished=false;hold=0;position=0;progress(0);
+ lastPosition=0;wantPlayback=true;pauseRequested=false;armTimeout();paint(false);
  try{if(typeof ctrl.restart==='function')ctrl.restart();else{ctrl.seek(0);start()}}catch{ending=false;fallback()}
 }
 function updateTime(data){
@@ -8073,7 +8086,7 @@ function updateTime(data){
  const ended=!data.isBuffering&&(position>=duration||(data.isPaused&&position===0&&prev>=duration-1000&&prev>0));
  if(ended){
   if(looping){replay();return}
-  finished=true;paint(false);progress(duration);return
+  finished=true;wantPlayback=false;clearTimeout(timeout);paint(false);progress(duration);return
  }
  if(!data.isPaused)finished=false;
  progress(finished?duration:position);
@@ -8092,30 +8105,86 @@ function paint(active,dancing=active){
  glyph.setAttribute('d',shape);toggle.querySelectorAll('path')[2].setAttribute('d',shape);
  for(const btn of [play,toggle]){
   btn.title=active?'Pause music':'Play music';btn.setAttribute('aria-label',btn===play?(active?'Pause song':'Play song'):btn.title);
+  btn.setAttribute('aria-busy',String(wantPlayback&&!active));
  }
 }
 paint(false);
-function fallback(){if(!dock.hidden){expand(true);status.textContent='Try the Spotify player or open the song on Spotify.'}}
+function fallback(){
+ if(dock.hidden)return;
+ clearTimeout(timeout);wantPlayback=false;paint(false);
+ status.textContent='Spotify hasn’t started. Tap play inside the Spotify player, or open the song in Spotify.';
+ if(!ready&&!nativeOnly){
+  // If the controller itself failed or never loaded, provide only Spotify's
+  // official embed. Do not pretend custom playback is controllable.
+  generation++;loading=false;const old=ctrl;ctrl=null;ready=false;nativeOnly=true;
+  try{old?.destroy?.()}catch{}
+  const iframe=document.createElement('iframe');
+  iframe.src='https://open.spotify.com/embed/track/'+id;
+  iframe.title='Spotify player';iframe.width='100%';iframe.height='152';iframe.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  iframe.setAttribute('allowfullscreen','');host.replaceChildren(iframe);
+  status.textContent='Use the Spotify player below. Custom playback controls are unavailable; you can also open Spotify.';
+  seek.disabled=true;
+ }
+ expand(true);
+}
+function armTimeout(){
+ clearTimeout(timeout);timeout=setTimeout(fallback,waitLimit);
+}
 function start(){
+ if(nativeOnly){fallback();return}
+ wantPlayback=true;pauseRequested=false;lastProgressAt=performance.now();
+ paint(false);status.textContent='Starting Spotify…';armTimeout();
  try{
-  clearTimeout(timeout);timeout=setTimeout(fallback,5000);
-  if(typeof ctrl.resume==='function')ctrl.resume();
+  if(!everPlayed&&typeof ctrl.play==='function')ctrl.play();
+  else if(typeof ctrl.resume==='function')ctrl.resume();
+  else if(typeof ctrl.play==='function')ctrl.play();
   else ctrl.togglePlay();
  }catch{fallback()}
 }
+// A playback-start signal is not proof of audio. Require actual Spotify
+// timeline movement, and detect both buffering and a frozen position.
+function onPlayback(data){
+ if(!data||dock.hidden)return;
+ const pos=Number.isFinite(data.position)?data.position:null;
+ const advanced=pos!==null&&lastPosition!==null&&pos>lastPosition+25;
+ if(pos!==null)lastPosition=pos;
+ if(pauseRequested){
+  if(data.isPaused){pauseRequested=false;updateTime(data)}
+  return;
+ }
+ updateTime(data);
+ if(finished||ending)return;
+ if(data.isPaused){
+  if(playing){wantPlayback=false;paint(false);status.textContent='';clearTimeout(timeout);}
+  // Paused events during startup do NOT cancel the watchdog.
+  return;
+ }
+ if(data.isBuffering){
+  if(playing){wantPlayback=true;paint(false);status.textContent='Spotify is buffering…';armTimeout()}
+  return;
+ }
+ if(advanced){
+  everPlayed=true;wantPlayback=false;lastProgressAt=performance.now();
+  clearTimeout(timeout);status.textContent='';paint(true,true);
+  expand(false);
+ }else if(playing&&performance.now()-lastProgressAt>stallLimit){
+  fallback();
+ }
+}
+setInterval(()=>{if(playing&&!dock.hidden&&performance.now()-lastProgressAt>stallLimit)fallback()},1000);
 function stop(){
  setLoop(false);position=duration=hold=0;dragging=finished=ending=false;seek.disabled=true;progress(0);
- generation++;clearTimeout(timeout);loading=false;ready=false;announced=false;wantPlayback=false;
+ generation++;clearTimeout(timeout);loading=false;ready=false;announced=false;wantPlayback=false;nativeOnly=false;lastPosition=null;lastProgressAt=0;everPlayed=false;pauseRequested=false;
  const old=ctrl;ctrl=null;paint(false);
  try{old?.pause()}catch{}
  try{old?.destroy?.()}catch{}
- const slot=document.createElement('div');slot.id='listen-slot';panel.replaceChildren(slot,status);
+ freshSlot();
  status.textContent='';dock.hidden=true;expand(false);create();
  if(pc.dataset.speaking==='true'&&document.getElementById('pc-thought').textContent.includes('I like this one'))document.getElementById('pc-thought').hidden=true;
 }
 dock.querySelector('#song-stop').onclick=stop;
 function create(){
- if(!apiRef||ctrl||loading)return;
+ if(!apiRef||ctrl||loading||nativeOnly)return;
  const slot=el('slot');if(!slot)return;
  loading=true;const token=generation;
  try{apiRef.createController(slot,{width:'100%',height:80,uri:'spotify:track:'+id},c=>{
@@ -8124,13 +8193,11 @@ function create(){
   c.addListener('ready',()=>{
    if(token!==generation)return;
    ready=true;
-   if(wantPlayback&&!playing){status.textContent='';start();}
+   if(wantPlayback&&!playing)start();
   });
   c.addListener('playback_update',e=>{
    if(token!==generation||dock.hidden)return;
-   const {isPaused,isBuffering}=e.data;
-   paint(!isPaused,!isPaused&&!isBuffering);updateTime(e.data);
-   if(!isPaused){wantPlayback=false;clearTimeout(timeout);status.textContent=''}
+   onPlayback(e.data);
   });
  });}catch{loading=false;if(wantPlayback)fallback();}
 }
@@ -8143,13 +8210,18 @@ function loadSpotifyApi(){
  document.head.append(api);
 }
 play.onclick=toggle.onclick=()=>{
- if(playing){wantPlayback=false;clearTimeout(timeout);ctrl?.pause();return}
- dock.hidden=false;wantPlayback=true;expand(true);
+ if(playing){
+  wantPlayback=false;pauseRequested=true;clearTimeout(timeout);
+  try{ctrl?.pause();paint(false);status.textContent=''}catch{pauseRequested=false;fallback()}
+  return;
+ }
+ dock.hidden=false;expand(true);
+ if(nativeOnly){fallback();return}
  if(ready&&ctrl){if(finished)replay();else start();return}
- status.textContent='Loading Spotify…';
- clearTimeout(timeout);timeout=setTimeout(fallback,7000);
- // Controller is normally already warm; if the visitor tapped unusually
- // early, queue the request and also try it inside the trusted click.
+ wantPlayback=true;pauseRequested=false;paint(false);
+ status.textContent='Loading Spotify…';armTimeout();
+ // Play inside the trusted click whenever the controller is available.
+ // If it is still loading, the native iframe remains directly tappable.
  if(ctrl){try{if(typeof ctrl.play==='function')ctrl.play();else ctrl.resume?.()}catch{}}
  else loadSpotifyApi();
 };
