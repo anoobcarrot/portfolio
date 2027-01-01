@@ -5,7 +5,7 @@
  display:none;position:static;pointer-events:none;flex:0 0 36px;width:36px;height:27px;color:#f0bfd1;
  filter:drop-shadow(1px 1px 1px #310f22);z-index:2;
 }
-#player-companion[data-emote="think"] .pc-think-icon{display:block;animation:pc-think-float 1.6s ease-in-out infinite}
+#player-companion[data-speaking="true"] #pc-thought:not([hidden]) .pc-think-icon{display:block;animation:pc-think-float 1.6s ease-in-out infinite}
 #player-companion[data-emote="think"] .pc-avatar canvas{animation:pc-think-pose 1.6s ease-in-out infinite}
 #pc-thought:not([hidden]){display:flex;align-items:center;gap:8px;box-sizing:border-box}
 #pc-thought .pc-thought-copy{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -111,12 +111,6 @@
  #hobby-video-modal .hobby-animation-tabs{display:flex;flex-wrap:wrap;gap:6px}
  #hobby-video-modal .hobby-animation-tab.survival-tab{flex:0 1 auto}
 }
-/* Quiet preload keeps Spotify's controller ready before the first user tap. */
-#listen-panel[hidden][data-prewarm]{
- display:block!important;position:fixed!important;left:-10000px!important;top:0!important;width:300px!important;height:90px!important;
- opacity:0!important;pointer-events:none!important;overflow:hidden!important;
-}
-
 /* True scroll isolation for nested popups, especially iOS Safari.
    The body stays at its previous visual scroll offset until the last popup closes. */
 html[data-portfolio-scroll-lock]{overflow:hidden!important;overscroll-behavior:none!important}
@@ -149,17 +143,3 @@ html[data-portfolio-scroll-lock] body{
 
 /* Use exactly the same graphic on every operating system, not emoji glyphs. */
 .heart-spark > svg{display:block;width:1em;height:1em;fill:currentColor;filter:drop-shadow(0 0 5px currentColor);pointer-events:none}
-
-/* The official Spotify player stays mounted across navigation. It is visible
-   only while starting or when its own controls are needed for playback. */
-body > #listen-panel:not([hidden]){
- position:fixed;z-index:1090;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
- width:min(390px,calc(100vw - 28px));margin:0;padding:10px 12px;
- box-sizing:border-box;background:#391f2d;box-shadow:0 8px 32px #100710b0;
-}
-#listen-panel .listen-popup-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px}
-#listen-panel .listen-popup-tools a,#listen-panel .listen-popup-tools button{
- background:transparent;border:0;padding:7px 3px;color:#f4c4d6;font:14px/1.2 var(--site-font-body);text-decoration:underline;cursor:pointer;touch-action:manipulation;
-}
-#listen-panel #listen-status{margin:0 0 7px}
-@media(max-width:800px){body > #listen-panel:not([hidden]){right:10px;width:calc(100vw - 20px);bottom:calc(10px + env(safe-area-inset-bottom,0px))}}

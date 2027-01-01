@@ -1,9 +1,9 @@
-LEYLA FLACHS PORTFOLIO — INTERACTIONS R10
+LEYLA FLACHS PORTFOLIO — INTERACTIONS R12
 =========================================
 
-Built on R9, with targeted fixes and no general layout redesign. Copy
-all SIX files to the ROOT of the existing portfolio folder, replacing
-the existing files:
+Built on R11. If R11 is already installed, replace only index.html and
+portfolio-interactions.css. For a complete update, copy all SIX files
+to the ROOT of the existing portfolio folder, replacing existing files:
 
   index.html
   mobile.css
@@ -28,8 +28,10 @@ Save uses the existing leyla-adventure-v2 storage key and all unlock rules.
 
 AVATAR / HOBBIES
 ----------------
-Thoughts shows the existing hand-drawn thought cloud in a reserved
-space beside, rather than on top of, the dialogue text.
+Every player-avatar dialogue (including the opening and navigation
+greetings) displays the same small thought icon alongside the text.
+It is removed after the dialogue ends and recreated for the next line.
+The thought pose remains exclusive to the Thoughts action.
 Equipping an unlocked accessory updates the actual character canvas
 immediately; the accessory-only preview remains separate.
 The footer heart burst uses the same SVG heart and sparkle on desktop
@@ -44,15 +46,13 @@ Pixel animations continue to autoplay muted and loop when supported.
 
 SPOTIFY
 -------
-spotify.json is unchanged. The first tap calls Spotify's prewarmed
-controller directly. The play/pause and dancing states only indicate
-playback after Spotify reports actual timeline progress. Buffering or
-a frozen position triggers an official Spotify player with its native
-controls. That player is mounted outside the route-specific section,
-so it can be used regardless of which page is open. If the API cannot
-load, an official iframe and Open in Spotify link remain available.
-Safari and Spotify can still require a direct tap on the official
-player and can limit available playback. No restrictions are bypassed.
+spotify.json is unchanged. Restored the previous R8 Spotify behavior
+at the user's request. The official embed is below Currently Listening
+to..., becomes visible when the custom play button is pressed, and
+remains visible while playback is active. It is hidden on Stop. There
+is no floating native-player popup. The original lazy loading and
+desktop control behavior are restored. Phone users may need to tap
+the Spotify player's own Play control after opening it.
 
 POPUPS
 ------
@@ -71,14 +71,8 @@ If testing locally, keep the exact case-sensitive optimized filename above.
 
 TESTED
 ------
-WebKit at a 390 x 844 CSS-pixel viewport, then desktop 1440 x 900:
-- Thought icon and dialogue bounds are separate at both widths.
-- Equipping and swapping accessories changes the main canvas and
-  saved accessory, and preserves the separate wardrobe preview.
-- Exactly 22 SVG particles render in the footer heart burst at both widths.
-- Simulated Spotify controller: initial play request, buffering, no false
-  playing state while stalled, official player fallback, confirmed timeline
-  progress, pause, resume, and stop all pass.
-- No JavaScript errors in the test. All JavaScript syntax checks passed.
-Actual user assets, remote fonts, Spotify audio/authentication and a
-physical iPhone were not available in the local test environment.
+All inline JavaScript syntax checks passed. WebKit tested every dialogue
+emote (walk, wave, dance, cheer, rest, think) at 390x844 and 1440x900.
+The icon stays beside the text, appears exactly once, and is removed
+after dialogue ends, with no JavaScript errors in the test.
+Spotify and other R11 features were not modified.
