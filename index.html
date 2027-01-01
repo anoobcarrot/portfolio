@@ -8021,7 +8021,7 @@ function paint(active,dancing=active){
  }
 }
 paint(false);
-function fallback(){if(!dock.hidden){expand(true);status.textContent=matchMedia('(max-width:800px)').matches?'Tap play in the Spotify player. If only a preview plays, open the full song in Spotify.':'Try the Spotify player or open the song on Spotify.'}}
+function fallback(){if(!dock.hidden){expand(true);status.textContent='Try the Spotify player or open the song on Spotify.'}}
 function start(){
  try{
   clearTimeout(timeout);timeout=setTimeout(fallback,5000);
@@ -8071,43 +8071,4 @@ if(!configuredTitle||!artist.textContent)fetch('https://open.spotify.com/oembed?
 })();
 </script>
 <script id="phone-layout-controls">(()=>{const bar=document.querySelector('.topbar'),nav=bar.querySelector('.nav');const b=document.createElement('button');b.type='button';b.className='mobile-menu-toggle';b.setAttribute('aria-label','Open navigation');b.setAttribute('aria-expanded','false');b.innerHTML='<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6L22 5M3 13L23 12M5 20L21 21"/></svg>';bar.append(b);nav.id=nav.id||'phone-navigation';b.setAttribute('aria-controls',nav.id);const socials=document.querySelector('.floating-socials');if(socials){const links=document.createElement('div');links.className='mobile-social-links';for(const a of socials.querySelectorAll('a'))links.append(a.cloneNode(true));nav.append(links)}const mq=matchMedia('(max-width:750px)');function set(open){bar.classList.toggle('phone-open',open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation':'Open navigation')}b.onclick=()=>set(!bar.classList.contains('phone-open'));nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('hashchange',()=>set(false));addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});mq.addEventListener('change',()=>set(false));new ResizeObserver(()=>{if(mq.matches&&!bar.classList.contains('phone-open'))document.documentElement.style.setProperty('--phone-header',bar.offsetHeight+'px')}).observe(bar);})();</script>
-<style id="dedicated-phone-layout">
-@media (max-width:800px) {
-html,body{max-width:100%;overflow-x:clip}
-.site-root,.route-page,.section,.work-layout,.work-copy,.work-project-grid{min-width:0;max-width:100%;box-sizing:border-box}
-body > aside.floating-socials{display:none!important}
-.site-root a.button,.site-root button.button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;max-width:100%!important;min-width:0!important;width:fit-content!important;white-space:normal!important;text-align:center!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;box-sizing:border-box!important;padding:12px 18px!important;min-height:48px!important;font-size:18px!important;line-height:1.3!important}
-.site-root .button > span{background:none!important;border:0!important;box-shadow:none!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;padding:0!important;margin:0!important;transform:none!important}
-.site-root .button > span::before,.site-root .button > span::after{content:none!important;display:none!important}
-.site-root .button svg{width:24px!important;height:24px!important;flex:none!important}
-#games-page .game-carousel,#documents-page .docs-carousel{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;gap:18px!important}
-#games-page .game-window,#documents-page .docs-window{width:100%!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
-#games-page .game-track,#documents-page .docs-track{display:flex!important;width:100%!important;min-width:0!important;max-width:100%!important;gap:0!important;align-items:flex-start!important}
-#games-page .game-slide,#documents-page .docs-slide{flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;padding:8px 3px 14px!important}
-#games-page .game-slide{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important}
-#games-page .game-slide-copy{order:2;width:100%!important;min-width:0!important;max-width:100%!important;transform:none!important;overflow-wrap:anywhere}
-#games-page .game-slide-copy h2{font-size:clamp(32px,8vw,48px)!important;line-height:1.1!important;max-width:100%!important}
-#games-page .game-slide-visual{order:1;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;transform:none!important}
-#games-page .game-slide-visual img{display:block!important;width:100%!important;height:auto!important;max-height:360px!important;object-fit:contain!important;transform:none!important}
-#games-page .game-index,#documents-page .docs-index{min-width:0!important;max-width:100%!important}
-#games-page .game-index-scroll{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-height:220px!important;overflow:auto!important;gap:5px!important}
-#games-page .game-index-btn{min-width:0!important;width:100%!important;white-space:normal!important;overflow-wrap:anywhere;font-size:15px!important}
-#documents-page .docs-card-grid{grid-template-columns:minmax(0,1fr)!important}
-.showreel-frame{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
-.showreel-frame video{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:contain!important}
-.showreel-frame .reel-play{pointer-events:auto!important;touch-action:manipulation}
-.phone-video-fallback{display:block;color:#efb8ca;text-align:center;font-size:14px;margin:10px 0;overflow-wrap:anywhere}
-#listen-panel{max-width:100%;box-sizing:border-box}
-}
-@media(min-width:801px){.phone-video-fallback{display:none!important}}
-</style><script id="phone-playback-support">
-(()=>{const phone=matchMedia('(max-width:800px)');if(!phone.matches)return;
- document.querySelectorAll('video.portfolio-showreel').forEach(v=>{
- v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='metadata';v.controls=true;
- const frame=v.closest('.showreel-frame');if(!frame)return;
- const link=document.createElement('a');link.className='phone-video-fallback';link.href=v.getAttribute('src');link.target='_blank';link.rel='noopener';link.textContent='Open showreel directly if playback fails';frame.after(link);
- const b=frame.querySelector('.reel-play');if(b)b.addEventListener('click',()=>{v.controls=true;},{capture:true});
- });
-})();
-</script>
 </body></html>
