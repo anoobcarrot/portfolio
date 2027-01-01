@@ -3853,20 +3853,7 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
 }
 </style>
 <style id="portfolio-showreel-styles">
-.showreel-frame:has(.reel-start){position:relative}
-.showreel-frame .reel-start {
- position:absolute;top:50%;left:50%;z-index:6;transform:translate(-50%,-50%);
- display:grid;place-items:center;width:clamp(56px,10vw,96px);aspect-ratio:1;
- border-radius:50%;padding:0;cursor:pointer;color:#fff0df;
- background:radial-gradient(circle at 35% 20%,#973651,#641833 66%,#421125);
- border:2px solid #ffdfcd;box-shadow:0 4px 18px #16050999,inset 0 0 0 4px #631631,inset 0 0 0 5px #efbaafa6;
- transition:transform .18s ease;
-}
-.showreel-frame .reel-start[hidden]{display:none!important}
-.showreel-frame .reel-start:hover{transform:translate(-50%,-50%) scale(1.07)}
-.showreel-frame .reel-start:focus-visible{outline:3px solid white;outline-offset:5px}
-.showreel-frame .reel-start svg{width:44%;margin-left:6%}
-
+.showreel-frame{position:relative}
 /* Keep the original double pencil stroke just outside the 16:9 player. */
 #showreel .showreel-frame, #showreel-page .showreel-frame {
   display:block; width:92%; max-width:940px; box-sizing:border-box;
@@ -4087,7 +4074,6 @@ body:has(.showreel-frame:is(:hover,:focus-within)) #pc-thought {visibility:hidde
          src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">
     <a href="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">Download my game design showreel (MP4)</a>
   </video>
-  <button type="button" class="reel-start" aria-label="Play showreel" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 5 Q8 2 11 4 L36 18 Q39 20 36 22 L11 36 Q8 38 8 35Z" fill="currentColor"/></svg></button>
 </div><a class="more-projects" href="#portfolio-cta">More projects <span aria-hidden="true"><svg class="handdrawn-arrow sketch-down-arrow" viewBox="0 0 36 36" focusable="false"><path d="M18 4 Q17 16 18 30 M9 22 Q14 27 18 31 Q23 27 28 22"/><path class="pencil-echo" d="M20 6 Q19 18 20 26"/></svg></span></a></section>
 <section class="section portfolio-cta" id="portfolio-cta"><div><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-inline-doodle" viewbox="0 0 48 48"><path d="M24 3 Q26 15 28 19 L43 13 L33 25 L43 36 L28 30 L23 45 L19 30 L5 36 L15 24 L5 12 L20 19 Z"></path><path class="light-stroke" d="M22 6 L24 16 M8 14 L17 21 M32 30 L39 35"></path></svg><span>Keep exploring</span></p><h2>There's more to discover.</h2><p class="section-copy">Take a closer look at my portfolio for more projects, design breakdowns, and the thinking behind each experience.</p></div><a class="button" href="#/portfolio">Explore the projects <span aria-hidden="true"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></a></section>
 <section class="section" id="hobbies"><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-inline-doodle" viewbox="0 0 48 48"><path d="M40 14 Q32 4 20 9 Q7 12 8 25 Q9 38 24 39 Q37 38 38 26 Q37 17 27 17 Q18 17 18 25 Q19 31 26 30"></path><path d="M29 26 L26 30 L31 33"></path><path class="light-stroke" d="M38 11 Q27 3 17 10 M11 32 Q16 42 28 40"></path></svg><span>Outside of game design</span></p><h2>Hobbies &amp; Inspirations</h2><p class="section-copy">The interests and creative rabbit holes that keep me curious and influence the way I think about games.</p><div class="hobbies-grid"><div class="hobby"><strong>Gaming</strong><span>Exploring different genres, systems, stories, and player experiences.</span></div><div class="hobby"><strong>Storytelling</strong><span>Enjoying character-driven stories, worldbuilding, and narrative choices.</span></div><div class="hobby"><strong>Creative projects</strong><span>Experimenting with ideas, learning new tools, and making things just for fun.</span></div></div><div class="button-row" style="margin-top:30px"><a class="button" href="#/hobbies">Explore My Creative Projects <span aria-hidden="true"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></span></a></div></section>
@@ -4331,7 +4317,6 @@ body:has(.showreel-frame:is(:hover,:focus-within)) #pc-thought {visibility:hidde
          src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">
     <a href="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">Download my game design showreel (MP4)</a>
   </video>
-  <button type="button" class="reel-start" aria-label="Play showreel" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 5 Q8 2 11 4 L36 18 Q39 20 36 22 L11 36 Q8 38 8 35Z" fill="currentColor"/></svg></button>
 </div><div class="button-row" style="justify-content:center"><a class="button" href="#/portfolio">Explore my portfolio <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></a></div></section>
 <section class="section route-page" id="project-page"><a class="route-back" href="#/portfolio/games"><svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M31 18 Q18 17 5 18 M12 10 Q8 14 4 18 Q8 23 12 26"></path><path class="pencil-echo" d="M28 20 Q18 19 8 20"></path></svg> Back to games</a><div class="project-hero"><div><p class="section-kicker">A story-driven climbing game · Unity</p><h2 id="project-title">Breaking Point</h2><p>Every step tests your strength. Every choice tests your trust.</p><a class="button" href="https://bun-bao.itch.io/breaking-point" rel="noopener noreferrer" target="_blank">Play on itch.io <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></a></div></div><div class="case-layout"><article class="case-main"><p class="section-kicker">Overview</p><h2 style="font-size:clamp(32px,4vw,48px)">A promise at the top of the world.</h2><p>In <em>Breaking Point</em>, you step into the shoes of Alice, a serious, determined climber who wants to fulfill a promise with the person she loves most: her husband, Phillip, who is climbing alongside her. Witty and reassuring, Phillip brings lightness to even the harshest moments of their journey.</p><p>Together, they face the brutal beauty of the world's tallest mountain, where every step tests more than their physical limits.</p><p>As the altitude rises, so do the stakes. A past mistake has fractured Alice's confidence, leaving her dependent on Phillip's steady voice to guide her forward. Players must navigate both the treacherous path ahead and Alice's inner struggle with self-doubt and trust.</p><p><em>Breaking Point</em> is more than survival. It's a story about connection, resilience, and the unspoken battles we carry within us.</p><h3>Features &amp; design focus</h3><ul class="case-list"><li>Story-driven 3D climbing experience set on Mount Everest</li><li>Character-focused narrative about connection, self-doubt, resilience, and trust</li><li>Gameplay and level design shaped around a dangerous mountain ascent</li><li>Player-facing interface and scripted narrative moments</li></ul><h3>My contributions</h3><p>I worked across design, implementation, UI, and team coordination, helping bring the game's mechanics and player-facing systems together into a cohesive experience.</p><h3>UI &amp; interface design</h3><ul class="case-list"><li>Designed the game's UI, including the main menu and settings menus</li><li>Created dialogue UI, tips UI, keybinds, and settings for options such as volume</li><li>Designed UI animations and the journal / quest log</li><li>Built the oxygen and energy interface to communicate important player resources</li></ul><h3>Gameplay systems &amp; programming</h3><ul class="case-list"><li>Worked on the dialogue system and branching dialogue trees</li><li>Implemented the quick-time event (QTE) system</li><li>Developed the inventory system, save/load mechanic, and level-loading flow</li><li>Worked on the day-and-night system and player-death flow</li><li>Helped connect the game's mechanics so the systems worked together</li><li>Synced player animations with movement</li></ul><h3>Audio, cinematics &amp; level design</h3><ul class="case-list"><li>Implemented music and sound effects using FMOD</li><li>Worked on cinematic sequences and some level design</li><li>Contributed to bug fixing and overall polish</li></ul><h3>Writing &amp; team collaboration</h3><ul class="case-list"><li>Contributed to script writing and narrative implementation</li><li>Helped manage the team and coordinate work across different areas of development</li></ul><p>These responsibilities span both creative design and technical implementation, from shaping the player experience through menus and feedback to connecting gameplay systems and supporting the final polish.</p>
 <section aria-label="Breaking Point design and development showcase" class="bp-showcase">
@@ -4440,17 +4425,8 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
 
   const showreels = document.querySelectorAll('video.portfolio-showreel');
   showreels.forEach(player => {
-    const start = player.nextElementSibling;
-    const syncStart = () => { start.hidden = !!player.error || (!player.paused && !player.ended); };
-    start.addEventListener('click', () => {
-      start.hidden = true;
-      player.focus({preventScroll:true});
-      player.play().catch(syncStart);
-    });
-    ['play','pause','ended'].forEach(event => player.addEventListener(event, syncStart));
-    syncStart();
     const offerDownload = () => {
-      start.remove();
+      player.parentElement.querySelector('.reel-play')?.remove();
       const link = player.querySelector('a').cloneNode(true);
       link.textContent = 'Playback unavailable. Download showreel (MP4, 966 MB)';
       link.style.cssText = 'display:grid;place-items:center;height:100%;padding:1rem;text-align:center;background:#301321;color:#fff;text-decoration:underline';
@@ -7622,4 +7598,49 @@ new MutationObserver(schedule).observe(pc,{attributes:true,attributeFilter:['sty
 #player-companion[data-speaking="true"][data-emote="rest"] .pc-avatar canvas{animation:pc-rest-settle .42s ease-out both}
 #player-companion[data-speaking="true"][data-emote="sleep"] .pc-avatar canvas{animation:none}
 @media(prefers-reduced-motion:reduce){#player-companion[data-speaking="true"] .pc-avatar canvas{animation:none!important}}
-</style></body></html>
+</style><style>
+.showreel-frame .reel-play {
+  position:absolute; top:50%; left:50%; z-index:5;
+  transform:translate(-50%,-50%); width:clamp(60px,10vw,112px);
+  aspect-ratio:1; padding:0; margin:0; border:0; border-radius:50%;
+  cursor:pointer; background:transparent; color:#ffebdf;
+  filter:drop-shadow(0 4px 7px #16060fc9);
+}
+.reel-play[hidden]{display:none!important}
+.reel-play svg{display:block;width:100%;height:100%;overflow:visible}
+.reel-play:focus-visible{outline:3px solid #fff0e2;outline-offset:5px}
+@media(prefers-reduced-motion:no-preference){
+  .reel-play svg{transition:transform .2s ease}
+  .reel-play:is(:hover,:focus-visible) svg{transform:scale(1.08) rotate(-3deg)}
+  .reel-play:active svg{transform:scale(.96)}
+}
+</style>
+<script>
+document.querySelectorAll('video.portfolio-showreel').forEach(video=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='reel-play';
+  button.setAttribute('aria-label','Play showreel');
+  button.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M48 4C74 2 96 23 96 49S76 96 51 96C23 97 3 76 4 51S21 6 48 4Z" fill="#722740" stroke="#f2c0cb" stroke-width="2"/>
+    <path d="M38 9C10 15 0 48 14 72S61 101 81 80C104 56 89 11 55 9Q45 8 34 12" stroke="#dea1b4" stroke-width="1.3"/>
+    <path d="M39 29Q38 27 37 31L37 70Q37 74 41 71L72 52Q75 50 71 48Z" fill="currentColor"/>
+    <path d="M33 35L32 65M46 73L65 61" stroke="#efb2c1" stroke-width="1.5"/>
+    <path d="M81 5q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10ZM15 73q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z" fill="currentColor"/>
+  </svg>`;
+  video.after(button);
+  video.controls=false;
+  const sync=()=>{
+    button.hidden=!video.paused || !!video.error;
+    button.setAttribute('aria-label',video.ended?'Replay showreel':video.currentTime?'Resume showreel':'Play showreel');
+    video.controls=!video.ended;
+  };
+  ['play','pause','ended','error'].forEach(event=>video.addEventListener(event,sync));
+  button.addEventListener('click',()=>{
+    video.controls=true;
+    video.focus({preventScroll:true});
+    video.play().catch(sync);
+  });
+});
+</script>
+</body></html>
