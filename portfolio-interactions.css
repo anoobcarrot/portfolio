@@ -1,0 +1,146 @@
+/* Shared design refinements for desktop and phone; all layout-only rules are scoped. */
+#player-companion[data-emote="dance"] .pc-notes{display:block}
+#player-companion[data-emote="dance"] .pc-avatar canvas{animation:music-step 1.2s ease-in-out infinite!important;opacity:1}
+#player-companion .pc-think-icon{
+ display:none;position:absolute;pointer-events:none;top:-30px;left:9px;width:53px;height:39px;color:#f0bfd1;
+ filter:drop-shadow(1px 1px 1px #310f22);z-index:2;
+}
+#player-companion[data-emote="think"] .pc-think-icon{display:block;animation:pc-think-float 1.6s ease-in-out infinite}
+#player-companion[data-emote="think"] .pc-avatar canvas{animation:pc-think-pose 1.6s ease-in-out infinite}
+@keyframes pc-think-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pc-think-pose{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-1px)}}
+@media(max-width:800px){
+ #player-companion .pc-think-icon{left:-43px;top:2px;width:47px;height:34px}
+ #player-companion .pc-notes{left:-44px;top:1px;width:53px;height:25px}
+}
+@media(prefers-reduced-motion:reduce){
+ #player-companion[data-emote="dance"] .pc-avatar canvas,#player-companion[data-emote="think"] .pc-avatar canvas,#player-companion .pc-think-icon{animation:none!important}
+}
+
+/* Creator: one stable live preview, arrows and one browsable category gallery.
+   Original select elements remain hidden as the existing save schema/option source. */
+#home .home-game-dialog[data-scene="creator"]{width:min(880px,calc(100vw - 30px));}
+#home .hg-creator-grid{grid-template-columns:minmax(165px,.85fr) minmax(0,1.8fr);align-items:start;gap:19px}
+#home .hg-character-preview{
+ align-self:start;position:sticky;top:0;min-width:0;min-height:240px;box-sizing:border-box;
+ background:radial-gradient(ellipse at 50% 40%,#70324a9e,#301824 90%);
+ border:1px solid #bd879d;border-radius:8px 5px 9px 6px;padding:16px 12px;
+}
+#home #hg-char-preview{display:block!important;flex:0 0 auto!important;width:clamp(92px,15vw,144px)!important;height:auto!important;aspect-ratio:4/5;max-width:100%;image-rendering:pixelated;visibility:visible!important}
+#home #hg-character-class{max-width:100%;overflow-wrap:anywhere;text-align:center;color:#deabc1;line-height:1.25}
+#home .hg-custom-controls{display:flex;flex-direction:column;gap:12px;min-width:0}
+#home .hg-custom-controls label[hidden],#home .hg-choice-gallery[hidden],#home .hg-preview-heading[hidden]{display:none!important}
+#home .hg-custom-controls #hg-avatar-name{font-size:16px;box-sizing:border-box}
+#home .hg-choice-rows{display:grid;gap:9px;width:100%;min-width:0}
+#home .hg-choice-row{
+ display:grid;grid-template-columns:36px minmax(0,1fr) 36px;grid-template-rows:auto auto;gap:3px 6px;
+ min-width:0;align-items:center;padding:7px 8px 8px;border:1px solid #98667c;border-radius:6px 9px 5px 7px;
+ background:#2b1824;color:#efc8d7;
+}
+#home .hg-choice-row[data-active="true"]{background:#48263a;border-color:#e3acc4;box-shadow:inset 0 0 0 1px #b27b8d44}
+#home .hg-choice-name{grid-column:1/-1;font:14px/1.3 var(--site-font-body);color:#e9b7cc;text-align:left}
+#home .hg-choice-row button{
+ display:flex;align-items:center;justify-content:center;min-width:0;height:38px;padding:0;
+ border:0;border-radius:4px 6px 5px 3px;background:transparent;color:#f9dce8;cursor:pointer;
+ font-family:var(--site-font-heading);touch-action:manipulation;-webkit-appearance:none;appearance:none;
+}
+#home .hg-choice-row button:hover,#home .hg-choice-row button:active{background:#6a3950;color:#fff1f6}
+#home .hg-choice-row button:disabled{opacity:.45;cursor:default;background:transparent}
+#home .hg-choice-arrow svg{width:27px;height:27px;flex:none;color:#f0b9cd}
+#home .hg-arrow-flip{transform:scaleX(-1)}
+#home .hg-choice-row .hg-choice-current{height:auto;min-height:38px;padding:3px 2px;flex-direction:column;gap:1px}
+#home .hg-choice-value{font:700 17px/1.2 var(--site-font-heading);overflow-wrap:anywhere;text-align:center}
+#home .hg-choice-cue{font:10px/1.15 var(--site-font-body);color:#e2b0c5}
+#home .hg-preview-heading{margin:5px 0 -3px!important;font:400 22px/1.2 var(--site-font-heading)!important;color:#f3d3e1}
+#home .hg-choice-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;min-width:0}
+#home .hg-choice-tile{
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;min-height:104px;
+ padding:8px 4px;background:#301924;color:#efc8d7;border:1px solid #ab738b;border-radius:6px 9px 4px 8px;
+ font:14px/1.2 var(--site-font-body);text-align:center;cursor:pointer;touch-action:manipulation;
+}
+#home .hg-choice-tile:hover,#home .hg-choice-tile:active{background:#4d293d;border-color:#e7b5ca}
+#home .hg-choice-tile[aria-pressed="true"]{background:#62374d;border-color:#f4c1d4;box-shadow:inset 0 0 0 1px #e2a7be}
+#home .hg-choice-tile canvas{display:block;width:46px;height:57.5px;max-width:100%;flex:none;image-rendering:pixelated}
+#home .hg-choice-tile strong{overflow-wrap:anywhere;font-weight:400}
+#home .hg-choice-tile small{color:#efb8cc;font:11px/1.2 var(--site-font-body)}
+#home .hg-choice-tile[data-locked="true"] canvas{opacity:.8}
+#home #hg-accessory-status{margin:0;min-width:0;line-height:1.4;color:#f1c0d2}
+#home #hg-accessory-status:empty{display:none}
+#home .hg-choice-row button:focus-visible,#home .hg-choice-tile:focus-visible{outline:2px solid #f3bfd2;outline-offset:2px}
+@media(max-width:700px){
+ #home .home-game-dialog[data-scene="creator"]{width:calc(100vw - 20px);padding:16px}
+ #home .hg-creator-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #home .hg-character-preview{
+  z-index:3;flex-direction:row;flex-wrap:wrap;gap:6px 12px;justify-content:center;
+  min-height:104px;padding:8px;background:#392030;
+ }
+ #home #hg-char-preview{width:76px!important;height:95px!important}
+ #home #hg-avatar-label{margin:0;max-width:calc(100% - 95px);font-size:21px}
+ #home #hg-character-class{font-size:13px}
+ #home .hg-choice-row{grid-template-columns:42px minmax(0,1fr) 42px}
+ #home .hg-choice-row button{min-height:42px}
+ #home .hg-choice-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #home .hg-choice-tile{padding:7px 3px;font-size:13px}
+}
+@media(max-width:340px){#home .hg-choice-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Hobbies: separate hand-drawn play stamp, not the show's round button. */
+#hobbies-page .hobby-video-play{
+ width:clamp(49px,6vw,72px);height:auto;aspect-ratio:1;border:0!important;border-radius:0!important;
+ background:none!important;box-shadow:none!important;overflow:visible;pointer-events:none;
+ color:#ffe8dc;filter:drop-shadow(0 4px 6px #160b13aa);
+}
+#hobbies-page .hobby-video-play svg{display:block;width:100%;height:100%;margin:0}
+#hobbies-page .hobby-video-card:hover .hobby-video-play{filter:brightness(1.12) drop-shadow(0 4px 6px #160b13aa)}
+#hobby-video-modal .hobby-player-wrap{position:relative;display:flex;width:100%;min-width:0;max-width:100%;justify-content:center;align-items:center;flex:none}
+#hobby-video-modal .hobby-stage-play{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+ display:grid;place-items:center;width:clamp(62px,13vw,94px);height:auto;aspect-ratio:1;padding:0;
+ background:transparent;border:0;box-shadow:none;cursor:pointer;color:#fff0e9;touch-action:manipulation;
+ filter:drop-shadow(0 4px 8px #150a12aa);
+}
+#hobby-video-modal .hobby-stage-play[hidden]{display:none!important}
+#hobby-video-modal .hobby-stage-play svg{width:100%;height:100%}
+#hobby-video-modal .hobby-stage-play:hover,#hobby-video-modal .hobby-stage-play:active{filter:brightness(1.18) drop-shadow(0 4px 8px #150a12aa)}
+/* Shared class + shared state: the existing Games contribution SVG/text is authoritative. */
+#hobby-video-modal .hobby-animation-tab.survival-tab{background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;white-space:normal;max-width:100%}
+:is(#game-modal,#hobby-video-modal) .survival-tab[aria-selected="true"]{color:#fff0f4!important}
+@media(max-width:540px){
+ #hobby-video-modal .hobby-animation-tabs{display:flex;flex-wrap:wrap;gap:6px}
+ #hobby-video-modal .hobby-animation-tab.survival-tab{flex:0 1 auto}
+}
+/* Quiet preload keeps Spotify's controller ready before the first user tap. */
+#listen-panel[hidden][data-prewarm]{
+ display:block!important;position:fixed!important;left:-10000px!important;top:0!important;width:300px!important;height:90px!important;
+ opacity:0!important;pointer-events:none!important;overflow:hidden!important;
+}
+
+/* True scroll isolation for nested popups, especially iOS Safari.
+   The body stays at its previous visual scroll offset until the last popup closes. */
+html[data-portfolio-scroll-lock]{overflow:hidden!important;overscroll-behavior:none!important}
+html[data-portfolio-scroll-lock] body{
+ position:fixed!important;top:var(--portfolio-lock-top,0px)!important;left:0!important;right:0!important;width:100%!important;
+ overflow:hidden!important;overscroll-behavior:none!important;
+}
+#game-drawer.open,#game-modal .game-modal-panel,#docs-modal .docs-modal-panel,
+#hobby-video-modal .hobby-video-panel,#home #home-game-dialog[open]{
+ overflow-y:auto!important;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;min-height:0;
+}
+#game-drawer.open{max-height:100dvh}
+@media(max-width:800px){
+ #game-drawer.open{height:100vh;height:100dvh;max-height:100dvh}
+ #game-modal .game-modal-panel,#docs-modal .docs-modal-panel{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+ #hobby-video-modal .hobby-video-panel{max-height:calc(100vh - 18px);max-height:calc(100dvh - 18px)}
+}
+
+/* Keep the gallery immediately below the category it belongs to, so choosing
+   a row on a phone reveals its previews right there, not below six other rows. */
+#home .hg-choice-gallery{margin:0 0 6px}
+#home .hg-preview-heading{scroll-margin-top:128px}
+#home .hg-avatar-identity{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;max-width:100%}
+#home .hg-character-preview #hg-accessory-status{font-size:12px!important;color:#f0b9cc;text-align:center;flex:0 0 100%;width:100%;margin:0!important}
+@media(max-width:700px){
+ #home .hg-avatar-identity{flex:0 1 calc(100% - 100px);align-items:flex-start}
+ #home .hg-avatar-identity #hg-avatar-label{max-width:100%;text-align:left}
+ #home .hg-avatar-identity #hg-character-class{text-align:left}
+}
