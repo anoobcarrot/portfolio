@@ -4011,7 +4011,11 @@ html:has(#song-dock:not([hidden])){scroll-padding-top:var(--player-header,121px)
 }
 @media(max-width:1050px){#about #listening .tune-notes{display:none}}
 @media(max-width:700px){#home.hero.hero-intro{padding:28px 16px 24px;gap:14px}}
-</style><style>.trailer-doodle{width:28px;height:28px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}</style><link rel="stylesheet" href="mobile.css">
+</style><style>.trailer-doodle{width:28px;height:28px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}</style>
+<style id="showreel-playback-status-css">
+.reel-status{font-family:var(--site-font-body,inherit);color:#e8c1d2;font-size:14px;line-height:1.4;text-align:center;margin:.75em auto 0;max-width:90%;overflow-wrap:anywhere}
+.reel-status[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" height="0" style="position:absolute;pointer-events:none" width="0" xmlns="http://www.w3.org/2000/svg"><filter height="120%" id="hand-ink-filter" width="120%" x="-10%" y="-10%"><feturbulence basefrequency="0.035" numoctaves="2" result="noise" seed="7" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="noise" scale="1.4" xchannelselector="R" ychannelselector="G"></fedisplacementmap></filter></svg>
@@ -4228,7 +4232,7 @@ html:has(#song-dock:not([hidden])){scroll-padding-top:var(--player-header,121px)
 <section class="showreel-section" id="showreel"><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle sketch-motion" viewbox="0 0 44 40"><path d="M9 7 Q7 6 7 11 L7 29 Q7 34 12 33 L34 33 Q37 32 37 28 L37 11 Q36 7 32 7 Z"></path><path d="M11 9 L33 9 M10 31 L35 30 M18 13 L18 28 L30 20 Z"></path><path d="M2 15 L5 14 M1 23 L5 23 M39 13 L43 11 M39 26 L43 28"></path></svg><span>A look in motion</span></p><h2 class="section-title" style="font-family:var(--site-font-heading);font-size:clamp(36px,5vw,62px);font-weight:400;margin:0">Showreel</h2><p class="section-copy" style="margin:18px auto 0">A short showcase of my projects, process, and design work.</p><div class="showreel-frame">
   <video class="portfolio-showreel" controls playsinline preload="none" width="1920" height="1080"
          aria-label="Leyla Flachs – Game Design Showreel" poster="assets/showreel/cover.jpg"
-         src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">
+         data-enhanced-src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">
     <a href="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">Download my game design showreel (MP4)</a>
   </video>
 </div><a class="more-projects" href="#portfolio-cta">More projects <span aria-hidden="true"><svg class="handdrawn-arrow sketch-down-arrow" viewBox="0 0 36 36" focusable="false"><path d="M18 4 Q17 16 18 30 M9 22 Q14 27 18 31 Q23 27 28 22"/><path class="pencil-echo" d="M20 6 Q19 18 20 26"/></svg></span></a></section>
@@ -4471,7 +4475,7 @@ html:has(#song-dock:not([hidden])){scroll-padding-top:var(--player-header,121px)
 <div class="route-head"><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle sketch-motion" viewBox="0 0 44 40"><path d="M9 7 Q7 6 7 11 L7 29 Q7 34 12 33 L34 33 Q37 32 37 28 L37 11 Q36 7 32 7 Z"/><path d="M11 9 L33 9 M10 31 L35 30 M18 13 L18 28 L30 20 Z"/></svg><span>Video showcase</span></p><h2>Showreel</h2><p class="section-copy">Explore my work in gameplay and systems design, UI and level design across projects like August in Maplewood and Breaking Point.</p></div><div class="showreel-frame">
   <video class="portfolio-showreel" controls playsinline preload="none" width="1920" height="1080"
          aria-label="Leyla Flachs – Game Design Showreel" poster="assets/showreel/cover.jpg"
-         src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">
+         data-enhanced-src="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">
     <a href="https://github.com/anoobcarrot/portfolio/releases/download/showreel-v3/Showreel.V3.mp4">Download my game design showreel (MP4)</a>
   </video>
 </div><div class="button-row" style="justify-content:center"><a class="button" href="#/portfolio">Explore my portfolio <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></a></div></section>
@@ -4581,17 +4585,7 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
   }
 
   const showreels = document.querySelectorAll('video.portfolio-showreel');
-  showreels.forEach(player => {
-    const offerDownload = () => {
-      player.parentElement.querySelector('.reel-play')?.remove();
-      const link = player.querySelector('a').cloneNode(true);
-      link.textContent = 'Playback unavailable. Download showreel (MP4, 966 MB)';
-      link.style.cssText = 'display:grid;place-items:center;height:100%;padding:1rem;text-align:center;background:#301321;color:#fff;text-decoration:underline';
-      player.replaceWith(link);
-    };
-    if (player.error) offerDownload();
-    else player.addEventListener('error', offerDownload, { once: true });
-  });
+
   function renderRoute() {
     const route = location.hash.startsWith('#/') ? location.hash.slice(1) : '/home';
     const goToAbout = route === '/home/about' || location.hash === '#about';
@@ -7859,17 +7853,7 @@ document.querySelectorAll('video.portfolio-showreel').forEach(video=>{
   </svg>`;
   video.after(button);
   video.controls=false;
-  const sync=()=>{
-    button.hidden=!video.paused || !!video.error;
-    button.setAttribute('aria-label',video.ended?'Replay showreel':video.currentTime?'Resume showreel':'Play showreel');
-    video.controls=!video.ended;
-  };
-  ['play','pause','ended','error'].forEach(event=>video.addEventListener(event,sync));
-  button.addEventListener('click',()=>{
-    video.controls=true;
-    video.focus({preventScroll:true});
-    video.play().catch(sync);
-  });
+  // Source selection, recovery and play/pause state are handled by showreel-playback.js.
 });
 </script>
 <script>
@@ -8025,4 +8009,6 @@ play.onclick=toggle.onclick=()=>{
 if(!configuredTitle||!artist.textContent)fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(!configuredTitle&&d.title)nameSong(d.title);if(!artist.textContent&&d.author_name)artist.textContent=d.author_name}).catch(()=>{});
 })();
 </script>
-<script src="mobile.js"></script><script src="showreel-playback.js"></script></body></html>
+<link rel="stylesheet" href="mobile.css?v=20270101-r7">
+<script src="mobile.js?v=20270101-r7"></script>
+<script src="showreel-playback.js?v=20270101-r7"></script></body></html>

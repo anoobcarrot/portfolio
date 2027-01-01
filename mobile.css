@@ -39,3 +39,99 @@ html body :is(a.button,button.button,.game-index-btn,.game-trailer-btn,.docs-ind
 }
 
 @media(max-width:800px){.mobile-ink-icon{width:1.2em;height:1.2em;display:inline-block;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
+/* Compact phone navigation; the original desktop header remains unchanged. */
+.mobile-menu-toggle,.mobile-social-links{display:none;}
+@media(max-width:800px){
+  html{scroll-padding-top:var(--phone-header,66px)!important}
+  .site-root,.site-root:has(#song-dock:not([hidden])){padding-top:var(--phone-header,66px)!important}
+  .section{scroll-margin-top:var(--phone-header,66px)!important}
+  .topbar,.topbar:has(#song-dock:not([hidden])){
+    display:grid!important;grid-template-columns:minmax(0,1fr) 44px 44px;
+    align-items:center!important;justify-items:stretch;gap:8px!important;
+    padding:10px 12px!important;min-height:65px!important;box-sizing:border-box;
+  }
+  .topbar .wordmark,#music-brand:has(#song-dock:not([hidden])) .wordmark{
+    grid-column:1;grid-row:1;justify-self:start;max-width:100%;
+    min-width:0;font-size:clamp(19px,5.7vw,26px)!important;
+    text-align:left!important;white-space:nowrap!important;width:auto!important;
+    text-overflow:ellipsis;overflow:hidden;
+  }
+  #music-brand{display:contents!important}
+  .topbar .mobile-menu-toggle{
+    display:grid!important;grid-column:3;grid-row:1;place-items:center;
+    width:44px;height:44px;min-width:44px;padding:0;
+    background:transparent!important;color:#edc3d2;border:0!important;
+    box-shadow:none!important;appearance:none;-webkit-appearance:none;cursor:pointer;
+    touch-action:manipulation;
+  }
+  .mobile-menu-toggle svg{display:block;width:29px;height:29px;overflow:visible}
+  .mobile-menu-toggle .menu-close{display:none}
+  .mobile-menu-toggle[aria-expanded=true] .menu-lines{display:none}
+  .mobile-menu-toggle[aria-expanded=true] .menu-close{display:inline}
+  .topbar .nav,.topbar:has(#song-dock:not([hidden])) .nav{
+    display:none!important;position:absolute;top:100%;left:0;right:0;
+    width:100%;max-width:none!important;max-height:calc(100dvh - var(--phone-header,66px));
+    overflow-y:auto;overscroll-behavior:contain;padding:10px 15px 15px;
+    flex-direction:column;align-items:stretch;gap:4px!important;
+    border-bottom:1px solid #a4758a;background:#21131d;box-sizing:border-box;
+    box-shadow:0 12px 25px #13091099;
+  }
+  .topbar.phone-open .nav{display:flex!important}
+  .topbar .nav a{padding:10px 12px!important;min-height:44px;box-sizing:border-box;font-size:20px!important;text-align:center}
+  .mobile-social-links{display:flex!important;gap:7px;justify-content:center;flex-wrap:wrap;border-top:1px solid #a4758a;padding-top:8px}
+  .mobile-social-links a{display:grid!important;place-items:center;width:44px;height:44px;padding:7px!important}
+  .mobile-social-links svg{width:24px;height:24px;fill:currentColor}
+  #song-dock:not([hidden]){
+    grid-column:1/-1;grid-row:2;width:100%!important;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;column-gap:8px;padding:6px 10px!important;
+  }
+  #song-dock .song-name,#song-dock .song-artist{grid-column:1;text-align:left;font-size:14px;line-height:1.15}
+  #song-dock .song-artist{font-size:11px}
+  #song-dock .music-times{grid-column:1;grid-row:3;font-size:11px;grid-template-columns:28px minmax(0,1fr) 28px;gap:4px}
+  #song-dock .song-tools{grid-column:2;grid-row:1/4;gap:3px}
+  #song-dock button{width:36px;height:40px}
+  #player-companion{
+    position:fixed!important;top:10px!important;right:64px!important;left:auto!important;bottom:auto!important;
+    width:44px!important;max-width:44px!important;z-index:1080!important;
+  }
+  #player-companion .pc-avatar{
+    width:44px;height:44px;min-width:44px;padding:2px!important;justify-content:center;
+    box-sizing:border-box;touch-action:manipulation;gap:0;
+  }
+  #player-companion .pc-avatar span{display:none!important}
+  #player-companion .pc-avatar canvas{width:29px!important;height:36px!important}
+  #player-companion .pc-avatar::after{left:24px;top:-7px;font-size:12px}
+  #pc-thought:not([hidden]){
+    position:absolute;top:calc(100% + 8px);right:-48px;left:auto;
+    width:min(230px,calc(100vw - 24px));max-width:none;box-sizing:border-box;
+    margin:0;pointer-events:none;
+  }
+  #pc-summon:not([hidden]){top:10px!important;right:64px!important;left:auto!important;bottom:auto!important}
+  #home #hg-opening-skip:focus:not(:focus-visible){outline:none!important}
+
+  /* Real SVG, not a CSS image: a single original ink silhouette fills the
+     measured button bounds, including while Safari paints :active/:hover. */
+  [data-mobile-ink]{
+    isolation:isolate!important;
+    background-image:none!important;background-color:transparent!important;
+    box-shadow:none!important;border:0!important;
+  }
+  [data-mobile-ink]::before,[data-mobile-ink]::after{content:none!important;display:none!important}
+  [data-mobile-ink] > svg.mobile-ink-surface{
+    position:absolute!important;inset:0!important;display:block!important;
+    width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+    pointer-events:none!important;z-index:-1!important;flex:none!important;
+    margin:0!important;padding:0!important;transform:none!important;overflow:visible!important;
+    filter:none!important;
+  }
+  [data-mobile-ink]:is(:active,:hover,[aria-selected=true],[aria-current=true],.active) > svg.mobile-ink-surface > path:first-child{
+    fill:#85425b!important;stroke:#f4c5d5!important;
+  }
+  [data-mobile-ink][aria-pressed=true] > svg.mobile-ink-surface > path:first-child{fill:#85425b!important}
+  [data-mobile-ink]:focus:not(:focus-visible){outline:none!important}
+  .mobile-glyph-original{display:none!important}
+  .mobile-glyph-svg{display:inline-block!important;width:1.2em!important;height:1.2em!important;vertical-align:middle;flex:none;overflow:visible!important}
+}
+@media(min-width:801px){
+  .mobile-glyph-svg,.mobile-menu-toggle,.mobile-social-links{display:none!important}
+}
