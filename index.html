@@ -3698,7 +3698,7 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
    Keep a text-only focus cue, not a rectangular button outline. */
 #home button#hg-opening-skip.hg-opening-skip{
  cursor:pointer;color:#dfadbf;font:13px var(--site-font-body);padding:8px 12px;
- text-decoration:underline;text-underline-offset:3px;border-radius:0!important;
+ text-decoration:underline!important;text-decoration-style:solid!important;text-decoration-thickness:auto!important;text-underline-offset:3px!important;border-radius:0!important;
  background:none!important;background-image:none!important;border:0!important;
  box-shadow:none!important;outline:none!important;appearance:none!important;-webkit-appearance:none!important;
 }
@@ -3707,8 +3707,7 @@ footer.footer .footer-inner .footer-extras > button.pixel-heart.is-loved svg {
 }
 #home button#hg-opening-skip.hg-opening-skip:is(:hover,:active){color:#fff0f7}
 #home button#hg-opening-skip.hg-opening-skip:focus-visible{
- color:#fff0f7!important;text-decoration-line:underline!important;
- text-decoration-style:double!important;text-decoration-thickness:2px!important;text-underline-offset:4px!important;
+ color:#fff0f7!important;
 }
 #home button#hg-opening-skip.hg-opening-skip::before,#home button#hg-opening-skip.hg-opening-skip::after{content:none!important;display:none!important}
 #home .hg-intro-map-paper{width:min(90%,288px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));perspective:700px;filter:drop-shadow(0 7px 8px #1007109c);transform-origin:center;animation:hg-intro-map-arrive .94s cubic-bezier(.2,.8,.2,1) both}
