@@ -4340,16 +4340,32 @@ html:has(#song-dock:not([hidden])){scroll-padding-top:var(--player-header,121px)
 
 <div class="contact-page-layout" id="contact-form-layout">
 <div><p class="section-kicker sketch-kicker"><svg aria-hidden="true" class="sketch-doodle" viewBox="0 0 44 40"><path d="M5 10 Q5 7 9 7 L35 7 Q39 8 39 12 L39 29 Q39 33 35 33 L9 33 Q5 33 5 29 Z"/><path d="M7 11 Q22 23 37 11 M7 30 L17 21 M37 30 L27 21"/></svg><span>Let's connect</span></p><h2>Contact me.</h2><p class="section-copy">Have a project, collaboration, or opportunity in mind? I'd love to hear from you. Send me a message using the form.</p></div>
-<form action="https://formsubmit.co/leylaflachs@gmail.com" aria-label="Contact Leyla" class="contact-form" id="portfolio-contact-form" method="POST">
-<input name="_subject" type="hidden" value="New message from Leyla's game design portfolio"/>
-<input name="_captcha" type="hidden" value="true"/>
-<input name="_next" id="contact-next-url" type="hidden" disabled/>
+<form action="#/contact" aria-label="Contact Leyla" class="contact-form" id="portfolio-contact-form" method="POST">
 <label for="contact-name">Your name</label><input autocomplete="name" id="contact-name" maxlength="120" name="name" placeholder="Your name" required="" type="text"/>
+<label for="contact-subject">Subject</label>
+<select id="contact-subject" name="subject_category" required aria-describedby="contact-form-note">
+  <option value="" selected disabled>Choose a subject</option>
+  <option value="Job Opportunity">Job Opportunity</option>
+  <option value="Game Design Collaboration">Game Design Collaboration</option>
+  <option value="Freelance / Contract Work">Freelance / Contract Work</option>
+  <option value="Networking / Industry Connection">Networking / Industry Connection</option>
+  <option value="Portfolio Feedback">Portfolio Feedback</option>
+  <option value="General Enquiry">General Enquiry</option>
+  <option value="Other">Other</option>
+</select>
+<div id="contact-other-wrap" hidden>
+  <label for="contact-other-subject">Your subject</label>
+  <input id="contact-other-subject" name="custom_subject" type="text" maxlength="120" placeholder="Enter your subject" disabled>
+</div>
+<div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <label for="contact-email">Email address</label><input autocomplete="email" id="contact-email" name="email" placeholder="you@example.com" required="" type="email"/>
 <label for="contact-message">Your message</label><textarea id="contact-message" maxlength="5000" name="message" placeholder="Tell me a little about your project or opportunity…" required="" rows="7"></textarea>
-<button class="button" type="submit">Send message <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></button>
-<p class="form-note" id="contact-send-status" role="status" hidden></p>
-<p class="form-note" id="contact-form-note">Messages are processed by FormSubmit. You can also <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=leylaflachs%40gmail.com" target="_blank" rel="noopener noreferrer">email me directly</a>.</p>
+<button class="button" id="contact-submit" type="submit" disabled>Send message <svg aria-hidden="true" class="handdrawn-arrow" focusable="false" viewbox="0 0 36 36"><path d="M8 28 Q18 18 29 8 M17 8 Q23 7 30 7 L30 20"></path><path class="pencil-echo" d="M10 30 Q20 20 28 12"></path></svg></button>
+<p class="form-note" id="contact-send-status" role="status" aria-live="polite" hidden></p>
+<div id="contact-fallback" class="form-note" hidden>
+  Your message is still here. <a id="contact-email-draft" href="mailto:leylaflachs@gmail.com">Open an email draft</a> or <button id="contact-copy-message" type="button">copy your message</button>.
+</div>
+<p class="form-note" id="contact-form-note">Messages are sent to Leyla and stored privately in Google Sheets. You can also <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=leylaflachs%40gmail.com" target="_blank" rel="noopener noreferrer">email me directly</a>.</p>
 </form>
 </div>
 <section class="contact-form contact-success-panel" id="contact-success-panel" aria-labelledby="contact-success-heading" hidden>
@@ -4552,43 +4568,17 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
   const contactForm = document.getElementById('portfolio-contact-form');
   const contactLayout = document.getElementById('contact-form-layout');
   const contactSuccess = document.getElementById('contact-success-panel');
-  const contactNext = document.getElementById('contact-next-url');
+  let contactSubmissionConfirmed = false;
   const contactStatus = document.getElementById('contact-send-status');
-  // FormSubmit sends successful submissions to the published page with a query flag.
-  // Convert it to the portfolio's hash route, keeping the original hosting path.
-  const returnUrl = new URL(location.href);
-  if (returnUrl.searchParams.get('contact_sent') === '1') {
-    returnUrl.searchParams.delete('contact_sent');
-    returnUrl.hash = '#/contact/sent';
-    history.replaceState(history.state, '', returnUrl.href);
-  }
-  function setContactReturnUrl() {
-    const url = new URL(location.href);
-    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-      contactNext.disabled = true;
-      return false;
-    }
-    url.hash = '';
-    url.searchParams.set('contact_sent', '1');
-    contactNext.value = url.href;
-    contactNext.disabled = false;
-    return true;
-  }
-  setContactReturnUrl();
-  contactForm.addEventListener('submit', event => {
-    if (!setContactReturnUrl()) {
-      event.preventDefault();
-      contactStatus.textContent = 'Please open the published portfolio website to send this message, or email me directly below.';
-      contactStatus.hidden = false;
-      return;
-    }
-    contactStatus.hidden = true;
-    // Native FormSubmit POST: keep the CAPTCHA and only show success upon the return redirect.
+  // A success screen is shown only after actual confirmation from the backend.
+  window.addEventListener('portfolio-contact-stored', () => {
+    contactSubmissionConfirmed = true;
+    location.hash = '#/contact/sent';
   });
   document.getElementById('send-another-message').addEventListener('click', () => {
+    contactSubmissionConfirmed = false;
     contactForm.reset();
     contactStatus.hidden = true;
-    setContactReturnUrl();
     location.hash = '#/contact';
     requestAnimationFrame(() => document.getElementById('contact-name').focus({preventScroll:true}));
   });
@@ -4623,7 +4613,11 @@ document.getElementById("copyright-year").textContent = new Date().getFullYear()
   const showreels = document.querySelectorAll('video.portfolio-showreel');
 
   function renderRoute() {
-    const route = location.hash.startsWith('#/') ? location.hash.slice(1) : '/home';
+    let route = location.hash.startsWith('#/') ? location.hash.slice(1) : '/home';
+    if (route === '/contact/sent' && !contactSubmissionConfirmed) {
+      route = '/contact';
+      history.replaceState(history.state, '', '#/contact');
+    }
     const goToAbout = route === '/home/about' || location.hash === '#about';
     const targetId = routeIds[route];
     // Stop audio whenever the viewer navigates away from a playing reel.
@@ -8147,7 +8141,8 @@ if(!configuredTitle||!artist.textContent)fetch('https://open.spotify.com/oembed?
 })();
 </script>
 <link rel="stylesheet" href="mobile.css?v=20270101-r9">
-<link rel="stylesheet" href="portfolio-interactions.css?v=20270101-r12">
+<link rel="stylesheet" href="portfolio-interactions.css?v=20270101-r13">
 <script src="mobile.js?v=20270101-r9"></script>
 <script src="showreel-playback.js?v=20270101-r9"></script>
-<script src="portfolio-interactions.js?v=20270101-r9"></script></body></html>
+<script src="portfolio-interactions.js?v=20270101-r9"></script><script src="contact-form.js?v=20270101-r13"></script>
+</body></html>

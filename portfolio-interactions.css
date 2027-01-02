@@ -143,3 +143,24 @@ html[data-portfolio-scroll-lock] body{
 
 /* Use exactly the same graphic on every operating system, not emoji glyphs. */
 .heart-spark > svg{display:block;width:1em;height:1em;fill:currentColor;filter:drop-shadow(0 0 5px currentColor);pointer-events:none}
+
+/* Contact fields use the existing sketchbook input appearance. No other page changes. */
+#contact-page .contact-form select{
+ width:100%;min-width:0;box-sizing:border-box;border:1px solid #9b6b7c!important;
+ border-radius:5px 7px 4px 6px!important;background-color:#1a0d14!important;
+ color:#fff4f5!important;padding:14px 44px 14px 16px;
+ font-family:var(--site-font-body,"Architects Daughter",cursive)!important;font-size:inherit;
+ line-height:1.5;appearance:none;-webkit-appearance:none;color-scheme:dark;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M5 10 Q10 15 15 21 Q21 15 25 9 M7 12 L15 20' fill='none' stroke='%23e7b6c5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-size:26px 26px;background-position:right 12px center;
+}
+#contact-page .contact-form select:focus{outline:2px solid #c891a8!important;outline-offset:2px!important}
+#contact-page #contact-other-wrap{display:grid;gap:12px;min-width:0}
+#contact-page #contact-other-wrap[hidden],#contact-page #contact-fallback[hidden],#contact-page #contact-send-status[hidden]{display:none!important}
+#contact-page .contact-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+#contact-page #contact-send-status[data-state="error"]{color:#ffc1cf}
+#contact-page #contact-fallback a,#contact-page #contact-copy-message{font:inherit;color:#f4c4d6;text-decoration:underline}
+#contact-page #contact-copy-message{display:inline;border:0;padding:0;margin:0;background:none;box-shadow:none}
+#contact-page #contact-copy-message::before,#contact-page #contact-copy-message::after{display:none!important}
+#contact-page #contact-submit:disabled{cursor:wait;opacity:.65}
+@media(max-width:800px){#contact-page .contact-form select{font-size:16px!important}}
