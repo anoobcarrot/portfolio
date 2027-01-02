@@ -10,6 +10,8 @@
   const status=document.getElementById('contact-send-status');
   const fallback=document.getElementById('contact-fallback');
   const draftLink=document.getElementById('contact-email-draft');
+  const gmailDraft=document.getElementById('contact-gmail-draft');
+  const directEmail=document.getElementById('contact-direct-email');
   let pending=false,lastBody='',requestId='',draftBody='';
   function syncOther(){
     const show=category.value==='Other';
@@ -17,7 +19,7 @@
     if(!show)custom.value='';
   }
   category.addEventListener('change',syncOther);
-  form.addEventListener('reset',()=>{requestAnimationFrame(syncOther);fallback.hidden=true;status.hidden=true;lastBody='';requestId='';});
+  form.addEventListener('reset',()=>{requestAnimationFrame(()=>{syncOther();refreshDraft();});fallback.hidden=true;status.hidden=true;lastBody='';requestId='';});
   syncOther();submit.disabled=false;
   function showStatus(message,state=''){
     status.textContent=message;status.dataset.state=state;status.hidden=!message;
@@ -25,12 +27,37 @@
   function newId(){
     return crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('');
   }
-  function updateDraft(data){
-    const subject=data.subject_category==='Other'?data.custom_subject:data.subject_category;
-    draftBody='Name: '+data.name+'\nEmail: '+data.email+'\nSubject: '+subject+'\n\n'+data.message;
-    draftLink.href='mailto:leylaflachs@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draftBody);
+  function readContactData(){
+    // Read the actual controls so draft links stay current even during a send.
+    const get=id=>(document.getElementById(id).value||'').trim();
+    return {
+      name:get('contact-name'),email:get('contact-email'),message:get('contact-message'),
+      subject_category:category.value.trim(),custom_subject:category.value==='Other'?custom.value.trim():'',
+      website:get('contact-website')
+    };
   }
+  function updateDraft(data){
+    const subject=(data.subject_category==='Other'?data.custom_subject:data.subject_category)||'Portfolio enquiry';
+    const recipient='leylaflachs@gmail.com';
+    draftBody='Name: '+data.name+'\nEmail: '+data.email+'\nSubject: '+subject+'\n\n'+data.message;
+    // Native email apps expect CRLF line endings in the mailto body. Encode
+    // values independently; ampersands, accents and line breaks stay content.
+    const mailBody=draftBody.replace(/\r\n|\r|\n/g,'\r\n');
+    draftLink.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(mailBody);
+    const gmail=new URL('https://mail.google.com/mail/');
+    for(const [key,value] of Object.entries({view:'cm',fs:'1',to:recipient,su:subject,body:draftBody}))gmail.searchParams.set(key,value);
+    gmailDraft.href=gmail.href;
+    directEmail.href=gmail.href;
+  }
+  function refreshDraft(){updateDraft(readContactData());}
+  // Real links, refreshed immediately on input and before navigation, so the
+  // user gesture can open the email app (or Gmail) without a popup timer.
+  form.addEventListener('input',refreshDraft);
+  form.addEventListener('change',refreshDraft);
+  for(const link of [draftLink,gmailDraft,directEmail])link.addEventListener('click',refreshDraft);
+  refreshDraft();
   document.getElementById('contact-copy-message').addEventListener('click',async()=>{
+    refreshDraft();
     try{
       await navigator.clipboard.writeText(draftBody);
       showStatus('Copied your message. You can paste it into an email.','');
@@ -87,9 +114,7 @@
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(pending||!form.reportValidity())return;
-    const fields=Object.fromEntries(new FormData(form));
-    const data={name:(fields.name||'').trim(),email:(fields.email||'').trim(),message:(fields.message||'').trim(),
-      subject_category:(fields.subject_category||'').trim(),custom_subject:(fields.custom_subject||'').trim(),website:(fields.website||'').trim()};
+    const data=readContactData();
     if(!data.name||!data.message||!data.subject_category||(data.subject_category==='Other'&&!data.custom_subject)){
       showStatus('Please fill in the name, subject and message.','error');return;
     }

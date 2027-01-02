@@ -1,25 +1,34 @@
-R14 — CONTACT ERROR APPEARANCE PATCH
-===================================
-Replace index.html, portfolio-interactions.css and contact-form.js in the
-portfolio repository root. Commit and push. Keep all existing assets,
-mobile files, Spotify settings and contact-config.json.
+R15 — CONNECTED CONTACT FORM
+===========================
+Your supplied Google Apps Script web app URL is installed in
+contact-config.json. Its public health check returned HTTP 200 and
+the expected Portfolio contact endpoint message.
 
-The fallback keeps the typed message and displays two underlined text
-actions using the portfolio body font. It removes the decorative
-button background and border only from those recovery actions.
+Replace these four files in your portfolio repository root:
+- index.html
+- portfolio-interactions.css
+- contact-form.js
+- contact-config.json
 
-The "Online messaging has not been connected yet" error indicates a
-missing or invalid endpoint in contact-config.json. Do not overwrite an
-existing working config. To connect the form:
-1. Open your private Google Sheet and Extensions > Apps Script.
-2. Use Code.gs from the R13 Google setup, run setupPortfolioContact once,
-   and authorize it.
-3. Deploy > New deployment > Web app. Execute as Me; access Anyone.
-4. Copy the deployed Web app URL ending /exec.
-5. Put it in the existing contact-config.json, e.g.
-   {"endpoint":"https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"}
-   Replace the entire example URL with your actual URL.
-6. Commit/push contact-config.json alongside index.html.
-7. Test a submission from the published site. Confirm it arrives in
-   your private Sheet and Gmail. No real submissions can be tested
-   until the deployed URL is known.
+Keep all other files, assets, Spotify settings and mobile scripts.
+Commit and push the four files together. No changes to Code.gs or
+repeat deployment are needed, provided the existing Apps Script was
+initialized with setupPortfolioContact.
+
+Email recovery:
+- Open an email draft: opens a prefilled message in the visitor's
+  configured email application (if the browser has an email handler).
+- Open in Gmail: opens a prefilled Gmail compose window in a new tab
+  (requires a signed-in Gmail account).
+- Copy your message: copies the current text for manual email.
+The direct email link beneath the form also prefills a Gmail draft.
+All include the latest name, email, selected or custom subject and
+message. No email is sent automatically by these recovery links.
+
+Verified:
+Public URL GET health check, JavaScript syntax, mock connected form
+success/failure, current draft content and clipboard content, special
+characters and multiline bodies. Native mail application behavior
+depends on the visitor's device/browser/email settings. A real
+submission still needs to be tested from the live portfolio after
+publishing (no live messages were sent during this update).
