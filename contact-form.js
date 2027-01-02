@@ -41,10 +41,10 @@
   async function getEndpoint(){
     if(!/^https?:$/.test(location.protocol))throw new Error('Open the published portfolio to send a message.');
     const configResponse=await fetch(new URL('contact-config.json',document.baseURI),{cache:'no-store'});
-    if(!configResponse.ok)throw new Error('The contact service is not configured yet.');
+    if(!configResponse.ok)throw new Error('Online messaging has not been connected yet.');
     const config=await configResponse.json();
     const url=typeof config.endpoint==='string'?config.endpoint.trim():'';
-    if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url))throw new Error('Online messaging is not available yet. Please email me directly below.');
+    if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url))throw new Error('Online messaging has not been connected yet.');
     return url;
   }
   // A standard form-encoded request avoids a cross-origin JSON preflight.
@@ -111,7 +111,7 @@
       // Success means the Google Sheet acknowledged a durable stored row.
       window.dispatchEvent(new CustomEvent('portfolio-contact-stored'));
     }catch(error){
-      showStatus((error?.message||'We could not confirm delivery.')+' You can retry or email me directly.','error');
+      showStatus(error?.message||'We could not confirm delivery. Please try again.','error');
       fallback.hidden=false;
     }finally{
       controls.forEach(x=>x.disabled=false);pending=false;submit.disabled=false;form.removeAttribute('aria-busy');syncOther();
